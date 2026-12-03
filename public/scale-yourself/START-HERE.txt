@@ -6,12 +6,15 @@ No installation, account, server, or internet connection is required.
 Keep the assets folder alongside the HTML, CSS, and JavaScript files.
 
 The report includes an embedded SquareCrusher gameplay video, playable opening, interactive
-monthly activity chart and work-area matrix, project case studies, and expandable evidence notes.
+monthly activity chart and work-area matrix, personal Codex activity, compact project cards,
+professional delivery milestones, and expandable evidence notes.
 External portfolio, repository, and App Store links require internet access.
 
 Use Print report (or your browser's Print command) to print or save a PDF.
 The print layout expands source notes and the complete monthly summary.
 activity.csv contains the sanitized monthly counts and summaries.
+ai-activity.csv contains monthly personal Codex thread starts and site commits.
+Thread starts are retained metadata, not completed tasks or total ChatGPT usage.
 
 Sources and limitations are documented within the page. Professional accounts
 are summarized from my supplied materials; private source code, internal
