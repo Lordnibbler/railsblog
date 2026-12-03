@@ -5,60 +5,131 @@
   const months = data.months;
   const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const label = m => `${names[Number(m.slice(5)) - 1]} ${m.slice(0,4)}`;
+  const el = (tag, className, text) => {const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n;};
+  const link = (text,url) => {const a=el('a','',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;};
+  const siteHistory = month => {
+    const year=Number(month.slice(0,4)), m=Number(month.slice(5));
+    const next=m===12 ? `${year+1}-01` : `${year}-${String(m+1).padStart(2,'0')}`;
+    // Pacific offsets at month boundaries for this December 2025–November 2026 window.
+    const boundary = value => `${value}-01T00:00:00${Number(value.slice(5)) >= 4 && Number(value.slice(5)) <= 11 ? '-07:00' : '-08:00'}`;
+    const start=encodeURIComponent(boundary(month)), end=encodeURIComponent(boundary(next));
+    return `https://github.com/Lordnibbler/railsblog/commits/${data.heads.site}/?since=${start}&until=${end}`;
+  };
   let repo = 'all', selected = 9;
   const chart = document.getElementById('chart');
   const bots = document.getElementById('show-bots');
   const values = m => ({site:repo !== 'game' ? m.site_ben : 0, game:repo !== 'site' ? m.game_ben : 0, bot:bots.checked ? (repo !== 'game' ? m.site_bot : 0) + (repo !== 'site' ? m.game_bot : 0) : 0});
+  const events = () => data.events.filter(e => repo==='all'||e.repo===repo);
+  function eventList(items) {
+    const list=el('ul','event-list');
+    for(const event of items) {
+      const li=el('li');
+      const title=event.url ? link(event.title,event.url) : el('strong','',event.title);
+      li.append(title,el('p','',event.description),el('span','event-source',event.repo==='site' ? `My site · PR #${event.pr}` : 'SquareCrusher · local private repository review'));
+      list.append(li);
+    }
+    return list;
+  }
   function detail() {
-    const m = months[selected], v = values(m);
-    const node = document.getElementById('month-detail');
-    node.replaceChildren();
-    const title = document.createElement('h4'); title.textContent = label(m.month);
-    const summary = document.createElement('p'); summary.textContent = m.summary;
-    const counts = document.createElement('p'); counts.className = 'month-count';
-    counts.textContent = `Selected view: ${v.site + v.game} Ben-authored commits${bots.checked ? ` · ${v.bot} bot-authored updates` : ' · bot updates hidden'}. Summary covers both repositories.`;
-    node.append(title,summary,counts);
-    chart.querySelectorAll('button').forEach((b,i) => b.setAttribute('aria-pressed', String(i === selected)));
+    const m=months[selected],v=values(m),node=document.getElementById('month-detail');
+    node.replaceChildren(el('h4','',label(m.month)),el('p','',m.summary));
+    const count=el('p','month-count','Selected view: ');
+    if(repo!=='game')count.append(link(`${v.site} changes I authored in my site`,siteHistory(m.month)));
+    if(repo==='all')count.append(' · ');
+    if(repo!=='site')count.append(`${v.game} changes I authored in my game`);
+    count.append(bots.checked ? ` · ${v.bot} bot updates.` : ' · bot updates hidden.');
+    node.append(count);
+    const selectedEvents=events().filter(e=>e.month===m.month);
+    if(selectedEvents.length)node.append(eventList(selectedEvents));
+    if(repo!=='game'&&m.site_commits.length) {
+      const details=el('details','commit-evidence');details.append(el('summary','',`Browse ${m.site_commits.length} linked site commits`));
+      const list=el('ul');
+      m.site_commits.forEach(c=>{const li=el('li');li.append(link(c.subject,c.url),el('span','',` · ${c.kind==='ben'?'my work':'bot update'}`));list.append(li);});
+      details.append(list);node.append(details);
+    }
+    chart.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
+    document.querySelectorAll('[data-milestone-month]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.milestoneMonth===m.month)));
+  }
+  function matrixDetail(area,month) {
+    const items=events().filter(e=>e.month===month&&e.areas.includes(area));
+    const node=document.getElementById('matrix-detail');
+    node.replaceChildren(el('h4','',`${data.areas[area]} · ${label(month)}`),eventList(items));
+    document.querySelectorAll('[data-matrix-cell]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.matrixCell===`${area}:${month}`)));
+  }
+  function renderMatrix() {
+    const table=document.getElementById('work-matrix');
+    const caption=table.querySelector('caption');table.replaceChildren(caption);
+    const head=el('thead'),row=el('tr');const corner=el('th','','Work area');corner.scope='col';row.append(corner);
+    months.forEach(m=>{const th=el('th','',names[Number(m.month.slice(5))-1]);th.scope='col';th.title=label(m.month);row.append(th);});head.append(row);table.append(head);
+    const body=el('tbody');
+    for(const [area,name] of Object.entries(data.areas)) {
+      const tr=el('tr'),th=el('th','',name);th.scope='row';tr.append(th);
+      for(const m of months) {
+        const items=events().filter(e=>e.month===m.month&&e.areas.includes(area));
+        const td=el('td');
+        if(items.length) {
+          const b=el('button',`matrix-cell density-${Math.min(items.length,3)}`,items.length);
+          b.type='button';b.dataset.matrixCell=`${area}:${m.month}`;b.setAttribute('aria-pressed','false');
+          b.setAttribute('aria-label',`${name}, ${label(m.month)}: ${items.length} selected changes. Show evidence.`);
+          b.addEventListener('click',()=>matrixDetail(area,m.month));td.append(b);
+        } else {const empty=el('span','matrix-empty','·');empty.setAttribute('aria-label',`No selected evidence for ${name} in ${label(m.month)}`);td.append(empty);}
+        tr.append(td);
+      }
+      body.append(tr);
+    }
+    table.append(body);
+    document.getElementById('matrix-detail').textContent='Select a filled cell to explore its supporting changes. Counts represent selected work items, not hours or productivity.';
+  }
+  function renderMilestones() {
+    const rail=document.getElementById('milestone-rail');rail.replaceChildren();
+    events().filter(e=>e.milestone).forEach(e=>{
+      const b=el('button','milestone');b.type='button';b.dataset.milestoneMonth=e.month;
+      b.append(el('span','milestone-date',label(e.month)),el('strong','',e.title),el('small','',e.repo==='site'?'My site':'SquareCrusher'));
+      b.addEventListener('click',()=>{selected=months.findIndex(m=>m.month===e.month);detail();document.getElementById('month-detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});});rail.append(b);
+    });
   }
   function render() {
-    chart.replaceChildren();
-    const vals = months.map(values);
-    const max = Math.max(1,...vals.map(v => v.site + v.game + v.bot));
-    vals.forEach((v,i) => {
-      const total = v.site + v.game + v.bot;
-      const button = document.createElement('button'); button.type = 'button'; button.className = 'month-bar';
-      button.setAttribute('aria-label', `${label(months[i].month)}: ${v.site} site commits by Ben, ${v.game} game commits by Ben${bots.checked ? `, ${v.bot} bot updates` : ''}. Read summary.`);
-      button.title = `${label(months[i].month)} · ${total} commits in selected view`;
-      const count = document.createElement('span'); count.className = 'bar-total'; count.textContent = total;
-      const stack = document.createElement('span'); stack.className = 'bar-stack'; stack.style.height = `${total / max * 73}%`;
-      for (const kind of ['site','game','bot']) {
-        const block = document.createElement('span'); block.className = `bar-${kind}`; block.style.height = `${total ? v[kind] / total * 100 : 0}%`; stack.append(block);
-      }
-      const name = document.createElement('span'); name.className = 'bar-label'; name.textContent = names[Number(months[i].month.slice(5))-1];
-      button.append(count,stack,name); button.addEventListener('click',() => {selected=i;detail();}); chart.append(button);
+    chart.replaceChildren();const vals=months.map(values),max=Math.max(1,...vals.map(v=>v.site+v.game+v.bot));
+    vals.forEach((v,i)=>{
+      const total=v.site+v.game+v.bot;
+      const b=el('button','month-bar');b.type='button';
+      b.setAttribute('aria-label',`${label(months[i].month)}: ${v.site} site commits I authored, ${v.game} game commits I authored${bots.checked?`, ${v.bot} bot updates`:''}. Read summary and linked evidence.`);
+      b.title=`${label(months[i].month)} · ${total} commits in selected view`;
+      const count=el('span','bar-total',total),stack=el('span','bar-stack');stack.style.height=`${total/max*73}%`;
+      for(const kind of ['site','game','bot']){const block=el('span',`bar-${kind}`);block.style.height=`${total?v[kind]/total*100:0}%`;stack.append(block);}
+      b.append(count,stack,el('span','bar-label',names[Number(months[i].month.slice(5))-1]));
+      if(events().some(e=>e.month===months[i].month&&e.milestone))b.classList.add('has-milestone');
+      b.addEventListener('click',()=>{selected=i;detail();});chart.append(b);
     });
-    detail();
+    renderMilestones();detail();renderMatrix();
   }
-  document.querySelectorAll('[data-repo]').forEach(button => button.addEventListener('click',() => {
-    repo=button.dataset.repo;
-    document.querySelectorAll('[data-repo]').forEach(b => b.setAttribute('aria-pressed',String(b === button)));
-    render();
-  }));
-  bots.addEventListener('change', render);
-  const tbody = document.getElementById('monthly-rows');
-  months.forEach(m => {
-    const tr = document.createElement('tr');
-    [label(m.month),m.site_ben,m.game_ben,m.site_bot+m.game_bot,m.summary].forEach((text,i) => {
-      const cell = document.createElement(i === 0 ? 'th':'td'); if(i === 0) cell.scope='row'; cell.textContent=text; tr.append(cell);
-    }); tbody.append(tr);
+  document.querySelectorAll('[data-repo]').forEach(b=>b.addEventListener('click',()=>{repo=b.dataset.repo;document.querySelectorAll('[data-repo]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));render();}));
+  bots.addEventListener('change',render);
+  const tbody=document.getElementById('monthly-rows');
+  months.forEach(m=>{
+    const tr=el('tr'),th=el('th','',label(m.month));th.scope='row';tr.append(th);
+    const site=el('td');site.append(link(String(m.site_ben),siteHistory(m.month)));tr.append(site,el('td','',m.game_ben));
+    const bot=el('td');bot.append(link(String(m.site_bot+m.game_bot),siteHistory(m.month)));tr.append(bot,el('td','',m.summary));tbody.append(tr);
   });
-  document.getElementById('ben-total').textContent = months.reduce((s,m)=>s+m.site_ben+m.game_ben,0);
-  document.getElementById('bot-total').textContent = months.reduce((s,m)=>s+m.site_bot+m.game_bot,0);
+  document.getElementById('ben-total').textContent=months.reduce((s,m)=>s+m.site_ben+m.game_ben,0);
+  document.getElementById('bot-total').textContent=months.reduce((s,m)=>s+m.site_bot+m.game_bot,0);
   document.getElementById('site-sha').textContent=data.heads.site.slice(0,12);
+  document.getElementById('site-snapshot').href=`https://github.com/Lordnibbler/railsblog/commit/${data.heads.site}`;
   document.getElementById('game-sha').textContent=data.heads.game.slice(0,12);
   let openStates=[];
-  window.addEventListener('beforeprint',()=>{openStates=[...document.querySelectorAll('details')].map(d=>[d,d.open]);openStates.forEach(([d])=>d.open=true);});
+  window.addEventListener('beforeprint',()=>{openStates=[...document.querySelectorAll('details')].map(d=>[d,d.open]);openStates.filter(([d])=>!d.classList.contains('commit-evidence')).forEach(([d])=>d.open=true);});
   window.addEventListener('afterprint',()=>openStates.forEach(([d,open])=>d.open=open));
   document.getElementById('print').addEventListener('click',()=>window.print());
+  // Autoplay only while visible; explicit user pauses are respected until reload.
+  const video=document.getElementById('game-video'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let visible=false,userPaused=false,automaticPause=false;
+  video.muted=true;
+  const pauseAutomatically=()=>{if(!video.paused){automaticPause=true;video.pause();}};
+  const syncVideo=()=>{if(visible&&!document.hidden&&!reduced.matches&&!userPaused){video.play().catch(()=>{});}else if(!visible||document.hidden||reduced.matches)pauseAutomatically();};
+  video.addEventListener('pause',()=>{if(automaticPause)automaticPause=false;else userPaused=true;});
+  video.addEventListener('play',()=>{userPaused=false;});
+  if(reduced.matches){video.autoplay=false;pauseAutomatically();}
+  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncVideo();},{threshold:0.2});observer.observe(video);
+  document.addEventListener('visibilitychange',syncVideo);reduced.addEventListener('change',syncVideo);
   render();
 })();

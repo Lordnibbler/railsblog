@@ -1,12 +1,12 @@
-BEN RADLER — SCALE YOURSELF
+BEN RADLER : SCALE YOURSELF
 Prepared for Owner, December 2026
 
 Unzip the entire folder, then open index.html in a current browser.
 No installation, account, server, or internet connection is required.
 Keep the assets folder alongside the HTML, CSS, and JavaScript files.
 
-The report includes an embedded SquareCrusher gameplay video, interactive
-monthly activity chart, project case studies, and expandable evidence notes.
+The report includes an embedded SquareCrusher gameplay video, playable opening, interactive
+monthly activity chart and work-area matrix, project case studies, and expandable evidence notes.
 External portfolio, repository, and App Store links require internet access.
 
 Use Print report (or your browser's Print command) to print or save a PDF.
@@ -14,10 +14,10 @@ The print layout expands source notes and the complete monthly summary.
 activity.csv contains the sanitized monthly counts and summaries.
 
 Sources and limitations are documented within the page. Professional accounts
-are summarized from Ben's supplied materials; private source code, internal
+are summarized from my supplied materials; private source code, internal
 documents, demo audio, and raw conversation exports are not included.
 
 Fonts: Raleway and Open Sans, bundled under the SIL Open Font License;
-license files are in assets/. Website photos and game media supplied by Ben.
+license files are in assets/. Website photos and game media from my portfolio.
 
 Contact: ben@benradler.com

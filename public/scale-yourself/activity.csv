@@ -1,13 +1,13 @@
 month,site_ben,site_bot,site_other,game_ben,game_bot,game_other,summary
-2025-12,0,2,0,0,0,0,Dependency maintenance in the site; no Ben-authored commits recorded in these two repos.
-2026-01,3,1,0,0,0,0,Replaced webpack/Shakapacker with esbuild and expanded site tests.
+2025-12,0,2,0,0,0,0,Dependency maintenance in my site; no changes authored by me recorded in these two repos.
+2026-01,3,1,0,0,0,0,Replaced webpack/Shakapacker with esbuild and expanded my site tests.
 2026-02,2,2,0,0,0,0,Updated Tailwind and fixed flash messaging.
-2026-03,4,7,0,0,0,0,Upgraded the site’s Ruby/Rails stack and authentication/admin dependencies.
+2026-03,4,7,0,0,0,0,Upgraded my site’s Ruby/Rails stack and authentication/admin dependencies.
 2026-04,3,6,0,4,0,0,"Expanded SquareCrusher tests, resolved compiler warnings, and fixed a memory leak."
-2026-05,5,3,0,0,0,0,Simplified site CI and container deployment; reduced the JavaScript bundle.
+2026-05,5,3,0,0,0,0,Simplified my site’s CI and container deployment; reduced the JavaScript bundle.
 2026-06,1,4,0,0,0,0,Updated esbuild and maintained site dependencies.
 2026-07,2,9,0,0,0,0,Small site fixes and dependency maintenance.
-2026-08,17,2,0,0,0,0,Built the Creative Engineering Lab; refreshed the frontend and moved the gallery to PostgreSQL.
-2026-09,4,2,0,5,0,0,"Refined SquareCrusher progression, game pacing, scoring, lifecycle, and leaderboard behavior; hardened the Lab."
+2026-08,17,2,0,0,0,0,Built my Creative Engineering Lab; refreshed the frontend and moved the gallery to PostgreSQL.
+2026-09,4,2,0,5,0,0,"Refined SquareCrusher progression, game pacing, scoring, lifecycle, and leaderboard behavior; hardened my Lab."
 2026-10,5,1,0,0,0,0,"Fixed site indexing and Markdown issues, updated dependencies, and refreshed deployment documentation."
 2026-11,2,1,0,0,0,0,Fixed legacy article links and applied framework/security maintenance.
