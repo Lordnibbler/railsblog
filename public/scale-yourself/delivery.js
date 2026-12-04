@@ -7,7 +7,7 @@
   const names=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const monthLabel=m=>`${names[Number(m.slice(5))-1]} ${m.slice(0,4)}`;
   const monthly=document.getElementById('delivery-months');
-  data.months.forEach(m=>{
+  data.months.filter(m=>m.successful_deploys!==null).forEach(m=>{
     const tr=make('tr'),th=make('th',monthLabel(m.month));th.scope='row';tr.append(th);
     tr.append(make('td',m.successful_deploys===null?'Unavailable':m.successful_deploys),make('td',m.deploy_coverage),make('td',m.game_build_bumps),make('td',m.game_version_bumps));monthly.append(tr);
   });

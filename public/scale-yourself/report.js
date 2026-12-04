@@ -15,7 +15,7 @@
     const start=encodeURIComponent(boundary(month)), end=encodeURIComponent(boundary(next));
     return `https://github.com/Lordnibbler/railsblog/commits/${data.heads.site}/?since=${start}&until=${end}`;
   };
-  let repo = 'all', selected = months.length - 1, measure = 'monthly';
+  let repo = 'all', selected = months.length - 1, measure = 'cumulative';
   const chart = document.getElementById('chart');
   const bots = document.getElementById('show-bots');
   const values = m => ({site:repo !== 'game' ? m.site_ben : 0, game:repo !== 'site' ? m.game_ben : 0, bot:bots.checked ? (repo !== 'game' ? m.site_bot : 0) + (repo !== 'site' ? m.game_bot : 0) : 0});
@@ -116,23 +116,13 @@
     render();
   }));
   bots.addEventListener('change',render);
-  const tbody=document.getElementById('monthly-rows');
-  months.forEach(m=>{
-    const tr=el('tr'),th=el('th','',label(m.month));th.scope='row';tr.append(th);
-    const site=el('td');site.append(link(String(m.site_ben),siteHistory(m.month)));tr.append(site,el('td','',m.game_ben));
-    const bot=el('td');bot.append(link(String(m.site_bot+m.game_bot),siteHistory(m.month)));tr.append(bot,el('td','',m.summary));tbody.append(tr);
-  });
   document.getElementById('ben-total').textContent=months.reduce((s,m)=>s+m.site_ben+m.game_ben,0);
   document.getElementById('bot-total').textContent=months.reduce((s,m)=>s+m.site_bot+m.game_bot,0);
-  document.getElementById('site-sha').textContent=data.heads.site.slice(0,12);
-  document.getElementById('site-snapshot').href=`https://github.com/Lordnibbler/railsblog/commit/${data.heads.site}`;
-  document.getElementById('game-sha').textContent=data.heads.game.slice(0,12);
-  let openStates=[];
-  window.addEventListener('beforeprint',()=>{openStates=[...document.querySelectorAll('details')].map(d=>[d,d.open]);openStates.filter(([d])=>!d.classList.contains('commit-evidence')).forEach(([d])=>d.open=true);});
-  window.addEventListener('afterprint',()=>openStates.forEach(([d,open])=>d.open=open));
-  document.getElementById('print').addEventListener('click',()=>window.print());
+  render();
   // Autoplay only while visible; explicit user pauses are respected until reload.
-  const video=document.getElementById('game-video'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const video=document.getElementById('game-video');
+  if (!video) return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let visible=false,userPaused=false,automaticPause=false;
   video.muted=true;
   const pauseAutomatically=()=>{if(!video.paused){automaticPause=true;video.pause();}};
@@ -142,5 +132,4 @@
   if(reduced.matches){video.autoplay=false;pauseAutomatically();}
   const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncVideo();},{threshold:0.2});observer.observe(video);
   document.addEventListener('visibilitychange',syncVideo);reduced.addEventListener('change',syncVideo);
-  render();
 })();
