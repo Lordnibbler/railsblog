@@ -339,10 +339,10 @@
         <section class="section ai-tools-section" id="ai-tools"><div class="wrap">
 <div class="section-heading"><div><p class="eyebrow">From one-off help to a broader practice</p><h2>AI &amp; Tools.</h2></div><p>I use agents to maintain projects, build new experiences, connect creative interests, and focus my learning.</p></div>
 <div class="ai-dashboard">
-<article class="ai-dashboard-card"><h3 class="ai-monthly-heading"><span><strong id="ai-thread-total">253</strong> threads started</span><span>Threads by month</span></h3><div id="ai-monthly" class="usage-chart"></div><p>Thread starts, not completed tasks. Dec 26* covers December 1–3.</p></article>
+<article class="ai-dashboard-card"><h3 class="ai-monthly-heading"><span><strong id="ai-thread-total">253</strong> Codex threads started</span><span>Threads by month</span></h3><div id="ai-monthly" class="usage-chart"></div><p>Thread starts, not completed tasks. Dec 26* covers December 1–3.</p></article>
 <article class="ai-dashboard-card"><h3>Thread start times · Pacific</h3><div id="ai-hours" class="usage-chart"></div><p>Local hour when each thread began; this does not measure hours worked.</p></article>
 </div>
-<noscript><p>Charts require JavaScript. <a href="ai-activity.csv">Read monthly counts in the CSV.</a></p></noscript>
+<noscript><p>Enable JavaScript to view the charts.</p></noscript>
 </div></section>
 <section class="section activity-section" id="activity">
           <div class="wrap">
@@ -357,12 +357,12 @@
 
             <section class="delivery-panel" aria-labelledby="delivery-title">
               <p class="eyebrow">Delivery evidence · production and app versions</p><h3 id="delivery-title">From changes to delivery.</h3>
-              <div class="delivery-totals"><div><strong>18</strong><span>Verified successful deploys<br>Available CircleCI history only</span></div><div><strong>5</strong><span>Recorded game build bumps<br>Distinct changes, not build-number deltas</span></div><div><strong>4</strong><span>App Store releases <br>From recorded version bumps</span></div></div>
+              <div class="delivery-totals"><div><strong>18</strong><span>Verified successful deploys<br>For personal benradler.com site</span></div><div><strong>5</strong><span>Recorded game build bumps<br>Distinct changes, not build-number deltas</span></div><div><strong>4</strong><span>App Store releases <br>From recorded version bumps</span></div></div>
               <p class="delivery-coverage"><strong>CircleCI retains only three months of data.</strong> Available history begins September 5, 2026, so earlier months are omitted below. September is partial, October–November are complete, and December covers days 1–3. Deployments include dependency updates and authored features. Game totals above cover the full report period; all game build and version bumps are listed below.</p>
               <div class="table-scroll"><table><caption>Monthly delivery counts · Pacific time</caption><thead><tr><th scope="col">Month</th><th scope="col">Successful deploys</th><th scope="col">CircleCI coverage</th><th scope="col">Game build bumps</th><th scope="col">Version bumps / assumed releases</th></tr></thead><tbody id="delivery-months"></tbody></table></div>
-              <details><summary>All 18 available deploy jobs</summary><p>Each successful deploy job is counted once by job number. A redeployment would count as another execution, not another feature. Dates use job start time.</p><div class="table-scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Job</th><th scope="col">Status</th><th scope="col">Branch</th><th scope="col">Commit</th><th scope="col">Duration</th></tr></thead><tbody id="delivery-jobs"></tbody></table></div><a href="deployments.csv" download>Download deployment evidence</a></details>
+              <details><summary>All 18 available deploy jobs</summary><p>Each successful deploy job is counted once by job number. A redeployment would count as another execution, not another feature. Dates use job start time.</p><div class="table-scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Job</th><th scope="col">Status</th><th scope="col">Branch</th><th scope="col">Commit</th><th scope="col">Duration</th></tr></thead><tbody id="delivery-jobs"></tbody></table></div></details>
               <details open><summary>All SquareCrusher build and version bumps in the report period</summary><p>Version bumps are treated as App Store releases at my direction; dates come from Git rather than App Store records. Build-only bumps are not claimed as releases. Source branches and merged copies are deduplicated. Build 101 → 119 is one recorded bump, not evidence of 18 successful builds.</p><div class="table-scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Version</th><th scope="col">Build</th><th scope="col">Classification</th><th scope="col">Change</th></tr></thead><tbody id="delivery-releases"></tbody></table></div></details>
-              <noscript><p>Delivery tables require JavaScript. <a href="deployments.csv">Read the deployment evidence CSV</a>.</p></noscript>
+              <noscript><p>Enable JavaScript to view the delivery tables.</p></noscript>
             </section>
             <p class="activity-comparison"><strong>21 → 36 authored commits</strong><br>January - May 2026 compared with
               June-December across my two personal repositories.</p>
@@ -370,7 +370,7 @@
               <div class="console-top">
                 <div><span class="eyebrow">Recorded repository activity</span>
                   <h3>Maintenance and making, side by side.</h3>
-                </div><a href="activity.csv" download class="text-link">Download data</a>
+                </div>
               </div>
               <div class="activity-stats">
                 <div><strong id="ben-total">62</strong><span>My authored commits</span></div>
@@ -394,15 +394,15 @@
               <p class="chart-note">Select a month or milestone for evidence. Counts measure repository activity, not
                 productivity. Empty periods do not imply no work.</p>
               <section id="code-activity" class="code-activity" aria-labelledby="code-title">
-                <div class="console-top"><div><span class="eyebrow">Committed source lines</span><h3 id="code-title">Code added, by language.</h3></div><a href="code-activity.csv" download class="text-link">Download line counts</a></div>
+                <div class="console-top"><div><span class="eyebrow">Committed source lines</span><h3 id="code-title">Code added, by language.</h3></div></div>
                 <p class="chart-note">Ruby, JavaScript, and Swift changes in my authored commits · December 2025–December 3, 2026.</p>
                 <div class="segmented" role="group" aria-label="Filter line counts by repository"><button type="button" data-code-repo="all" aria-pressed="true">Both repos</button><button type="button" data-code-repo="site" aria-pressed="false">Personal site</button><button type="button" data-code-repo="game" aria-pressed="false">SquareCrusher</button></div>
                 <div class="code-language-totals" aria-live="polite"></div>
                 <div class="code-column-labels"><span>Month</span><span>Lines added · stacked by language</span><span>Added</span><span>Removed</span></div>
                 <div class="code-months"></div>
                 <p class="chart-note">* December is partial, through December 3. Bars share one scale within the selected view; colors match the language totals above. Added and removed counts include blank lines, comments, tests, and repeated edits, so they measure change volume, not current codebase size or productivity.</p>
-                <details><summary>How line counts are calculated</summary><p class="chart-note">Git diffs against each commit’s first parent, using the same pinned snapshots and Pacific-time months as the activity chart. Only commits authored by Ben Radler are included; merged changes count once. Counts cover .rb/.rake (plus Gemfile and Rakefile), .js/.mjs/.cjs/.jsx, and .swift files. Dependency, build-output directories, and minified JavaScript are excluded. Other languages and binary files are excluded. Renames are counted as removal plus addition. <a href="code-activity.csv" download>Read all monthly counts</a>.</p></details>
-                <noscript><p>Read the <a href="code-activity.csv">monthly line counts by language</a>.</p></noscript>
+                <details><summary>How line counts are calculated</summary><p class="chart-note">Git diffs against each commit’s first parent, using the same pinned snapshots and Pacific-time months as the activity chart. Only commits authored by Ben Radler are included; merged changes count once. Counts cover .rb/.rake (plus Gemfile and Rakefile), .js/.mjs/.cjs/.jsx, and .swift files. Dependency, build-output directories, and minified JavaScript are excluded. Other languages and binary files are excluded. Renames are counted as removal plus addition.</p></details>
+                <noscript><p>Enable JavaScript to view monthly line counts by language.</p></noscript>
               </section>
               <section class="matrix-section" aria-labelledby="matrix-title">
                 <div class="matrix-heading">
@@ -421,10 +421,7 @@
                 <div id="matrix-detail" class="matrix-detail" aria-live="polite">Select a work area and month to explore
                   the evidence.</div>
               </section>
-              <noscript>
-                <p>The interactive chart requires JavaScript. <a href="activity.csv">Read the complete monthly data and
-                    summaries in the CSV file.</a></p>
-              </noscript>
+              <noscript><p>Enable JavaScript to view the interactive activity chart.</p></noscript>
             </div>
           </div>
         </section>
