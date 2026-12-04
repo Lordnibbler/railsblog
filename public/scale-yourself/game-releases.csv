@@ -1,0 +1,6 @@
+date,month,sha,title,version_before,version,build_before,build,version_bump,build_bump
+2026-04-08,2026-04,71c637df29dd44cefa2a7471016d7b92940a84ad,bump version,1.6.0,1.6.1,97,98,True,True
+2026-09-16,2026-09,65ee7e2c58e74add590d10947d335e826e533a76,Adopt scene lifecycle for iOS 27 (#57),1.6.1,1.6.2,98,99,True,True
+2026-09-17,2026-09,481d6d05f4e7d17e97b3a93cd1a7119e0e24755f,Improve interstitial ad lifecycle and diagnostics (#58),1.6.2,1.6.3,99,100,True,True
+2026-09-28,2026-09,8462b624b6dd39ca037e572d4ba531ca066216fb,Clarify rank progression and Crushmart unlocks (#60),1.6.3,1.6.4,100,101,True,True
+2026-09-28,2026-09,257ad7fda6d493db47493edde6de0aafda5e9caf,Fix five gameplay bugs and add regression coverage (#61),1.6.4,1.6.4,101,119,False,True

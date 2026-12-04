@@ -15,7 +15,7 @@
     const start=encodeURIComponent(boundary(month)), end=encodeURIComponent(boundary(next));
     return `https://github.com/Lordnibbler/railsblog/commits/${data.heads.site}/?since=${start}&until=${end}`;
   };
-  let repo = 'all', selected = 9;
+  let repo = 'all', selected = months.length - 1, measure = 'monthly';
   const chart = document.getElementById('chart');
   const bots = document.getElementById('show-bots');
   const values = m => ({site:repo !== 'game' ? m.site_ben : 0, game:repo !== 'site' ? m.game_ben : 0, bot:bots.checked ? (repo !== 'game' ? m.site_bot : 0) + (repo !== 'site' ? m.game_bot : 0) : 0});
@@ -25,7 +25,7 @@
     for(const event of items) {
       const li=el('li');
       const title=event.url ? link(event.title,event.url) : el('strong','',event.title);
-      li.append(title,el('p','',event.description),el('span','event-source',event.repo==='site' ? `My site · PR #${event.pr}` : 'SquareCrusher · local private repository review'));
+      li.append(title,el('p','',event.description),el('span','event-source',event.source || (event.repo==='site' ? `My site · PR #${event.pr}` : 'SquareCrusher · local private repository review')));
       list.append(li);
     }
     return list;
@@ -60,7 +60,7 @@
     const table=document.getElementById('work-matrix');
     const caption=table.querySelector('caption');table.replaceChildren(caption);
     const head=el('thead'),row=el('tr');const corner=el('th','','Work area');corner.scope='col';row.append(corner);
-    months.forEach(m=>{const th=el('th','',names[Number(m.month.slice(5))-1]);th.scope='col';th.title=label(m.month);row.append(th);});head.append(row);table.append(head);
+    months.forEach(m=>{const th=el('th','',m.month.endsWith('-12') ? `Dec ${m.month.slice(2,4)}${m.month===data.partial_month?'*':''}` : names[Number(m.month.slice(5))-1]);th.scope='col';th.title=label(m.month)+(m.month===data.partial_month?' (through December 3)':'');row.append(th);});head.append(row);table.append(head);
     const body=el('tbody');
     for(const [area,name] of Object.entries(data.areas)) {
       const tr=el('tr'),th=el('th','',name);th.scope='row';tr.append(th);
@@ -89,21 +89,32 @@
     });
   }
   function render() {
-    chart.replaceChildren();const vals=months.map(values),max=Math.max(1,...vals.map(v=>v.site+v.game+v.bot));
+    chart.replaceChildren();chart.style.gridTemplateColumns=`repeat(${months.length},minmax(0,1fr))`;
+    const running={site:0,game:0,bot:0};
+    const vals=months.map(m=>{const v=values(m);if(measure==='monthly')return v;for(const k of Object.keys(running))running[k]+=v[k];return {...running};}),max=Math.max(1,...vals.map(v=>v.site+v.game+v.bot));
     vals.forEach((v,i)=>{
       const total=v.site+v.game+v.bot;
       const b=el('button','month-bar');b.type='button';
-      b.setAttribute('aria-label',`${label(months[i].month)}: ${v.site} site commits I authored, ${v.game} game commits I authored${bots.checked?`, ${v.bot} bot updates`:''}. Read summary and linked evidence.`);
-      b.title=`${label(months[i].month)} · ${total} commits in selected view`;
+      if(months[i].month===data.partial_month)b.classList.add('partial-month');
+      b.setAttribute('aria-label',`${label(months[i].month)}${months[i].month===data.partial_month?' (partial, through December 3)':''}${measure==='cumulative'?' cumulative through this month':''}: ${v.site} site commits I authored, ${v.game} game commits I authored${bots.checked?`, ${v.bot} bot updates`:''}. Read summary and linked evidence.`);
+      b.title=`${label(months[i].month)} · ${total} ${measure} commits${months[i].month===data.partial_month?' (partial month)':''}`;
       const count=el('span','bar-total',total),stack=el('span','bar-stack');stack.style.height=`${total/max*73}%`;
       for(const kind of ['site','game','bot']){const block=el('span',`bar-${kind}`);block.style.height=`${total?v[kind]/total*100:0}%`;stack.append(block);}
-      b.append(count,stack,el('span','bar-label',names[Number(months[i].month.slice(5))-1]));
+      b.append(count,stack,el('span','bar-label',`${names[Number(months[i].month.slice(5))-1]}${months[i].month===data.partial_month?'*':''}`));
       if(events().some(e=>e.month===months[i].month&&e.milestone))b.classList.add('has-milestone');
       b.addEventListener('click',()=>{selected=i;detail();});chart.append(b);
     });
     renderMilestones();detail();renderMatrix();
   }
   document.querySelectorAll('[data-repo]').forEach(b=>b.addEventListener('click',()=>{repo=b.dataset.repo;document.querySelectorAll('[data-repo]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));render();}));
+  document.querySelectorAll('[data-measure]').forEach(b=>b.addEventListener('click',()=>{
+    measure=b.dataset.measure;
+    document.querySelectorAll('[data-measure]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));
+    document.getElementById('chart-measure-note').textContent=measure==='cumulative'
+      ? 'Running total since December 2025, not a measure of acceleration or productivity. Month details show that month’s contributions. December is partial, through December 3.'
+      : 'Commits recorded each month. December is partial, through December 3.';
+    render();
+  }));
   bots.addEventListener('change',render);
   const tbody=document.getElementById('monthly-rows');
   months.forEach(m=>{

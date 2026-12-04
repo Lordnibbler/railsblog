@@ -12,7 +12,13 @@ External portfolio, repository, and App Store links require internet access.
 
 Use Print report (or your browser's Print command) to print or save a PDF.
 The print layout expands source notes and the complete monthly summary.
-activity.csv contains the sanitized monthly counts and summaries.
+activity.csv contains the sanitized monthly counts and summaries, including self-reported
+October-November learning notes. The growth timeline includes Q3-Q4 skill adoption,
+and December 1-3 report work is included as a labeled partial month in the charts.
+The chart offers monthly and cumulative activity views; cumulative totals do not
+measure acceleration or productivity.
+Practice volume is approximate and self-reported; the account screenshot checkpoint
+shows 15 completed problems.
 ai-activity.csv contains monthly personal Codex thread starts and site commits.
 Thread starts are retained metadata, not completed tasks or total ChatGPT usage.
 
@@ -24,3 +30,8 @@ Fonts: Raleway and Open Sans, bundled under the SIL Open Font License;
 license files are in assets/. Website photos and game media from my portfolio.
 
 Contact: ben@benradler.com
+
+Delivery evidence: delivery-monthly.csv, deployments.csv, and game-releases.csv.
+CircleCI coverage begins September 5, 2026; earlier months are unavailable, not zero.
+Version bumps are assumed App Store releases per Ben; dates are inferred from Git.
+Build-number jumps are counted as recorded bump events, not inferred successful builds.

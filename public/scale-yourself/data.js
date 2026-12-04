@@ -1,8 +1,10 @@
 window.REPORT_DATA = {
-  "period": "December 2025 – November 2026",
+  "as_of": "2026-12-03",
+  "partial_month": "2026-12",
+  "period": "December 2025 – December 3, 2026",
   "timezone": "America/Los_Angeles",
   "heads": {
-    "site": "75a77db1e90aa5d31d0c6e364298acca04c46d09",
+    "site": "391ab7b25293ebae5d7cd3eb6b4c50aa08d8c3a3",
     "game": "257ad7fda6d493db47493edde6de0aafda5e9caf"
   },
   "months": [
@@ -687,7 +689,7 @@ window.REPORT_DATA = {
       "game_ben": 0,
       "game_bot": 0,
       "game_other": 0,
-      "summary": "Fixed site indexing and Markdown issues, updated dependencies, and refreshed deployment documentation.",
+      "summary": "Fixed site indexing and Markdown issues, updated dependencies, and refreshed deployment documentation. Began structured coding and system-design practice on October 15 (self-reported).",
       "site_commits": [
         {
           "sha": "3838550fede9d6535335bd156dd4036fe391cdfd",
@@ -741,7 +743,7 @@ window.REPORT_DATA = {
       "game_ben": 0,
       "game_bot": 0,
       "game_other": 0,
-      "summary": "Fixed legacy article links and applied framework/security maintenance.",
+      "summary": "Fixed legacy article links and applied framework/security maintenance. Continued weekday coding and system-design practice with an AI-guided roadmap (self-reported).",
       "site_commits": [
         {
           "sha": "75a77db1e90aa5d31d0c6e364298acca04c46d09",
@@ -763,6 +765,53 @@ window.REPORT_DATA = {
           "subject": "Fix legacy article URLs and malformed Markdown links (#432)",
           "kind": "ben",
           "url": "https://github.com/Lordnibbler/railsblog/commit/2274e1ef890af053a0e8537e4e0b3e66344f7721"
+        }
+      ]
+    },
+    {
+      "month": "2026-12",
+      "site_ben": 5,
+      "site_bot": 0,
+      "site_other": 0,
+      "game_ben": 0,
+      "game_bot": 0,
+      "game_other": 0,
+      "summary": "December 1–3 (partial month): built and refined this interactive report in five authored commits; continued structured learning and SquareCrusher promotion planning (self-reported).",
+      "site_commits": [
+        {
+          "sha": "391ab7b25293ebae5d7cd3eb6b4c50aa08d8c3a3",
+          "month": "2026-12",
+          "subject": "Add personal Codex activity and professional delivery milestones",
+          "kind": "ben",
+          "url": "https://github.com/Lordnibbler/railsblog/commit/391ab7b25293ebae5d7cd3eb6b4c50aa08d8c3a3"
+        },
+        {
+          "sha": "0c7dd44f0f890240bc765f0135232219eaeb41b6",
+          "month": "2026-12",
+          "subject": "Integrate gameplay video and professional contribution flow",
+          "kind": "ben",
+          "url": "https://github.com/Lordnibbler/railsblog/commit/0c7dd44f0f890240bc765f0135232219eaeb41b6"
+        },
+        {
+          "sha": "a55757a22b8c65bb20716ab61d83b439074b3eca",
+          "month": "2026-12",
+          "subject": "Condense Owner report around habits and growth",
+          "kind": "ben",
+          "url": "https://github.com/Lordnibbler/railsblog/commit/a55757a22b8c65bb20716ab61d83b439074b3eca"
+        },
+        {
+          "sha": "d20b923a5b8155c21aa3232578e82555759f01c8",
+          "month": "2026-12",
+          "subject": "Add playable opening and evidence-rich activity views",
+          "kind": "ben",
+          "url": "https://github.com/Lordnibbler/railsblog/commit/d20b923a5b8155c21aa3232578e82555759f01c8"
+        },
+        {
+          "sha": "9226f5a730cdb88e9845cf1abcde7804f068538f",
+          "month": "2026-12",
+          "subject": "Add offline Owner Scale Yourself submission checkpoint",
+          "kind": "ben",
+          "url": "https://github.com/Lordnibbler/railsblog/commit/9226f5a730cdb88e9845cf1abcde7804f068538f"
         }
       ]
     }
@@ -1053,6 +1102,55 @@ window.REPORT_DATA = {
       "description": "Fixed legacy article URLs and malformed Markdown links.",
       "milestone": true,
       "url": "https://github.com/Lordnibbler/railsblog/pull/432"
+    },
+    {
+      "repo": "site",
+      "month": "2026-12",
+      "areas": [
+        "infrastructure"
+      ],
+      "title": "Package an offline report",
+      "description": "Bundled the report and its assets for use without a server or internet connection.",
+      "milestone": false,
+      "url": "https://github.com/Lordnibbler/railsblog/commit/9226f5a730cdb88e9845cf1abcde7804f068538f",
+      "source": "My site · commit 9226f5a"
+    },
+    {
+      "repo": "site",
+      "month": "2026-12",
+      "areas": [
+        "design",
+        "product"
+      ],
+      "title": "Build a playable report opening",
+      "description": "Added the interactive opening, monthly evidence views, and a work-area matrix.",
+      "milestone": true,
+      "url": "https://github.com/Lordnibbler/railsblog/commit/d20b923a5b8155c21aa3232578e82555759f01c8",
+      "source": "My site · commit d20b923"
+    },
+    {
+      "repo": "site",
+      "month": "2026-12",
+      "areas": [
+        "design"
+      ],
+      "title": "Connect gameplay and professional stories",
+      "description": "Integrated the gameplay video and professional contribution flow.",
+      "milestone": false,
+      "url": "https://github.com/Lordnibbler/railsblog/commit/0c7dd44f0f890240bc765f0135232219eaeb41b6",
+      "source": "My site · commit 0c7dd44"
+    },
+    {
+      "repo": "site",
+      "month": "2026-12",
+      "areas": [
+        "ai"
+      ],
+      "title": "Make AI collaboration visible",
+      "description": "Added aggregate personal Codex activity and professional delivery milestones to the report.",
+      "milestone": false,
+      "url": "https://github.com/Lordnibbler/railsblog/commit/391ab7b25293ebae5d7cd3eb6b4c50aa08d8c3a3",
+      "source": "My site · commit 391ab7b"
     }
   ],
   "areas": {

@@ -60,8 +60,41 @@ window.AI_ACTIVITY = {
       "month": "2026-11",
       "codex_threads_started": 2,
       "site_authored_commits": 2
+    },
+    {
+      "month": "2026-12",
+      "codex_threads_started": 2,
+      "site_authored_commits": 5
     }
   ],
-  "total_threads": 55,
-  "first_recorded_month": "2026-01"
+  "total_threads": 57,
+  "first_recorded_month": "2026-01",
+  "active_days": 33,
+  "hourly_starts": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    1,
+    5,
+    4,
+    3,
+    2,
+    7,
+    6,
+    7,
+    5,
+    2,
+    3,
+    1,
+    2,
+    5
+  ],
+  "as_of": "2026-12-03"
 };

@@ -9,5 +9,6 @@ month,site_ben,site_bot,site_other,game_ben,game_bot,game_other,summary
 2026-07,2,9,0,0,0,0,Small site fixes and dependency maintenance.
 2026-08,17,2,0,0,0,0,Built my Creative Engineering Lab; refreshed the frontend and moved the gallery to PostgreSQL.
 2026-09,4,2,0,5,0,0,"Refined SquareCrusher progression, game pacing, scoring, lifecycle, and leaderboard behavior; hardened my Lab."
-2026-10,5,1,0,0,0,0,"Fixed site indexing and Markdown issues, updated dependencies, and refreshed deployment documentation."
-2026-11,2,1,0,0,0,0,Fixed legacy article links and applied framework/security maintenance.
+2026-10,5,1,0,0,0,0,"Fixed site indexing and Markdown issues, updated dependencies, and refreshed deployment documentation. Began structured coding and system-design practice on October 15 (self-reported)."
+2026-11,2,1,0,0,0,0,Fixed legacy article links and applied framework/security maintenance. Continued weekday coding and system-design practice with an AI-guided roadmap (self-reported).
+2026-12,5,0,0,0,0,0,December 1–3 (partial month): built and refined this interactive report in five authored commits; continued structured learning and SquareCrusher promotion planning (self-reported).

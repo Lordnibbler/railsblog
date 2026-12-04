@@ -1,88 +1,495 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Ben Radler: technical and creative. A personal report on building with AI, making useful tools, and helping others work independently.">
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#191334">
-<title>Ben Radler · Scale Yourself</title>
-<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
-<script src="ai-activity.js" defer></script><script src="professional.js" defer></script><script src="data.js" defer></script><script src="report.js" defer></script><script src="playground.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description"
+    content="Ben Radler: technical and creative. A personal report on building with AI, making useful tools, and helping others work independently.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#191334">
+  <title>Ben Radler · Scale Yourself</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="ai-activity.js" defer></script>
+  <script src="professional.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="report.js" defer></script>
+  <script src="delivery-data.js" defer></script>
+  <script src="delivery.js" defer></script>
+  <script src="playground.js" defer></script>
 </head>
+
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav"><a href="#top" class="brand" aria-label="Ben Radler, back to top">BEN RADLER<span>SOFTWARE ENGINEER</span></a><nav aria-label="Report sections"><a href="#approach">Habits</a><a href="#work">Growth</a><a href="#activity">The year</a><a href="#sources">Sources</a></nav><button class="print-button" type="button" id="print">Print report</button></header>
-<main id="main">
-<section class="hero" id="top">
-<div class="hero-grid" aria-hidden="true"></div>
-<div class="wrap hero-inner">
-<div class="eyebrow"><span class="line"></span> A personal report for Owner · Scale Yourself</div>
-<div class="hero-layout"><div><h1>TECHNICAL.<br>CREATIVE.<br><em>MORE POSSIBLE.</em></h1><p class="hero-intro">I build dependable systems with a creative eye, and use AI to bring more of my ideas to life.</p><a class="button yellow" href="#work">My habits & growth</a><div class="hero-byline"><img src="assets/ben.jpg" alt="My photography portrait" width="56" height="56"><span>Engineer. Maker. Photographer.<br><strong>Engineering, photography, and game design.</strong></span></div></div>
-<aside class="playground" aria-labelledby="playground-title">
-<div class="playground-head"><div><span class="eyebrow">A little creative proof</span><h2 id="playground-title">Make something happen.</h2></div><span class="live-label">INTERACTIVE</span></div>
-<div class="play-stats"><span>CRUSHED <b id="play-score">00</b></span><span>COMBO <b id="play-combo">0×</b></span><button type="button" id="play-motion" aria-pressed="false">Pause motion</button></div>
-<div class="play-stage"><canvas id="play-canvas" width="480" height="300" tabindex="0" aria-label="SquareCrusher-inspired playground" aria-describedby="play-help">An interactive square-collecting playground. The Play, Create, and Scale links below offer the same navigation without playing.</canvas><div class="play-overlay" id="play-overlay"><span class="play-glyph" aria-hidden="true">✳</span><strong>A small idea.<br>A little interaction.<br>A lot of possibility.</strong><button type="button" class="button yellow" id="play-start">Let’s play</button><p>Or explore the work below.</p></div></div>
-<p id="play-help" class="play-help">Tap or drag across squares. Keyboard: move with arrow keys, press Space to crush.</p>
-<div class="play-status" id="play-status" role="status">Collect 6 squares for a little celebration.</div>
-<div class="play-destinations"><a href="#squarecrusher"><span>Play</span><small>SquareCrusher</small></a><a href="#lab-story"><span>Create</span><small>My Lab</small></a><a href="#platform-story"><span>Scale</span><small>Shared tools</small></a></div>
-<div class="playground-foot"><span>Inspired by my iOS game · a browser mini-demo</span><button type="button" id="play-reset">Reset</button></div>
-</aside></div>
-<div class="hero-bottom"><span>Prepared with Codex · December 2026</span><span>Professional and personal habits & growth</span></div>
-</div></section>
-<section class="intro section" id="approach"><div class="wrap">
-<div class="section-heading"><div><p class="eyebrow">Habits & growth</p><h2>How I work.</h2></div><p>I use agents to expand what I can build, while staying responsible for design, review, testing, and deployment.</p></div>
-<div class="habits-grid"><article><h3>Plan, refine, verify.</h3><p>I bring ideas, brainstorm with agents, agree on a plan, then iterate through implementation, automated checks, manual testing, and deployment.</p></article><article><h3>Make knowledge reusable.</h3><p>I turn recurring onboarding questions into documentation and skills so other engineers can move forward independently.</p></article><article><h3>Protect focus.</h3><p>I prioritize work, limit context switching, and make room for reviews, collaboration, exercise, and breaks.</p></article><article><h3>Keep creating.</h3><p>Photography, film, and game design keep me experimenting with composition, interaction, and how software feels to use.</p></article></div>
-<div class="tool-row"><span>Tools I use</span><ul aria-label="AI tools I use"><li>Codex</li><li>ChatGPT</li><li>Claude</li><li>Cursor</li><li>Copilot</li></ul></div>
-</div></section>
-<section class="section work-section" id="work"><div class="wrap">
-<div class="section-heading"><div><p class="eyebrow">Growth in practice</p><h2>What changed.</h2></div><p>Returning to frontend work, sustaining a creative product, and helping teams onboard independently.</p></div>
-<article id="squarecrusher" class="game-feature"><div class="game-feature-copy"><h3>A sustained creative practice.</h3><p>SquareCrusher lets me combine engineering and design. I refined gameplay pacing, fixed scoring and input bugs, and made progress toward the next power-up clearer. Agent collaboration helped me keep improving a personal product alongside professional work.</p><a href="https://apps.apple.com/us/app/squarecrusher/id1518515040" target="_blank" rel="noopener noreferrer">View on the App Store</a></div><figure class="game-media compact-game"><video id="game-video" controls autoplay muted loop playsinline preload="metadata" poster="assets/squarecrusher-poster.jpg" aria-label="SquareCrusher gameplay demonstration"><source src="assets/squarecrusher-hq.mp4" type="video/mp4"></video><figcaption>Portfolio gameplay reel; may predate recent improvements.</figcaption></figure></article>
-<div class="project-cards" aria-label="Selected personal and professional projects">
-<article id="lab-story"><span class="project-symbol" aria-hidden="true">◈</span><span class="tag">Personal · 2026</span><h3>My site + Creative Lab</h3><p>Returned to frontend work, migrated the build, and connected photography to AI-assisted analysis.</p><div class="project-fact"><a href="https://github.com/Lordnibbler/railsblog/commits/75a77db1e90aa5d31d0c6e364298acca04c46d09/" target="_blank" rel="noopener noreferrer"><strong>48</strong> authored commits</a><a href="https://benradler.com/lab" target="_blank" rel="noopener noreferrer">Explore my Lab</a></div></article>
-<article id="platform-story"><span class="project-symbol" aria-hidden="true">⇄</span><span class="tag">GM / Cruise · Q1 2026</span><h3>Benchmark pipelines</h3><p>Led CUDA pipeline delivery, added shared observability, and documented the handoff. Framework work also included unit-test benchmarking.</p><div class="project-fact"><strong>Local + CI</strong><span>execution supported</span></div></article>
-<article><span class="project-symbol" aria-hidden="true">↗</span><span class="tag">GM / Cruise · Q1 2026</span><h3>Release migration</h3><p>Co-owned migration planning and helped service owners move through tooling, documentation, and an agent skill.</p><div class="project-fact"><strong>4 services</strong><span>migration support · self-reported</span></div></article>
-<article><span class="project-symbol" aria-hidden="true">⌘</span><span class="tag">GM / Cruise · Q2 2026</span><h3>Skills quality</h3><p>Co-built initial validation, improved skill creation guidance, and grounded priorities in contributor feedback.</p><div class="project-fact"><strong>3 areas</strong><span>formatting · security · collisions</span></div></article>
-<article><span class="project-symbol" aria-hidden="true">◎</span><span class="tag">Cruise · earlier foundation</span><h3>Virtual AV</h3><p>Helped make the vehicle experience remotely testable, connecting systems and explaining the product through demos.</p><div class="project-fact"><strong>Cross-team delivery</strong><span>outside the report-year counts</span></div></article>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav"><a href="#top" class="brand" aria-label="Ben Radler, back to top">BEN RADLER<span>SOFTWARE
+        ENGINEER</span></a>
+    <nav aria-label="Report sections"><a href="#approach">Habits</a><a href="#work">Growth</a><a href="#activity">The
+        year</a><a href="#sources">Sources</a></nav><button class="print-button" type="button" id="print">Print
+      report</button>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="eyebrow"><span class="line"></span> A personal report for Owner · Scale Yourself</div>
+        <div class="hero-layout">
+          <div>
+            <h1>TECHNICAL.<br>&<br><em>CREATIVE.</em></h1>
+            <p class="hero-intro">I've integrated agents across how I build,
+              maintain, learn, and create. They help make my engineering knowledge reusable by others.</p><a
+              class="button yellow" href="#work">My habits & growth</a>
+            <div class="hero-byline"><img src="assets/ben.jpg" alt="My photography portrait" width="56"
+                height="56"><span>Engineer. Maker. Photographer.<br><strong>Engineering, photography, and game
+                  design.</strong></span></div>
+          </div>
+          <aside class="playground" aria-labelledby="playground-title">
+            <div class="playground-head">
+              <div>
+                <h2 id="playground-title">Squarecrusher Mini Demo</h2>
+              </div><span class="live-label">INTERACTIVE</span>
+            </div>
+            <div class="play-stats"><span>CRUSHED <b id="play-score">00</b></span><span>COMBO <b
+                  id="play-combo">0×</b></span><button type="button" id="play-motion" aria-pressed="false">Pause</button></div>
+            <div class="play-stage"><canvas id="play-canvas" width="480" height="300" tabindex="0"
+                aria-label="SquareCrusher-inspired playground" aria-describedby="play-help">An interactive
+                square-collecting playground. The Play, Create, and Scale links below offer the same navigation without
+                playing.</canvas>
+              <div class="play-overlay" id="play-overlay"><span class="play-glyph" aria-hidden="true">✳</span><strong>A
+                  small idea.<br>A little interaction.<br>A lot of possibility.</strong><button type="button"
+                  class="button yellow" id="play-start">Let’s play</button>
+                <p>Or explore the work below.</p>
+              </div>
+            </div>
+            <p id="play-help" class="play-help">Tap or drag across squares. Keyboard: move with arrow keys, press Space
+              to crush.</p>
+            <div class="play-status" id="play-status" role="status">Collect 6 squares for a little celebration.</div>
+            <div class="play-destinations"><a href="#squarecrusher"><span>Play</span><small>SquareCrusher</small></a><a
+                href="#lab-story"><span>Create</span><small>My Lab</small></a><a
+                href="#platform-story"><span>Scale</span><small>Shared tools</small></a></div>
+            <div class="playground-foot"><span>Inspired by my iOS game · a browser mini-demo</span><button type="button"
+                id="play-reset">Reset</button></div>
+          </aside>
+        </div>
+        <div class="hero-bottom"><span>Prepared with Codex · December 2026</span><span>Professional and personal habits
+            & growth</span></div>
+      </div>
+    </section>
+    <section class="intro section" id="approach">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Habits & growth</p>
+            <h2>How I work.</h2>
+          </div>
+          <p>I use agents to expand what I can build, while staying responsible for design, review, testing, and
+            deployment.</p>
+        </div>
+        <div class="habits-grid">
+          <article>
+            <h3>Learning with a plan.</h3>
+            <p>For my current job hunt, I’ve practiced coding and system design. AI helped me build a study roadmap for
+              important patterns and choose design problems that cover the most ground.</p>
+          </article>
+          <article>
+            <h3>Connect creative interests.</h3>
+            <p>I combined my photography and engineering experience in the <a href="https://benradler.com/lab">benradler.com Lab</a>. AI analysis helped define
+              the "why" of how images work compositionally, and discover techniques to try in future photographs.</p>
+          </article>
+          <article>
+            <h3>Think beyond shipping.</h3>
+            <p>With my iOS game SquareCrusher, AI helps me build gameplay mechanisms that keep players engaged, as well as ways for new players to
+              discover the game. Product development now extends into promotion planning.</p>
+          </article>
+          <article>
+            <h3>Reduce recurring effort.</h3>
+            <p>I now use agents for ongoing framework and programming language upgrades on my personal website and iOS games,
+              fully automating testing and deployment. This radically cuts down on time to
+              maintain projects and keep them secure, allowing me to focus on building new experiences.</p>
+          </article>
+        </div>
+        <div class="tool-row"><span>Tools I use</span>
+          <ul aria-label="AI tools I use">
+            <li>Codex</li>
+            <li>ChatGPT</li>
+            <li>Claude</li>
+            <li>Cursor</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section work-section" id="work">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Growth in practice</p>
+            <h2>What changed.</h2>
+          </div>
+          <p>In my work at Cruise & GM and on personal projects, I adopted broad use of agents, unlocking new creative experiences,
+            and sharing engineering knowledge via skills so my peers can put agents to work.</p>
+        </div>
+        <ol class="growth-timeline" aria-label="How my work expanded through 2026">
+          <li><span class="phase-date">Q1 · Build the foundation</span>
+            <h3>Deliver and simplify</h3>
+            <p>Released Data Pipelines framework and initial use cases, added shared observability, and handed off pipelines to service owners.
+              Modernized my personal site’s build and runtime.</p>
+          </li>
+          <li><span class="phase-date">Q2 · Make work repeatable</span>
+            <h3>Tools and conventions</h3>
+            <p>Authored several skills creation guidance and initial validation. Simplified personal CI and deployment and
+              strengthened game tests.</p>
+          </li>
+          <li><span class="phase-date">Q3 · Expand what I can create</span>
+            <h3>Creative product work</h3>
+            <p>Built the photo Lab with agentic analysis and refined SquareCrusher’s progression. In Q3–Q4, several
+              engineers used our migration and ETL skills independently.</p>
+          </li>
+          <li><span class="phase-date">Q4 · Extend the practice</span>
+            <h3>Learning and independent use</h3>
+            <p>Added a structured learning routine from October 15 while the shared skills supported other engineers.
+              Applied AI to prioritizing what to learn next.</p>
+          </li>
+        </ol>
+        <article id="lab-story" class="lab-feature">
+          <p class="eyebrow">Creative Lab · August 2026 onward</p>
+          <h3>A photo library becomes a learning experience.</h3>
+          <p>I used agentic analysis of my existing photo library to turn a static gallery into an interactive,
+            educational experience. It brought together my creative work and software engineering experience in a new
+            part of my site.</p>
+          <div class="lab-outcomes">
+            <div>
+              <h4>For the experience</h4>
+              <p>Photography becomes something to explore and understand through AI-assisted analysis.</p>
+            </div>
+            <div>
+              <h4>For my own practice</h4>
+              <p>I learned why some of my images are more compelling and striking than others, and discovered new
+                compositional techniques to consider when making photographs.</p>
+            </div>
+          </div>
+          <a href="https://benradler.com/lab" target="_blank" rel="noopener noreferrer">Explore my Creative Lab →</a>
+        </article>
+        <article id="squarecrusher" class="game-feature">
+          <div class="game-feature-copy">
+            <h3>From gameplay to reasons to return.</h3>
+            <p>SquareCrusher lets me combine engineering and design. I refined gameplay pacing, fixed scoring and input
+              bugs, and made progress toward the next power-up clearer. I used AI to strengthen the reasons to keep
+              playing. I’m now using it to develop a marketing and promotion plan aimed at growing daily active use;
+              that plan is ongoing, with results still to measure.</p><a
+              href="https://apps.apple.com/us/app/squarecrusher/id1518515040" target="_blank"
+              rel="noopener noreferrer">View on the App Store</a>
+          </div>
+          <figure class="game-media compact-game"><video id="game-video" controls autoplay muted loop playsinline
+              preload="metadata" poster="assets/squarecrusher-poster.jpg"
+              aria-label="SquareCrusher gameplay demonstration">
+              <source src="assets/squarecrusher-hq.mp4" type="video/mp4"></video>
+            <figcaption>Portfolio gameplay reel; may predate recent improvements.</figcaption>
+          </figure>
+        </article>
+        <div class="project-cards" aria-label="Selected personal and professional projects">
+          <article><span class="project-symbol" aria-hidden="true">◈</span><span class="tag">Personal · 2026</span>
+            <h3>My site + Creative Lab</h3>
+            <p>Expanded from maintaining a personal site to building a complete interactive experience around my
+              photography.</p>
+            <div class="project-fact"><a
+                href="https://github.com/Lordnibbler/railsblog/commits/391ab7b25293ebae5d7cd3eb6b4c50aa08d8c3a3/"
+                target="_blank" rel="noopener noreferrer"><strong>53</strong> authored commits through Dec 3</a><a
+                href="https://benradler.com/lab" target="_blank" rel="noopener noreferrer">Explore my Lab</a></div>
+          </article>
+          <article id="platform-story"><span class="project-symbol" aria-hidden="true">⇄</span><span class="tag">GM /
+              Cruise · Q1 2026</span>
+            <h3>Benchmark pipelines</h3>
+            <p>Led CUDA pipeline delivery, added shared observability, and documented the handoff. Framework work also
+              included unit-test benchmarking.</p>
+            <div class="project-fact"><strong>Local + CI</strong><span>execution supported</span></div>
+          </article>
+          <article><span class="project-symbol" aria-hidden="true">↗</span><span class="tag">GM / Cruise · Q1
+              2026</span>
+            <h3>Release migration</h3>
+            <p>Co-owned migration planning and helped service owners move through tooling, documentation, and an agent
+              skill.</p>
+            <div class="project-fact"><strong>4 services</strong><span>migration support · self-reported</span></div>
+          </article>
+          <article><span class="project-symbol" aria-hidden="true">⌘</span><span class="tag">GM / Cruise · Q2
+              2026</span>
+            <h3>Skills quality</h3>
+            <p>Co-built initial validation, improved skill creation guidance, and grounded priorities in contributor
+              feedback.</p>
+            <div class="project-fact"><strong>3 areas</strong><span>formatting · security · collisions</span></div>
+          </article>
+          <article><span class="project-symbol" aria-hidden="true">◎</span><span class="tag">Cruise · earlier
+              foundation</span>
+            <h3>Virtual AV</h3>
+            <p>Helped make the vehicle experience remotely testable, connecting systems and explaining the product
+              through demos.</p>
+            <div class="project-fact"><strong>Cross-team delivery</strong><span>outside the report-year counts</span>
+            </div>
+          </article>
+        </div>
+        <section class="professional-view" aria-labelledby="professional-title">
+          <div class="matrix-heading">
+            <div>
+              <p class="eyebrow">Professional · selected delivery milestones</p>
+              <h3 id="professional-title">From delivery to reusable knowledge.</h3>
+            </div>
+            <p>Completed work from my notes, grouped only as precisely as the evidence allows.</p>
+          </div>
+          <div class="professional-phases">
+            <div class="professional-phase"><span class="phase-date">Q1 2026</span>
+              <h4>Deliver & hand off</h4>
+              <ul>
+                <li>
+                  <details>
+                    <summary>February: CUDA pipeline release</summary>
+                    <p>I led delivery of a standalone benchmarking pipeline supporting local and CI execution.</p>
+                  </details>
+                </li>
+                <li>
+                  <details>
+                    <summary>Shared observability</summary>
+                    <p>I moved monitoring into the framework and added dashboards and operational ownership.</p>
+                  </details>
+                </li>
+                <li>
+                  <details>
+                    <summary>Documented ownership transfer</summary>
+                    <p>I prepared migration guidance, presented the pipeline, and completed its handoff by the end of
+                      Q1.</p>
+                  </details>
+                </li>
+                <li>
+                  <details>
+                    <summary>Release migration support</summary>
+                    <p>I co-owned the migration approach and supported four services with documentation, tooling, and
+                      reusable guidance.</p>
+                  </details>
+                </li>
+              </ul>
+            </div>
+            <div class="professional-phase"><span class="phase-date">Q2 2026</span>
+              <h4>Standardize & validate</h4>
+              <ul>
+                <li>
+                  <details>
+                    <summary>Contributor needs and research</summary>
+                    <p>I investigated skill-sharing options and helped gather contributor pain points to prioritize
+                      practical improvements.</p>
+                  </details>
+                </li>
+                <li>
+                  <details>
+                    <summary>Skill creation guidelines</summary>
+                    <p>I contributed guidance and skill-creator improvements so new contributions followed shared
+                      conventions.</p>
+                  </details>
+                </li>
+                <li>
+                  <details>
+                    <summary>Initial quality checks</summary>
+                    <p>I helped implement and test the initial repository validation workflow. Deterministic checks
+                      enforced rules; semantic findings supported human review.</p>
+                  </details>
+                </li>
+              </ul>
+            </div>
+            <div class="professional-phase"><span class="phase-date">Q3–Q4 2026 · Adoption</span>
+              <h4>Enable independent use</h4>
+              <ul>
+                <li>
+                  <details>
+                    <summary>Release migration skills in use</summary>
+                    <p>Several other engineers used our release migration and data pipeline skills in Q3–Q4. The
+                      migration guidance helped engineers move deployment pipelines from Harness to Buildkite
+                      independently.</p>
+                  </details>
+                </li>
+                <li>
+                  <details>
+                    <summary>New ETL use cases</summary>
+                    <p>The data pipeline skills and documentation helped other engineers onboard new use cases into our
+                      ETL pipeline without needing me alongside them.</p>
+                  </details>
+                </li>
+              </ul>
+              <p class="phase-context">Adoption and timing are based on my recollection. The outcome was independent use
+                by other engineers; no time-savings estimate was recorded.</p>
+            </div>
+          </div>
+          <p class="chart-note">Professional evidence is self-reported. Quarter-level items are not assigned invented
+            months. Cross-repository enforcement, the distribution CLI, and the log-ingestion project did not ship and
+            are excluded. Virtual AV is earlier context.</p>
+        </section>
+        <section class="learning-feature" aria-labelledby="learning-title">
+          <p class="eyebrow">October 15–December 3, 2026 · Personal learning</p>
+          <h3 id="learning-title">A roadmap for learning deliberately.</h3>
+          <p>I practice with NeetCode/LeetCode and Hello Interview, using AI to identify useful patterns and prioritize
+            system-design problems that cover the most concepts. This gives my practice a direction I can refine as I
+            learn.</p>
+          <div class="learning-facts">
+            <div><strong>100+</strong><span>Coding problems practiced<br>Approximate, self-reported</span></div>
+            <div><strong>Mon–Fri</strong><span>Typical routine: 3–5 coding problems and 1–2 system-design problems a
+                day, plus general learning</span></div>
+            <div><strong>15 tracked</strong><span>Screenshot checkpoint:<br>11 easy · 4 medium</span></div>
+          </div>
+          <details>
+            <summary>How the practice evidence is counted</summary>
+            <p>I recall practicing approximately 100 additional coding problems while logged out. The supplied NeetCode
+              screenshot shows 15 completed problems in my account. The headline is an approximate volume of practice,
+              not a verified count of unique problems. The weekday figures describe my typical routine; they are not
+              multiplied into totals or assigned to individual months. System-design practice is self-reported.</p>
+          </details>
+        </section>
+        <section class="section ai-tools-section" id="ai-tools"><div class="wrap">
+<div class="section-heading"><div><p class="eyebrow">From one-off help to a broader practice</p><h2>AI &amp; Tools.</h2></div><p>I use agents to maintain projects, build new experiences, connect creative interests, and focus my learning.</p></div>
+<div class="ai-overview"><h3>Codex · recorded personal site activity</h3><div class="ai-metrics"><div><strong id="ai-thread-total">57</strong><span>threads started</span></div><div><strong id="ai-active-days">33</strong><span>dates with thread starts</span></div><div><strong>1</strong><span>workspace with retained records</span></div></div><p>December 2025–December 3, 2026 · first retained thread in January 2026 · December is partial.</p></div>
+<div class="ai-dashboard">
+<article class="ai-dashboard-card"><h3>Threads by month</h3><div id="ai-monthly" class="usage-chart"></div><p>Thread starts, not completed tasks. Dec 26* covers December 1–3.</p></article>
+<article class="ai-dashboard-card"><h3>Thread start times · Pacific</h3><div id="ai-hours" class="usage-chart"></div><p>Local hour when each thread began; this does not measure hours worked.</p></article>
+<article class="ai-dashboard-card"><h3>Workspaces &amp; coverage</h3><div class="workspace-record"><strong>Personal site + Lab</strong><span><b id="ai-workspace-total">57</b> recorded threads</span></div><div class="workspace-track" aria-hidden="true"><span></span></div><p>Framework upgrades, CI/deployment, the photo Lab, and this report are examples of my AI-assisted work here.</p><div class="workspace-record"><strong>SquareCrusher</strong><span>Usage self-reported</span></div><p>Gameplay improvements and ongoing promotion planning. No retained thread metadata was found for this workspace in the local database reviewed.</p><div class="workspace-record"><strong>Professional work &amp; other AI apps</strong><span>Not measured here</span></div><p>Work-account history and ChatGPT, Claude, Cursor, and Copilot usage are outside this dataset.</p></article>
+<article class="ai-dashboard-card"><h3>How I put AI to work</h3><dl class="ai-use-list">
+<div><dt>Maintain &amp; simplify</dt><dd>Upgrade Ruby and Rails; consolidate CI and deployment into CircleCI.</dd></div>
+<div><dt>Build &amp; explore</dt><dd>Turn my photo library into an interactive, educational Lab through agentic analysis.</dd></div>
+<div><dt>Learn deliberately</dt><dd>Build a roadmap around coding patterns and system-design problems that cover the most ground.</dd></div>
+<div><dt>Improve &amp; grow</dt><dd>Strengthen SquareCrusher’s reasons to return and develop a promotion plan.</dd></div>
+<div><dt>Make knowledge reusable</dt><dd>Create migration and pipeline skills that other engineers can use independently.</dd></div>
+</dl><p>Examples reflect my reported practice; these are not tool-call counts.</p></article>
 </div>
-<section class="professional-view" aria-labelledby="professional-title">
-<div class="matrix-heading"><div><p class="eyebrow">Professional · selected delivery milestones</p><h3 id="professional-title">From delivery to reusable knowledge.</h3></div><p>Completed work from my notes, grouped only as precisely as the evidence allows.</p></div>
-<div class="professional-phases">
-<div class="professional-phase"><span class="phase-date">Q1 2026</span><h4>Deliver & hand off</h4><ul>
-<li><details><summary>February: CUDA pipeline release</summary><p>I led delivery of a standalone benchmarking pipeline supporting local and CI execution.</p></details></li>
-<li><details><summary>Shared observability</summary><p>I moved monitoring into the framework and added dashboards and operational ownership.</p></details></li>
-<li><details><summary>Documented ownership transfer</summary><p>I prepared migration guidance, presented the pipeline, and completed its handoff by the end of Q1.</p></details></li>
-<li><details><summary>Release migration support</summary><p>I co-owned the migration approach and supported four services with documentation, tooling, and reusable guidance.</p></details></li>
-</ul></div>
-<div class="professional-phase"><span class="phase-date">Q2 2026</span><h4>Standardize & validate</h4><ul>
-<li><details><summary>Contributor needs and research</summary><p>I investigated skill-sharing options and helped gather contributor pain points to prioritize practical improvements.</p></details></li>
-<li><details><summary>Skill creation guidelines</summary><p>I contributed guidance and skill-creator improvements so new contributions followed shared conventions.</p></details></li>
-<li><details><summary>Initial quality checks</summary><p>I helped implement and test the initial repository validation workflow. Deterministic checks enforced rules; semantic findings supported human review.</p></details></li>
-</ul></div>
-<div class="professional-phase"><span class="phase-date">Date not established</span><h4>Enable independent use</h4><ul>
-<li><details><summary>Pipeline onboarding skills</summary><p>I authored onboarding skills and documentation so teams could provision resources and define and deploy additional pipelines without needing me alongside them.</p></details></li>
-</ul><p class="phase-context">This demonstrates reuse of my knowledge. It is not a measured increase in delivery speed.</p></div>
-</div><p class="chart-note">Professional evidence is self-reported. Quarter-level items are not assigned invented months. Cross-repository enforcement, the distribution CLI, and the log-ingestion project did not ship and are excluded. Virtual AV is earlier context.</p>
-</section>
-<div class="next-focus" id="growth"><span>What I’m improving next</span><p><strong>Define success earlier.</strong> The registry work showed me that shipping can outpace impact measurement. I want useful outcomes and evaluation criteria defined at the start.</p></div>
+<details class="ai-evidence"><summary>Source notes &amp; comparison with site commits</summary><p class="ai-summary">Top-level personal Codex threads in this site workspace, from retained local metadata. Subagents, other workspaces, and work accounts are excluded. Zero means no retained record, not no AI use. Message counts, token totals, and individual tool-call counts are not reported.</p><div class="ai-trends" id="ai-trends"></div><p class="chart-note">Two separate measures on the same 0–25 count scale. Coincident peaks do not prove AI caused higher output. December includes report-building work. <a href="ai-activity.csv" download>Download monthly activity</a></p></details>
+<noscript><p>Charts require JavaScript. <a href="ai-activity.csv">Read monthly counts in the CSV.</a></p></noscript>
 </div></section>
-<section class="section activity-section" id="activity"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">A supporting view of the year</p><h2>The work,<br>month by month.</h2></div><p>December 2025–November 2026. Personal repository history and retained Codex activity. Professional milestones are shown separately above.</p></div>
-<section class="ai-evidence" aria-labelledby="ai-evidence-title"><div class="console-top"><div><p class="eyebrow">Personal · AI collaboration & delivery</p><h3 id="ai-evidence-title">A larger burst of building in August.</h3></div><a href="ai-activity.csv" download class="text-link">Download AI activity</a></div>
-<p class="ai-summary">55 recorded Codex threads started in my site workspace. August also had the most <a href="https://github.com/Lordnibbler/railsblog/commits/75a77db1e90aa5d31d0c6e364298acca04c46d09/" target="_blank" rel="noopener noreferrer">authored site commits</a>, including the Creative Lab.</p>
-<div class="ai-trends" id="ai-trends"></div><p class="chart-note">Two separate measures, on the same 0–25 count scale. Threads are not completed tasks, and coincident peaks do not prove AI caused higher output. Retained local Codex metadata only; other tools, work accounts, subagents, and this December report are excluded. Zero means no retained record, not no AI use.</p></section>
-<div class="activity-console"><div class="console-top"><div><span class="eyebrow">Recorded repository activity</span><h3>Maintenance and making, side by side.</h3></div><a href="activity.csv" download class="text-link">Download data</a></div><div class="activity-stats"><div><strong id="ben-total">57</strong><span>My authored commits</span></div><div><strong>2</strong><span>Personal repositories</span></div><div><strong id="bot-total">40</strong><span>Bot-authored updates</span></div></div>
-<div class="chart-controls"><div class="segmented" role="group" aria-label="Filter activity by repository"><button type="button" data-repo="all" aria-pressed="true">Both repos</button><button type="button" data-repo="site" aria-pressed="false">Personal site</button><button type="button" data-repo="game" aria-pressed="false">SquareCrusher</button></div><label><input type="checkbox" id="show-bots" checked> Include bot updates</label></div>
-<div class="legend"><span><i class="site-key"></i>My site</span><span><i class="game-key"></i>My game</span><span><i class="bot-key"></i>Bot updates</span></div>
-<div id="chart" class="chart" aria-label="Monthly repository activity. Select a month to read its summary."></div>
-<div class="milestone-rail" id="milestone-rail" aria-label="Selected project milestones"></div>
-<div id="month-detail" class="month-detail" aria-live="polite"></div>
-<p class="chart-note">Select a month or milestone for evidence. Counts measure repository activity, not productivity. Empty periods do not imply no work.</p>
-<section class="matrix-section" aria-labelledby="matrix-title"><div class="matrix-heading"><div><p class="eyebrow">The breadth behind the bars</p><h3 id="matrix-title">What I worked on.</h3></div><p>Selected, evidenced changes by work area. A change can span several areas.</p></div><div class="table-scroll"><table id="work-matrix"><caption>Select a filled cell to see the supporting changes. Empty cells mean no selected evidence, not no work.</caption></table></div><div id="matrix-detail" class="matrix-detail" aria-live="polite">Select a work area and month to explore the evidence.</div></section>
-<details class="monthly-table"><summary>Read the complete monthly summary</summary><div class="table-scroll"><table><caption>Personal repository activity · December 2025–November 2026</caption><thead><tr><th scope="col">Month</th><th scope="col">My site</th><th scope="col">My game</th><th scope="col">Bots</th><th scope="col">Selected work</th></tr></thead><tbody id="monthly-rows"></tbody></table></div></details>
-<noscript><p>The interactive chart requires JavaScript. <a href="activity.csv">Read the complete monthly data and summaries in the CSV file.</a></p></noscript>
-</div></div></section>
-<section class="section sources-section" id="sources"><div class="wrap">
-<p class="eyebrow">Sources & scope</p><p>Prepared with Codex from my repository history, resume, project notes, and reflections. Professional work is self-reported and excludes projected deliveries. Personal Codex counts come from local thread metadata. No professional commit counts or AI speedup estimates were reconstructed.</p>
-<details class="methodology"><summary>Methodology & limitations</summary><ul><li>Chart window: December 2025–November 2026, Pacific time. First-parent commits are classified by author; bot updates are separate. Counts describe repository activity, not productivity.</li><li>Snapshots: <a id="site-snapshot" target="_blank" rel="noopener noreferrer"><code id="site-sha"></code></a> (site), <code id="game-sha"></code> (game). The matrix counts selected changes by documented purpose; one change can span several areas.</li><li>Professional timing comes from my supplied notes: the CUDA release is dated February 2026; other deliveries have quarter-level coverage. Onboarding skills have no confirmed month. Initial skills work was co-built; later cross-repository enforcement, distribution CLI, and log-ingestion work did not ship.</li><li>Private code, source notes, internal URLs, names, personnel information, commercial details, conversation text, and demo audio are excluded. Only generalized professional summaries and aggregate personal usage are bundled. Game media comes from my portfolio; the playable opening was built for this report.</li></ul></details>
-<p><a href="https://benradler.com" target="_blank" rel="noopener noreferrer">benradler.com</a> · <a href="mailto:ben@benradler.com">ben@benradler.com</a></p>
-</div></section>
-</main><footer><div class="wrap"><span>Prepared for Owner · December 2026</span><span>Built with Codex and me · Offline-ready submission</span></div></footer>
-</body></html>
+<section class="section activity-section" id="activity">
+          <div class="wrap">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">A supporting view of the year</p>
+                <h2>The work,<br>month by month.</h2>
+              </div>
+              <p>December 2025–December 3, 2026. Personal repository history and retained Codex activity. Professional
+                milestones are shown separately above.</p>
+            </div>
+
+            <section class="delivery-panel" aria-labelledby="delivery-title">
+              <p class="eyebrow">Delivery evidence · production and app versions</p><h3 id="delivery-title">From changes to delivery.</h3>
+              <div class="delivery-totals"><div><strong>18</strong><span>Verified successful deploys<br>Available CircleCI history only</span></div><div><strong>5</strong><span>Recorded game build bumps<br>Distinct changes, not build-number deltas</span></div><div><strong>4</strong><span>App Store releases assumed<br>From recorded version bumps</span></div></div>
+              <p>Railsblog’s deploy job was added in <a href="https://github.com/Lordnibbler/railsblog/pull/323" target="_blank" rel="noopener noreferrer">May 2025</a> and existed throughout this report year. In <a href="https://github.com/Lordnibbler/railsblog/pull/381" target="_blank" rel="noopener noreferrer">May 2026</a>, I simplified build → test → deploy into test → deploy.</p>
+              <p class="delivery-coverage"><strong>Deployment coverage is incomplete.</strong> CircleCI returned jobs from September 5 onward; older history was unavailable through the API reviewed. September’s deploy count is a lower bound, October–November are complete months within that returned history, and December covers days 1–3. Unavailable months are not zeros. Deployments include dependency updates as well as authored features.</p>
+              <div class="table-scroll"><table><caption>Monthly delivery counts · Pacific time</caption><thead><tr><th scope="col">Month</th><th scope="col">Successful deploys</th><th scope="col">CircleCI coverage</th><th scope="col">Game build bumps</th><th scope="col">Version bumps / assumed releases</th></tr></thead><tbody id="delivery-months"></tbody></table></div>
+              <details><summary>All 18 available deploy jobs</summary><p>Each successful deploy job is counted once by job number. A redeployment would count as another execution, not another feature. Dates use job start time.</p><div class="table-scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Job</th><th scope="col">Status</th><th scope="col">Branch</th><th scope="col">Commit</th><th scope="col">Duration</th></tr></thead><tbody id="delivery-jobs"></tbody></table></div><a href="deployments.csv" download>Download deployment evidence</a></details>
+              <details open><summary>All SquareCrusher build and version bumps in the report period</summary><p>Version bumps are treated as App Store releases at my direction; dates come from Git rather than App Store records. Build-only bumps are not claimed as releases. Source branches and merged copies are deduplicated. Build 101 → 119 is one recorded bump, not evidence of 18 successful builds.</p><div class="table-scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Version</th><th scope="col">Build</th><th scope="col">Classification</th><th scope="col">Change</th></tr></thead><tbody id="delivery-releases"></tbody></table></div><a href="game-releases.csv" download>Download game version evidence</a></details>
+              <p class="delivery-download"><a href="delivery-monthly.csv" download>Download monthly delivery counts</a></p>
+              <noscript><p>Read the linked CSV files for full delivery evidence.</p></noscript>
+            </section>
+            <p class="activity-comparison"><strong>21 → 36 authored commits</strong><br>December–May compared with
+              June–November across my two personal repositories. Recorded activity was higher in the second half, with
+              much of it concentrated in August. These counts support the project stories; they do not measure overall
+              productivity.</p>
+            <div class="activity-console">
+              <div class="console-top">
+                <div><span class="eyebrow">Recorded repository activity</span>
+                  <h3>Maintenance and making, side by side.</h3>
+                </div><a href="activity.csv" download class="text-link">Download data</a>
+              </div>
+              <div class="activity-stats">
+                <div><strong id="ben-total">62</strong><span>My authored commits</span></div>
+                <div><strong>2</strong><span>Personal repositories</span></div>
+                <div><strong id="bot-total">40</strong><span>Bot-authored updates</span></div>
+              </div>
+              <div class="chart-controls">
+                <div class="segmented" role="group" aria-label="Filter activity by repository"><button type="button"
+                    data-repo="all" aria-pressed="true">Both repos</button><button type="button" data-repo="site"
+                    aria-pressed="false">Personal site</button><button type="button" data-repo="game"
+                    aria-pressed="false">SquareCrusher</button></div><label><input type="checkbox" id="show-bots">
+                  Include bot updates</label>
+              </div>
+              <div class="segmented trajectory-controls" role="group" aria-label="Chart measure"><button type="button" data-measure="monthly" aria-pressed="true">Monthly activity</button><button type="button" data-measure="cumulative" aria-pressed="false">Cumulative activity</button></div><p id="chart-measure-note" class="chart-note">Commits recorded each month. December is partial, through December 3.</p>
+<div class="legend"><span><i class="site-key"></i>My site</span><span><i class="game-key"></i>My
+                  game</span><span><i class="bot-key"></i>Bot updates</span></div>
+              <div id="chart" class="chart"
+                aria-label="Monthly repository activity. Select a month to read its summary."></div>
+              <div class="milestone-rail" id="milestone-rail" aria-label="Selected project milestones"></div>
+              <div id="month-detail" class="month-detail" aria-live="polite"></div>
+              <p class="chart-note">Select a month or milestone for evidence. Counts measure repository activity, not
+                productivity. Empty periods do not imply no work.</p>
+              <section class="matrix-section" aria-labelledby="matrix-title">
+                <div class="matrix-heading">
+                  <div>
+                    <p class="eyebrow">The breadth behind the bars</p>
+                    <h3 id="matrix-title">What I worked on.</h3>
+                  </div>
+                  <p>Selected, evidenced changes by work area. A change can span several areas.</p>
+                </div>
+                <div class="table-scroll">
+                  <table id="work-matrix">
+                    <caption>Select a filled cell to see the supporting changes. Empty cells mean no selected evidence,
+                      not no work.</caption>
+                  </table>
+                </div>
+                <div id="matrix-detail" class="matrix-detail" aria-live="polite">Select a work area and month to explore
+                  the evidence.</div>
+              </section>
+              <details class="monthly-table">
+                <summary>Read the complete monthly summary</summary>
+                <div class="table-scroll">
+                  <table>
+                    <caption>Personal repository activity and learning notes · December 2025–December 3, 2026</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Month</th>
+                        <th scope="col">My site</th>
+                        <th scope="col">My game</th>
+                        <th scope="col">Bots</th>
+                        <th scope="col">Selected work</th>
+                      </tr>
+                    </thead>
+                    <tbody id="monthly-rows"></tbody>
+                  </table>
+                </div>
+              </details>
+              <noscript>
+                <p>The interactive chart requires JavaScript. <a href="activity.csv">Read the complete monthly data and
+                    summaries in the CSV file.</a></p>
+              </noscript>
+            </div>
+          </div>
+        </section>
+        <section class="section sources-section" id="sources">
+          <div class="wrap">
+            <p class="eyebrow">Sources & scope</p>
+            <p>Prepared with Codex from my repository history, resume, project notes, and reflections. Professional work
+              is self-reported and excludes projected deliveries. Personal Codex counts come from local thread metadata.
+              No professional commit counts or AI speedup estimates were reconstructed.</p>
+            <details class="methodology">
+              <summary>Methodology & limitations</summary>
+              <ul>
+                <li>Chart window: December 2025–December 3, 2026, Pacific time. First-parent commits are classified by
+                  author; bot updates are separate. Counts describe repository activity, not productivity.</li>
+                <li>Snapshots: <a id="site-snapshot" target="_blank" rel="noopener noreferrer"><code
+                      id="site-sha"></code></a> (site), <code id="game-sha"></code> (game). The matrix counts selected
+                  changes by documented purpose; one change can span several areas.</li>
+                <li>Professional timing comes from my supplied notes: the CUDA release is dated February 2026; other
+                  deliveries have quarter-level coverage. My follow-up recollection places independent use of release
+                  migration and ETL onboarding skills in Q3–Q4 2026; exact adoption months are not established. Initial
+                  skills work was co-built; later cross-repository enforcement, distribution CLI, and log-ingestion work
+                  did not ship.</li>
+                <li>Learning evidence combines my reported October 15 start date and weekday routine with a NeetCode
+                  screenshot showing 15 completed problems. Approximately 100 additional logged-out problems are
+                  self-reported. No monthly learning totals or measured DAU improvement are claimed. December 1–3 report
+                  work is a separate partial-month update.</li>
+                <li>Private code, source notes, internal URLs, names, personnel information, commercial details,
+                  conversation text, and demo audio are excluded. Only generalized professional summaries and aggregate
+                  personal usage are bundled. Game media comes from my portfolio; the playable opening was built for
+                  this report.</li>
+              </ul>
+            </details>
+            <p><a href="https://benradler.com" target="_blank" rel="noopener noreferrer">benradler.com</a> · <a
+                href="mailto:ben@benradler.com">ben@benradler.com</a></p>
+          </div>
+        </section>
+  </main>
+  <footer>
+    <div class="wrap"><span>Prepared for Owner · December 2026</span><span>Built with Codex and me · Offline-ready
+        submission</span></div>
+  </footer>
+</body>
+
+</html>
