@@ -394,14 +394,24 @@ const setupCompositionStudio = () => {
     const stripBounds = filmstrip.getBoundingClientRect(); const thumbnailBounds = thumbnail.getBoundingClientRect();
     filmstrip.scrollTo({ left: filmstrip.scrollLeft + thumbnailBounds.left - stripBounds.left - (stripBounds.width - thumbnailBounds.width) / 2, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   }
-  const setTrackOffset = (offset, animate = false) => { track.style.transition = animate ? '' : 'none'; track.style.transform = !offset ? 'translate3d(0, 0, 0)' : `translate3d(${typeof offset === 'number' ? `${offset}px` : offset}, 0, 0)`; };
+  let trackAnimation = 0; let trackAnimationDone = null;
+  const setTrackOffset = (offset) => { track.style.transition = 'none'; track.style.transform = `translateX(${!offset ? 0 : offset}${typeof offset === 'number' || !offset ? 'px' : ''})`; };
   const readTrackOffset = () => { const transform = getComputedStyle(track).transform; return !transform || transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m41; };
-  const freezeTrack = () => { const offset = readTrackOffset(); setTrackOffset(offset); return offset; };
-  const trackSettled = () => new Promise((resolve) => {
-    if (reducedMotion.matches) { resolve(); return; }
-    const finish = (event) => { if (event && (event.target !== track || event.propertyName !== 'transform')) return; track.removeEventListener('transitionend', finish); window.clearTimeout(fallback); resolve(); };
-    const fallback = window.setTimeout(finish, 600); track.addEventListener('transitionend', finish);
+  const stopTrackAnimation = () => { if (trackAnimation) cancelAnimationFrame(trackAnimation); trackAnimation = 0; const done = trackAnimationDone; trackAnimationDone = null; if (done) done(); };
+  const animateTrackTo = (target) => new Promise((resolve) => {
+    stopTrackAnimation();
+    const from = readTrackOffset();
+    if (reducedMotion.matches || Math.abs(from - target) < 0.5) { setTrackOffset(target); resolve(); return; }
+    const started = performance.now(); trackAnimationDone = resolve;
+    const tick = (now) => {
+      const progress = Math.min(1, (now - started) / 320); const eased = 1 - (1 - progress) ** 3;
+      track.style.transform = `translateX(${from + (target - from) * eased}px)`;
+      if (progress < 1) trackAnimation = requestAnimationFrame(tick);
+      else { trackAnimation = 0; trackAnimationDone = null; setTrackOffset(target); resolve(); }
+    };
+    trackAnimation = requestAnimationFrame(tick);
   });
+  const freezeTrack = () => { const offset = readTrackOffset(); stopTrackAnimation(); setTrackOffset(offset); return offset; };
   const waitForDecode = async (element) => {
     let timeout;
     try {
@@ -418,13 +428,14 @@ const setupCompositionStudio = () => {
   let sliding = false; let gesture; let motion = 0; let activeSlide = null;
   const showMainPhoto = (url) => { if (image.getAttribute('src') !== url) image.src = url; };
   const slideDistance = () => { const gap = getComputedStyle(stage).getPropertyValue('--composition-slide-gap').trim(); const gapPx = gap.endsWith('rem') ? parseFloat(gap) * parseFloat(getComputedStyle(document.documentElement).fontSize) : parseFloat(gap) || 16; return stage.clientWidth + gapPx; };
-  const cancelSlide = () => { if (!sliding) return freezeTrack(); const offset = freezeTrack(); motion += 1; sliding = false; activeSlide = null; showMainPhoto(photos[selected].url); return offset; };
-  const finishActiveSlide = () => { if (!activeSlide) return; const target = activeSlide.index; motion += 1; sliding = false; activeSlide = null; selected = target; showMainPhoto(photos[selected].url); setTrackOffset(0); renderPhoto(); };
+  const cancelSlide = () => { if (!sliding) return freezeTrack(); motion += 1; sliding = false; activeSlide = null; const offset = freezeTrack(); showMainPhoto(photos[selected].url); return offset; };
+  const finishActiveSlide = () => { if (!activeSlide) return; const target = activeSlide.index; motion += 1; sliding = false; activeSlide = null; selected = target; showMainPhoto(photos[selected].url); stopTrackAnimation(); setTrackOffset(0); renderPhoto(); };
   const takeOverSlide = () => {
     if (!sliding || !activeSlide) return Math.abs(readTrackOffset()) > 0.5 ? freezeTrack() : 0;
+    motion += 1; sliding = false;
     const offset = freezeTrack(); const direction = activeSlide.direction; const target = activeSlide.index; const distance = slideDistance();
     const progress = direction > 0 ? -offset / distance : offset / distance;
-    motion += 1; sliding = false; activeSlide = null;
+    activeSlide = null;
     if (progress >= 0.5) {
       showMainPhoto(photos[target].url);
       if (image.complete && image.naturalWidth) {
@@ -438,7 +449,7 @@ const setupCompositionStudio = () => {
   const slideTo = async (index, direction) => {
     if (index === selected && !sliding) return;
     if (sliding) cancelSlide();
-    if (index === selected) { setTrackOffset(0, true); trackSettled().then(() => { if (!gesture?.dragging && !sliding) root.classList.remove('is-swiping'); }); return; }
+    if (index === selected) { animateTrackTo(0).then(() => { if (!gesture?.dragging && !sliding) root.classList.remove('is-swiping'); }); return; }
     beginPhotoChange();
     if (reducedMotion.matches) { setTrackOffset(0); root.classList.remove('is-swiping'); selected = index; renderPhoto(); return; }
     const id = ++motion;
@@ -447,7 +458,7 @@ const setupCompositionStudio = () => {
       const peek = peeks[direction]; if (peek.getAttribute('src') !== photos[index].url) peek.src = photos[index].url; peek.hidden = false;
       await waitForDecode(peek);
       if (id !== motion) return;
-      setTrackOffset(`calc(${-direction} * (100% + var(--composition-slide-gap)))`, true); await trackSettled();
+      await animateTrackTo(-direction * slideDistance());
       if (id !== motion) return;
       showMainPhoto(photos[index].url);
       await waitForDecode(image);
@@ -468,12 +479,12 @@ const setupCompositionStudio = () => {
     const { dragging, offset, velocity, lastTime } = gesture;
     gesture = null;
     if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
-    if (!dragging) { if (!sliding && Math.abs(offset) > 0.5) { setTrackOffset(0, true); trackSettled().then(() => { if (!gesture?.dragging && !sliding) root.classList.remove('is-swiping'); }); } else if (!sliding) root.classList.remove('is-swiping'); return; }
+    if (!dragging) { if (!sliding && Math.abs(offset) > 0.5) { animateTrackTo(0).then(() => { if (!gesture?.dragging && !sliding) root.classList.remove('is-swiping'); }); } else if (!sliding) root.classList.remove('is-swiping'); return; }
     const direction = offset < 0 ? 1 : -1; const target = neighborIndex(direction);
     const flicked = event.timeStamp - lastTime <= flickMaxIdle
       && Math.abs(velocity) > .45 && Math.sign(velocity) === Math.sign(offset) && Math.abs(offset) > 24;
     if (commit && target !== null && (flicked || Math.abs(offset) > stage.clientWidth * .3)) { slideTo(target, direction); return; }
-    setTrackOffset(0, true); trackSettled().then(() => { if (!gesture?.dragging && !sliding) root.classList.remove('is-swiping'); });
+    animateTrackTo(0).then(() => { if (!gesture?.dragging && !sliding) { root.classList.remove('is-swiping'); void image.offsetWidth; } });
   };
   stage.addEventListener('dragstart', (event) => event.preventDefault());
   stage.addEventListener('pointerdown', (event) => {

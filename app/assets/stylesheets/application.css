@@ -279,9 +279,9 @@ body {
     .composition-panel { min-height: 0; overflow: auto; }
     .composition-stage.allows-mouse-swipe { cursor: grab; -webkit-user-select: none; user-select: none; }
     .composition-studio.is-swiping .composition-stage.allows-mouse-swipe { cursor: grabbing; }
-    .composition-track { position: relative; width: 100%; height: 100%; transition: transform .38s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
-    .composition-track > [data-composition-image] { width: 100%; height: 100%; object-fit: contain; transition: filter .45s ease, transform .45s ease; }
-    .composition-peek { position: absolute; top: 0; width: 100%; height: 100%; object-fit: contain; }
+    .composition-track { position: relative; width: 100%; height: 100%; transition: none; }
+    .composition-track > [data-composition-image] { width: 100%; height: 100%; object-fit: contain; transition: filter .45s ease; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+    .composition-peek { position: absolute; top: 0; width: 100%; height: 100%; object-fit: contain; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
     .composition-peek[hidden] { display: none !important; }
     .composition-peek[data-composition-peek="previous"] { right: calc(100% + var(--composition-slide-gap)); }
     .composition-peek[data-composition-peek="next"] { left: calc(100% + var(--composition-slide-gap)); }
