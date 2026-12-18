@@ -292,6 +292,65 @@ const setupCompositionStudio = () => {
   const stage = root.querySelector('[data-composition-stage]'); const track = root.querySelector('[data-composition-track]'); const filmstrip = root.querySelector('.composition-filmstrip > div');
   const peeks = { [-1]: root.querySelector('[data-composition-peek="previous"]'), 1: root.querySelector('[data-composition-peek="next"]') };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const overlay = root.querySelector('.composition-overlay');
+  const absoluteUrl = (value) => { try { return new URL(value, window.location.href).href; } catch { return ''; } };
+  let loadedSrc = '';
+  let heightFrame = 0;
+  let heightTarget = null;
+  const frameHeightFor = (photo) => {
+    const width = stage.clientWidth;
+    const aspect = Number(photo?.width) / Number(photo?.height);
+    return width > 0 && Number.isFinite(aspect) && aspect > 0 ? width / aspect : null;
+  };
+  const sizeImage = (element, photo) => { const height = frameHeightFor(photo); if (height) element.style.height = `${height}px`; };
+  const adoptNaturalSize = (element, photo) => {
+    const src = absoluteUrl(element.currentSrc || element.src);
+    if (!photo || !src || src !== absoluteUrl(photo.url) || src !== loadedSrc || element.naturalWidth <= 0 || element.naturalHeight <= 0) return photo;
+    photo.width = element.naturalWidth;
+    photo.height = element.naturalHeight;
+    return photo;
+  };
+  const stackedLayout = window.matchMedia('(max-width: 767px)');
+  // The stage is a grid item. Its row otherwise stays taller than a landscape frame after a portrait, leaving a gap above the reading.
+  const applyFrameHeight = (height) => {
+    const pixels = `${height}px`;
+    stage.style.height = pixels;
+    stage.style.setProperty('--composition-frame-height', pixels);
+    stage.parentElement.style.gridTemplateRows = stackedLayout.matches ? `${pixels} auto` : '';
+  };
+  const setFrameHeight = (height, animate = true) => {
+    if (!Number.isFinite(height) || height <= 0) return;
+    if (heightFrame && heightTarget !== null && Math.abs(heightTarget - height) < 0.5) return;
+    window.cancelAnimationFrame(heightFrame);
+    heightFrame = 0;
+    heightTarget = height;
+    const from = stage.getBoundingClientRect().height;
+    const shouldAnimate = animate && !reducedMotion.matches && from > 0 && Math.abs(from - height) > 1;
+    if (!shouldAnimate) { stage.classList.remove('is-dragging'); applyFrameHeight(height); return; }
+    stage.classList.add('is-dragging');
+    const started = performance.now();
+    const tick = (now) => {
+      const progress = Math.min(1, (now - started) / 380);
+      const eased = 1 - ((1 - progress) ** 3);
+      const done = progress === 1;
+      applyFrameHeight(done ? height : from + (height - from) * eased);
+      heightFrame = done ? 0 : window.requestAnimationFrame(tick);
+      if (done) stage.classList.remove('is-dragging');
+    };
+    heightFrame = window.requestAnimationFrame(tick);
+  };
+  const fitOverlay = () => { overlay.style.height = image.style.height || '100%'; };
+  const syncSettledFrame = (animate = true) => {
+    const photo = adoptNaturalSize(image, photos[selected]); sizeImage(image, photo); const height = frameHeightFor(photo); if (!height) return;
+    setFrameHeight(height, animate);
+    fitOverlay();
+  };
+  image.addEventListener('load', () => {
+    loadedSrc = absoluteUrl(image.currentSrc || image.src);
+    if (gesture?.dragging || sliding) return;
+    syncSettledFrame();
+  });
+  window.addEventListener('resize', () => { if (gesture?.dragging || sliding) return; sizeImage(image, photos[selected]); [-1, 1].forEach((direction) => sizeImage(peeks[direction], photos[wrapIndex(selected + direction)])); syncSettledFrame(false); });
   let selected = 0; let technique = 'thirds'; let features = fallbackPhotoFeatures(photos[0]); let renderVersion = 0;
   const techniqueCopy = () => ({
     thirds: ['Balance across the frame', `The strongest measurable detail sits near ${Math.round(features.saliencyX)}% × ${Math.round(features.saliencyY)}%. The thirds grid reveals whether that visual weight is centered, counterbalanced, or deliberately held toward an edge.`],
@@ -364,7 +423,7 @@ const setupCompositionStudio = () => {
   };
   const wrapIndex = (index) => (index + photos.length) % photos.length;
   const neighborIndex = (direction) => { const index = selected + direction; return index >= 0 && index < photos.length ? index : null; };
-  function preparePeeks() { [-1, 1].forEach((direction) => { peeks[direction].src = photos[wrapIndex(selected + direction)].url; peeks[direction].hidden = photos.length < 2; }); }
+  function preparePeeks() { [-1, 1].forEach((direction) => { const photo = photos[wrapIndex(selected + direction)]; peeks[direction].src = photo.url; sizeImage(peeks[direction], photo); peeks[direction].hidden = photos.length < 2; }); }
   function scrollFilmstripToSelection() {
     const thumbnail = filmstrip?.querySelector(`[data-composition-select="${selected}"]`); if (!thumbnail) return;
     const stripBounds = filmstrip.getBoundingClientRect(); const thumbnailBounds = thumbnail.getBoundingClientRect();
@@ -392,18 +451,25 @@ const setupCompositionStudio = () => {
   let sliding = false; let gesture;
   const slideTo = async (index, direction) => {
     if (sliding || index === selected) return;
-    if (reducedMotion.matches) { setTrackOffset(0); root.classList.remove('is-swiping'); selected = index; root.classList.add('is-reading-pending'); renderPhoto(); return; }
+    const fromHeight = frameHeightFor(photos[selected]); const toHeight = frameHeightFor(photos[index]);
+    if (reducedMotion.matches) { setTrackOffset(0); root.classList.remove('is-swiping'); selected = index; sizeImage(image, photos[index]); setFrameHeight(toHeight, false); root.classList.add('is-reading-pending'); renderPhoto(); return; }
     sliding = true; root.classList.add('is-swiping'); root.classList.add('is-reading-pending');
+    if (toHeight) setFrameHeight(toHeight, true);
+    sizeImage(peeks[direction], photos[index]);
     try {
       const peek = peeks[direction]; if (peek.src !== photos[index].url) peek.src = photos[index].url; peek.hidden = false;
       await waitForDecode(peek);
       setTrackOffset(`calc(${-direction} * (100% + var(--composition-slide-gap)))`, true); await trackSettled();
-      image.src = photos[index].url;
+      image.src = photos[index].url; sizeImage(image, photos[index]);
       await waitForDecode(image);
+      adoptNaturalSize(image, photos[index]); sizeImage(image, photos[index]);
       selected = index;
+      const settledHeight = frameHeightFor(photos[index]);
+      if (settledHeight && (!toHeight || Math.abs(settledHeight - toHeight) > 1)) setFrameHeight(settledHeight, true);
       renderPhoto();
     } finally {
       setTrackOffset(0); sliding = false; root.classList.remove('is-swiping');
+      if (absoluteUrl(image.currentSrc || image.src) === loadedSrc) syncSettledFrame();
     }
   };
   const step = (direction) => slideTo(wrapIndex(selected + direction), direction);
@@ -420,7 +486,7 @@ const setupCompositionStudio = () => {
     const flicked = event.timeStamp - lastTime <= flickMaxIdle
       && Math.abs(velocity) > .45 && Math.sign(velocity) === Math.sign(offset) && Math.abs(offset) > 24;
     if (commit && target !== null && (flicked || Math.abs(offset) > stage.clientWidth * .3)) { slideTo(target, direction); return; }
-    setTrackOffset(0, true); trackSettled().then(() => { if (!gesture?.dragging && !sliding) root.classList.remove('is-swiping'); });
+    setFrameHeight(frameHeightFor(photos[selected]), true); setTrackOffset(0, true); trackSettled().then(() => { if (!gesture?.dragging && !sliding) root.classList.remove('is-swiping'); });
   };
   stage.addEventListener('dragstart', (event) => event.preventDefault());
   stage.addEventListener('pointerdown', (event) => {
@@ -444,7 +510,12 @@ const setupCompositionStudio = () => {
       if (elapsed > 0) gesture.velocity = (elapsed <= flickMaxIdle ? gesture.velocity * .2 : 0) + (event.clientX - gesture.lastX) / elapsed * .8;
       gesture.lastX = event.clientX; gesture.lastTime = event.timeStamp;
     }
-    gesture.offset = neighborIndex(dx < 0 ? 1 : -1) === null ? dx * .3 : dx; setTrackOffset(`${gesture.offset}px`);
+    const direction = dx < 0 ? 1 : -1; const atEdge = neighborIndex(direction) === null;
+    const edgeLimit = stage.clientWidth * .32;
+    gesture.offset = atEdge ? Math.sign(dx) * Math.min(Math.abs(dx) * .3, edgeLimit) : dx;
+    setTrackOffset(`${gesture.offset}px`);
+    const fromHeight = frameHeightFor(photos[selected]); const neighbor = neighborIndex(direction); const toHeight = frameHeightFor(photos[neighbor ?? selected]);
+    if (fromHeight && toHeight && !atEdge) setFrameHeight(fromHeight + (toHeight - fromHeight) * Math.min(1, Math.abs(gesture.offset) / stage.clientWidth), false);
   });
   stage.addEventListener('pointerup', (event) => endGesture(event, true));
   stage.addEventListener('pointercancel', endGesture);
@@ -459,7 +530,7 @@ const setupCompositionStudio = () => {
     if (!visible) return;
     event.preventDefault(); step(event.key === 'ArrowRight' ? 1 : -1);
   });
-  renderPhoto();
+  setFrameHeight(frameHeightFor(photos[0]), false); sizeImage(image, photos[0]); fitOverlay(); renderPhoto();
 };
 
 const setupSiteControlRoom = () => {

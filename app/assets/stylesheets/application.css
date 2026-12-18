@@ -275,15 +275,17 @@ body {
     .composition-progress { color: rgb(255 255 255 / .3); font: .62rem monospace; }
     .composition-progress [data-composition-index] { color: white; }
     .composition-workspace { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(18rem, .65fr); min-height: 43rem; }
-    .composition-stage { --composition-slide-gap: 1rem; position: relative; min-width: 0; overflow: hidden; background: #07050e; touch-action: pan-y pinch-zoom; }
+    .composition-stage { --composition-slide-gap: 1rem; --composition-frame-height: 20rem; position: relative; align-self: start; width: 100%; height: var(--composition-frame-height); min-width: 0; min-height: 0; overflow: hidden; background: #07050e; touch-action: pan-y pinch-zoom; }
+    .composition-stage.is-dragging { transition: none; }
     .composition-stage.allows-mouse-swipe { cursor: grab; -webkit-user-select: none; user-select: none; }
     .composition-studio.is-swiping .composition-stage.allows-mouse-swipe { cursor: grabbing; }
     .composition-track { position: relative; width: 100%; height: 100%; transition: transform .38s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
-    .composition-track > [data-composition-image] { width: 100%; height: 100%; object-fit: cover; transition: filter .45s ease, transform .45s ease; }
-    .composition-peek { position: absolute; top: 0; width: 100%; height: 100%; object-fit: cover; }
-    .composition-peek[data-composition-peek="previous"] { right: calc(100% + var(--composition-slide-gap)); }
+    .composition-track > [data-composition-image], .composition-peek { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; -webkit-transform: translateZ(0); transform: translateZ(0); }
+    .composition-track > [data-composition-image] { transition: filter .45s ease; }
+    .composition-peek[hidden] { display: none !important; }
+    .composition-peek[data-composition-peek="previous"] { right: auto; left: calc(-100% - var(--composition-slide-gap)); }
     .composition-peek[data-composition-peek="next"] { left: calc(100% + var(--composition-slide-gap)); }
-    .composition-studio.is-swiping .composition-overlay { opacity: 0; }
+    .composition-studio.is-swiping .composition-overlay, .composition-studio.is-reading-pending .composition-overlay { opacity: 0; transition: none; }
     .composition-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
     .composition-overlay { transition: opacity .3s ease; }
     .composition-overlay [data-overlay] { opacity: 0; transition: opacity .45s ease; }
@@ -525,7 +527,6 @@ body {
         .constellation-axes button { flex-shrink: 0; }
         .lab-page .glass-panel.eye-console { grid-template-columns: 1fr; }
         .composition-workspace { grid-template-columns: 1fr; }
-        .composition-stage { aspect-ratio: 2 / 3; min-height: 0; }
         .composition-toolbar { align-items: flex-start; flex-direction: column; gap: .65rem; }
         .composition-modes { width: 100%; overflow-x: auto; }
         .composition-modes span { flex: 0 0 auto; }
@@ -575,7 +576,7 @@ body {
         .lab-jump-link { scroll-behavior: auto; }
         .control-room-live i, .architecture-flow b::before, .pipeline-flow > li { animation: none; }
         .composition-overlay.is-animating [data-overlay].is-active, .composition-overlay.is-animating [data-overlay].is-active path, .composition-overlay.is-animating [data-overlay].is-active circle, .composition-overlay.is-animating [data-overlay].is-active rect { animation: none; }
-        .composition-track { transition: none; }
+        .composition-track, .composition-stage { transition: none; }
         .composition-panel [data-composition-analysis] { transition: none; }
         .composition-studio.is-reading-pending [data-composition-analysis] { transform: none; }
     }
