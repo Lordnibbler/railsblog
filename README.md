@@ -144,6 +144,29 @@ Open the browser
 open "http://localhost:3000"
 ```
 
+### Test on an iOS device on the same network
+
+By default Rails only listens on `localhost`, so other devices can't reach it.
+Foreman also starts Rails on port 5000, which macOS's AirPlay Receiver already
+listens on. Requests from a phone to port 5000 reach AirPlay instead, which returns
+a blank page. Listen on all network interfaces and use a different port:
+
+```shell
+BINDING=0.0.0.0 bin/dev -p 5100
+
+# find the Mac's local network IP address
+ipconfig getifaddr en0
+```
+
+With the iPhone or iPad on the same Wi-Fi network, open `http://<mac-ip>:5100` in
+Safari. Type the `http://` explicitly; otherwise Safari tries HTTPS and shows a
+certificate warning. If macOS asks whether Ruby may accept incoming connections,
+allow it.
+
+To debug on the device, turn on Settings → Apps → Safari → Advanced → Web
+Inspector, connect the device to the Mac with a cable, then open the device's page
+from the Develop menu in Safari on the Mac.
+
 ## Deployment
 
 This app is deployed to heroku via a docker container, using the `container` stack.

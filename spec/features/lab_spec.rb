@@ -27,6 +27,8 @@ describe '/lab' do
     expect(page).to have_css('[data-technique="motion_blur"]')
     expect(page).to have_css('[data-technique="low_high_angle"]')
     expect(page).to have_css('[data-composition-select]', maximum: 12)
+    expect(page).to have_css('[data-composition-stage] [data-composition-track] [data-composition-image]', visible: :all)
+    expect(page).to have_css('[data-composition-track] [data-composition-peek]', count: 2, visible: :all)
     expect(page).to have_css('[data-control-room]')
     expect(page).to have_css('.control-module', count: 5)
     expect(page).to have_css('[data-perf-navigation]')

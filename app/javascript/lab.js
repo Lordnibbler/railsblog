@@ -284,9 +284,14 @@ const setupPhotoTimeline = () => {
   scrubber.addEventListener('input', () => update(Number(scrubber.value))); root.querySelector('[data-timeline-action="previous"]').addEventListener('click', () => update(selected - 1)); root.querySelector('[data-timeline-action="next"]').addEventListener('click', () => update(selected + 1)); root.querySelector('.time-machine-viewport').addEventListener('wheel', (event) => { event.preventDefault(); update(selected + (event.deltaY > 0 || event.deltaX > 0 ? 1 : -1)); }, { passive: false }); update(0);
 };
 
+const allowCompositionMouseSwipe = true;
+
 const setupCompositionStudio = () => {
   const root = document.querySelector('[data-composition-studio]'); if (!root) return; const photos = parsePhotoManifest(root); if (!photos.length) return;
   const image = root.querySelector('[data-composition-image]');
+  const stage = root.querySelector('[data-composition-stage]'); const track = root.querySelector('[data-composition-track]'); const filmstrip = root.querySelector('.composition-filmstrip > div');
+  const peeks = { [-1]: root.querySelector('[data-composition-peek="previous"]'), 1: root.querySelector('[data-composition-peek="next"]') };
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let selected = 0; let technique = 'thirds'; let features = fallbackPhotoFeatures(photos[0]); let renderVersion = 0;
   const techniqueCopy = () => ({
     thirds: ['Balance across the frame', `The strongest measurable detail sits near ${Math.round(features.saliencyX)}% × ${Math.round(features.saliencyY)}%. The thirds grid reveals whether that visual weight is centered, counterbalanced, or deliberately held toward an edge.`],
@@ -350,20 +355,78 @@ const setupCompositionStudio = () => {
   };
   const renderPhoto = async () => {
     const version = ++renderVersion;
-    const photo = photos[selected]; image.src = photo.url; image.alt = photo.title || 'Selected street photograph'; root.querySelector('[data-composition-index]').textContent = String(selected + 1).padStart(2, '0'); root.querySelector('[data-composition-stage-label]').textContent = 'Analyzing frame…'; root.querySelectorAll('[data-composition-select]').forEach((button) => button.classList.toggle('is-active', Number(button.dataset.compositionSelect) === selected));
+    const photo = photos[selected]; image.src = photo.url; image.alt = photo.title || 'Selected street photograph'; root.querySelector('[data-composition-index]').textContent = String(selected + 1).padStart(2, '0'); root.querySelector('[data-composition-stage-label]').classList.add('is-pending'); root.querySelectorAll('[data-composition-select]').forEach((button) => button.classList.toggle('is-active', Number(button.dataset.compositionSelect) === selected));
+    root.querySelectorAll('[data-overlay]').forEach((overlay) => overlay.classList.remove('is-active')); preparePeeks(); scrollFilmstripToSelection();
     const analyzedFeatures = await analyzePhoto(photo); if (version !== renderVersion) return; features = analyzedFeatures; const profile = curatedCompositionProfiles[String(photo.id)]; const modelAnalysis = photo.composition; const modelReadings = (modelAnalysis?.techniques || []).filter((item) => item.points?.length);
     if (modelAnalysis && Array.isArray(modelReadings)) { const firstPoint = modelReadings.flatMap((item) => item.points || [])[0]; features = { ...features, analysisAvailable: true, saliencyX: firstPoint?.x || features.saliencyX, saliencyY: firstPoint?.y || features.saliencyY, compositionScores: Object.fromEntries(modelReadings.map((item) => [item.key, item.confidence])), modelTechniques: modelReadings, modelSummary: modelAnalysis.summary, modelAnalyzed: true }; }
     else if (profile) { features = { ...features, analysisAvailable: true, saliencyX: profile.focus.x, saliencyY: profile.focus.y, compositionScores: Object.fromEntries(profile.techniques.map((name, index) => [name, 1 - index * .04])), curated: true }; }
-    root.querySelector('[data-composition-source]').textContent = features.modelAnalyzed ? 'Vision analysis / Persisted reading' : profile ? 'Photographer annotation / Authored reading' : 'Image-specific reading / Browser analyzed'; root.style.setProperty('--composition-focus-x', `${features.saliencyX}%`); root.style.setProperty('--composition-focus-y', `${features.saliencyY}%`); root.querySelector('[data-composition-focus]').setAttribute('cx', features.saliencyX); root.querySelector('[data-composition-focus]').setAttribute('cy', features.saliencyY); const space = root.querySelector('[data-composition-space]'); space.setAttribute('x', features.saliencyX > 50 ? 0 : 65); const leadingPath = root.querySelector('[data-overlay="leading"] path'); leadingPath.setAttribute('d', profile?.leadingPath || `M0 92L${features.saliencyX} ${features.saliencyY}L100 58M8 100L${features.saliencyX} ${features.saliencyY}L86 0`); const trianglePoints = (features.compositionPoints || []).slice(0, 3); if (trianglePoints.length === 3) root.querySelector('[data-composition-triangle]').setAttribute('d', `M${trianglePoints[0].x} ${trianglePoints[0].y}L${trianglePoints[1].x} ${trianglePoints[1].y}L${trianglePoints[2].x} ${trianglePoints[2].y}Z`); root.querySelectorAll('[data-overlay="odds"] circle').forEach((circle, index) => { const point = features.compositionPoints?.[index]; circle.hidden = !point; if (point) { circle.setAttribute('cx', point.x); circle.setAttribute('cy', point.y); } }); if (selectRelevantTechniques()) applyTechnique();
+    root.querySelector('[data-composition-source]').textContent = features.modelAnalyzed ? 'Vision analysis / Persisted reading' : profile ? 'Photographer annotation / Authored reading' : 'Image-specific reading / Browser analyzed'; root.style.setProperty('--composition-focus-x', `${features.saliencyX}%`); root.style.setProperty('--composition-focus-y', `${features.saliencyY}%`); root.querySelector('[data-composition-focus]').setAttribute('cx', features.saliencyX); root.querySelector('[data-composition-focus]').setAttribute('cy', features.saliencyY); const space = root.querySelector('[data-composition-space]'); space.setAttribute('x', features.saliencyX > 50 ? 0 : 65); const leadingPath = root.querySelector('[data-overlay="leading"] path'); leadingPath.setAttribute('d', profile?.leadingPath || `M0 92L${features.saliencyX} ${features.saliencyY}L100 58M8 100L${features.saliencyX} ${features.saliencyY}L86 0`); const trianglePoints = (features.compositionPoints || []).slice(0, 3); if (trianglePoints.length === 3) root.querySelector('[data-composition-triangle]').setAttribute('d', `M${trianglePoints[0].x} ${trianglePoints[0].y}L${trianglePoints[1].x} ${trianglePoints[1].y}L${trianglePoints[2].x} ${trianglePoints[2].y}Z`); root.querySelectorAll('[data-overlay="odds"] circle').forEach((circle, index) => { const point = features.compositionPoints?.[index]; circle.hidden = !point; if (point) { circle.setAttribute('cx', point.x); circle.setAttribute('cy', point.y); } }); if (selectRelevantTechniques()) applyTechnique(); root.querySelector('[data-composition-stage-label]').classList.remove('is-pending');
   };
-  root.querySelectorAll('[data-technique]').forEach((button) => button.addEventListener('click', () => { technique = button.dataset.technique; applyTechnique(); })); root.querySelectorAll('[data-composition-select]').forEach((button) => button.addEventListener('click', () => { selected = Number(button.dataset.compositionSelect); renderPhoto(); }));
-  root.querySelector('[data-composition-previous]').addEventListener('click', () => { selected = (selected - 1 + photos.length) % photos.length; renderPhoto(); }); root.querySelector('[data-composition-next]').addEventListener('click', () => { selected = (selected + 1) % photos.length; renderPhoto(); });
+  const wrapIndex = (index) => (index + photos.length) % photos.length;
+  const neighborIndex = (direction) => { const index = selected + direction; return index >= 0 && index < photos.length ? index : null; };
+  function preparePeeks() { [-1, 1].forEach((direction) => { peeks[direction].src = photos[wrapIndex(selected + direction)].url; peeks[direction].hidden = photos.length < 2; }); }
+  function scrollFilmstripToSelection() {
+    const thumbnail = filmstrip?.querySelector(`[data-composition-select="${selected}"]`); if (!thumbnail) return;
+    const stripBounds = filmstrip.getBoundingClientRect(); const thumbnailBounds = thumbnail.getBoundingClientRect();
+    filmstrip.scrollTo({ left: filmstrip.scrollLeft + thumbnailBounds.left - stripBounds.left - (stripBounds.width - thumbnailBounds.width) / 2, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  }
+  const setTrackOffset = (offset, animate = false) => { track.style.transition = animate ? '' : 'none'; track.style.transform = offset ? `translateX(${offset})` : ''; };
+  const trackSettled = () => new Promise((resolve) => {
+    if (reducedMotion.matches) { resolve(); return; }
+    const finish = (event) => { if (event && (event.target !== track || event.propertyName !== 'transform')) return; track.removeEventListener('transitionend', finish); window.clearTimeout(fallback); resolve(); };
+    const fallback = window.setTimeout(finish, 600); track.addEventListener('transitionend', finish);
+  });
+  let sliding = false; let gesture;
+  const slideTo = async (index, direction) => {
+    if (sliding || index === selected) return;
+    if (reducedMotion.matches) { setTrackOffset(0); root.classList.remove('is-swiping'); selected = index; renderPhoto(); return; }
+    sliding = true; root.classList.add('is-swiping');
+    const peek = peeks[direction]; if (peek.src !== photos[index].url) peek.src = photos[index].url; peek.hidden = false;
+    await Promise.race([peek.decode().catch(() => {}), new Promise((resolve) => { window.setTimeout(resolve, 250); })]);
+    setTrackOffset(`calc(${-direction} * (100% + var(--composition-slide-gap)))`, true); await trackSettled();
+    selected = index; image.src = photos[index].url; await image.decode().catch(() => {});
+    setTrackOffset(0); sliding = false; root.classList.remove('is-swiping'); renderPhoto();
+  };
+  const step = (direction) => slideTo(wrapIndex(selected + direction), direction);
+
+  if (allowCompositionMouseSwipe) stage.classList.add('allows-mouse-swipe');
+  stage.addEventListener('dragstart', (event) => event.preventDefault());
+  stage.addEventListener('pointerdown', (event) => {
+    if (sliding || gesture?.dragging || photos.length < 2) return;
+    if (event.pointerType === 'mouse' && (!allowCompositionMouseSwipe || event.button !== 0)) return;
+    gesture = { id: event.pointerId, startX: event.clientX, startY: event.clientY, lastX: event.clientX, lastTime: event.timeStamp, velocity: 0, offset: 0, dragging: false };
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (gesture?.id !== event.pointerId) return;
+    const dx = event.clientX - gesture.startX; const dy = event.clientY - gesture.startY;
+    if (!gesture.dragging) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { gesture = null; return; }
+      if (Math.abs(dx) < 10) return;
+      gesture.dragging = true; stage.setPointerCapture(event.pointerId); root.classList.add('is-swiping'); preparePeeks();
+      [-1, 1].forEach((direction) => { peeks[direction].hidden = neighborIndex(direction) === null; });
+    }
+    const elapsed = event.timeStamp - gesture.lastTime; if (elapsed > 0) gesture.velocity = gesture.velocity * .2 + (event.clientX - gesture.lastX) / elapsed * .8;
+    gesture.lastX = event.clientX; gesture.lastTime = event.timeStamp;
+    gesture.offset = neighborIndex(dx < 0 ? 1 : -1) === null ? dx * .3 : dx; setTrackOffset(`${gesture.offset}px`);
+  });
+  const endGesture = (event) => {
+    if (gesture?.id !== event.pointerId) return;
+    const { dragging, offset, velocity } = gesture; gesture = null; if (!dragging) return;
+    const direction = offset < 0 ? 1 : -1; const target = neighborIndex(direction);
+    const flicked = Math.abs(velocity) > .45 && Math.sign(velocity) === Math.sign(offset) && Math.abs(offset) > 24;
+    if (event.type === 'pointerup' && target !== null && (flicked || Math.abs(offset) > stage.clientWidth * .3)) { slideTo(target, direction); return; }
+    setTrackOffset(0, true); trackSettled().then(() => { if (!gesture && !sliding) root.classList.remove('is-swiping'); });
+  };
+  stage.addEventListener('pointerup', endGesture); stage.addEventListener('pointercancel', endGesture);
+
+  root.querySelectorAll('[data-technique]').forEach((button) => button.addEventListener('click', () => { technique = button.dataset.technique; applyTechnique(); })); root.querySelectorAll('[data-composition-select]').forEach((button) => button.addEventListener('click', () => { const index = Number(button.dataset.compositionSelect); slideTo(index, index > selected ? 1 : -1); }));
+  root.querySelector('[data-composition-previous]').addEventListener('click', () => step(-1)); root.querySelector('[data-composition-next]').addEventListener('click', () => step(1));
   window.addEventListener('keydown', (event) => {
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.target.closest('input, select, textarea, [contenteditable="true"]')) return;
     const bounds = root.getBoundingClientRect(); const visible = bounds.top < window.innerHeight * .8 && bounds.bottom > window.innerHeight * .2;
     if (!visible) return;
-    event.preventDefault(); selected = (selected + (event.key === 'ArrowRight' ? 1 : -1) + photos.length) % photos.length; renderPhoto();
+    event.preventDefault(); step(event.key === 'ArrowRight' ? 1 : -1);
   });
   renderPhoto();
 };
