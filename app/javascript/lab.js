@@ -292,14 +292,9 @@ const setupCompositionStudio = () => {
   const stage = root.querySelector('[data-composition-stage]'); const track = root.querySelector('[data-composition-track]'); const filmstrip = root.querySelector('.composition-filmstrip > div');
   const peeks = { [-1]: root.querySelector('[data-composition-peek="previous"]'), 1: root.querySelector('[data-composition-peek="next"]') };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const stackedLayout = window.matchMedia('(max-width: 767px)');
   const overlay = root.querySelector('.composition-overlay');
-  // Keep one mobile frame. Contain shows the whole photo, and the overlay is pinned to that visible rectangle.
+  // Keep one frame. Contain shows the whole photo, and the overlay is pinned to that visible rectangle.
   const fitOverlay = () => {
-    if (!stackedLayout.matches) {
-      overlay.style.left = ''; overlay.style.top = ''; overlay.style.width = ''; overlay.style.height = ''; overlay.style.right = ''; overlay.style.bottom = '';
-      return;
-    }
     const stageWidth = stage.clientWidth; const stageHeight = stage.clientHeight;
     const aspect = image.naturalWidth / image.naturalHeight;
     if (!(stageWidth > 0 && stageHeight > 0 && aspect > 0)) return;
