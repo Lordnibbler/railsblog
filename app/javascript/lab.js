@@ -379,7 +379,7 @@ const setupCompositionStudio = () => {
   };
   const renderPhoto = async () => {
     const version = ++renderVersion;
-    const photo = photos[selected]; image.src = photo.url; fitOverlay(); image.alt = photo.title || 'Selected street photograph'; root.querySelector('[data-composition-index]').textContent = String(selected + 1).padStart(2, '0'); root.querySelector('[data-composition-stage-label]').classList.add('is-pending'); root.querySelectorAll('[data-composition-select]').forEach((button) => button.classList.toggle('is-active', Number(button.dataset.compositionSelect) === selected));
+    const photo = photos[selected]; if (image.getAttribute('src') !== photo.url) image.src = photo.url; fitOverlay(); image.alt = photo.title || 'Selected street photograph'; root.querySelector('[data-composition-index]').textContent = String(selected + 1).padStart(2, '0'); root.querySelector('[data-composition-stage-label]').classList.add('is-pending'); root.querySelectorAll('[data-composition-select]').forEach((button) => button.classList.toggle('is-active', Number(button.dataset.compositionSelect) === selected));
     root.querySelectorAll('[data-overlay]').forEach((item) => item.classList.remove('is-active')); preparePeeks(); scrollFilmstripToSelection();
     const analyzedFeatures = await analyzePhoto(photo); if (version !== renderVersion) return; features = analyzedFeatures; const profile = curatedCompositionProfiles[String(photo.id)]; const modelAnalysis = photo.composition; const modelReadings = (modelAnalysis?.techniques || []).filter((item) => item.points?.length);
     if (modelAnalysis && Array.isArray(modelReadings)) { const firstPoint = modelReadings.flatMap((item) => item.points || [])[0]; features = { ...features, analysisAvailable: true, saliencyX: firstPoint?.x || features.saliencyX, saliencyY: firstPoint?.y || features.saliencyY, compositionScores: Object.fromEntries(modelReadings.map((item) => [item.key, item.confidence])), modelTechniques: modelReadings, modelSummary: modelAnalysis.summary, modelAnalyzed: true }; }
@@ -388,13 +388,15 @@ const setupCompositionStudio = () => {
   };
   const wrapIndex = (index) => (index + photos.length) % photos.length;
   const neighborIndex = (direction) => { const index = selected + direction; return index >= 0 && index < photos.length ? index : null; };
-  function preparePeeks() { [-1, 1].forEach((direction) => { peeks[direction].src = photos[wrapIndex(selected + direction)].url; peeks[direction].hidden = photos.length < 2; }); }
+  function preparePeeks() { [-1, 1].forEach((direction) => { const index = neighborIndex(direction); peeks[direction].hidden = index === null; if (index !== null && peeks[direction].getAttribute('src') !== photos[index].url) peeks[direction].src = photos[index].url; }); }
   function scrollFilmstripToSelection() {
     const thumbnail = filmstrip?.querySelector(`[data-composition-select="${selected}"]`); if (!thumbnail) return;
     const stripBounds = filmstrip.getBoundingClientRect(); const thumbnailBounds = thumbnail.getBoundingClientRect();
     filmstrip.scrollTo({ left: filmstrip.scrollLeft + thumbnailBounds.left - stripBounds.left - (stripBounds.width - thumbnailBounds.width) / 2, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   }
-  const setTrackOffset = (offset, animate = false) => { track.style.transition = animate ? '' : 'none'; track.style.transform = offset ? `translateX(${offset})` : ''; };
+  const setTrackOffset = (offset, animate = false) => { track.style.transition = animate ? '' : 'none'; track.style.transform = !offset ? 'translate3d(0, 0, 0)' : `translate3d(${typeof offset === 'number' ? `${offset}px` : offset}, 0, 0)`; };
+  const readTrackOffset = () => { const transform = getComputedStyle(track).transform; return !transform || transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m41; };
+  const freezeTrack = () => { const offset = readTrackOffset(); setTrackOffset(offset); return offset; };
   const trackSettled = () => new Promise((resolve) => {
     if (reducedMotion.matches) { resolve(); return; }
     const finish = (event) => { if (event && (event.target !== track || event.propertyName !== 'transform')) return; track.removeEventListener('transitionend', finish); window.clearTimeout(fallback); resolve(); };
@@ -413,25 +415,51 @@ const setupCompositionStudio = () => {
       window.clearTimeout(timeout);
     }
   };
-  let sliding = false; let gesture;
+  let sliding = false; let gesture; let motion = 0; let activeSlide = null;
+  const showMainPhoto = (url) => { if (image.getAttribute('src') !== url) image.src = url; };
+  const slideDistance = () => { const gap = getComputedStyle(stage).getPropertyValue('--composition-slide-gap').trim(); const gapPx = gap.endsWith('rem') ? parseFloat(gap) * parseFloat(getComputedStyle(document.documentElement).fontSize) : parseFloat(gap) || 16; return stage.clientWidth + gapPx; };
+  const cancelSlide = () => { if (!sliding) return freezeTrack(); const offset = freezeTrack(); motion += 1; sliding = false; activeSlide = null; showMainPhoto(photos[selected].url); return offset; };
+  const finishActiveSlide = () => { if (!activeSlide) return; const target = activeSlide.index; motion += 1; sliding = false; activeSlide = null; selected = target; showMainPhoto(photos[selected].url); setTrackOffset(0); renderPhoto(); };
+  const takeOverSlide = () => {
+    if (!sliding || !activeSlide) return Math.abs(readTrackOffset()) > 0.5 ? freezeTrack() : 0;
+    const offset = freezeTrack(); const direction = activeSlide.direction; const target = activeSlide.index; const distance = slideDistance();
+    const progress = direction > 0 ? -offset / distance : offset / distance;
+    motion += 1; sliding = false; activeSlide = null;
+    if (progress >= 0.5) {
+      showMainPhoto(photos[target].url);
+      if (image.complete && image.naturalWidth) {
+        selected = target; setTrackOffset(offset + direction * distance); renderPhoto();
+        return readTrackOffset();
+      }
+      showMainPhoto(photos[selected].url);
+    }
+    return offset;
+  };
   const slideTo = async (index, direction) => {
-    if (sliding || index === selected) return;
+    if (index === selected && !sliding) return;
+    if (sliding) cancelSlide();
+    if (index === selected) { setTrackOffset(0, true); trackSettled().then(() => { if (!gesture?.dragging && !sliding) root.classList.remove('is-swiping'); }); return; }
     beginPhotoChange();
     if (reducedMotion.matches) { setTrackOffset(0); root.classList.remove('is-swiping'); selected = index; renderPhoto(); return; }
-    sliding = true; root.classList.add('is-swiping');
+    const id = ++motion;
+    sliding = true; activeSlide = { index, direction }; root.classList.add('is-swiping');
     try {
-      const peek = peeks[direction]; if (peek.src !== photos[index].url) peek.src = photos[index].url; peek.hidden = false;
+      const peek = peeks[direction]; if (peek.getAttribute('src') !== photos[index].url) peek.src = photos[index].url; peek.hidden = false;
       await waitForDecode(peek);
+      if (id !== motion) return;
       setTrackOffset(`calc(${-direction} * (100% + var(--composition-slide-gap)))`, true); await trackSettled();
-      image.src = photos[index].url;
+      if (id !== motion) return;
+      showMainPhoto(photos[index].url);
       await waitForDecode(image);
+      if (id !== motion) return;
       selected = index;
+      setTrackOffset(0);
       renderPhoto();
     } finally {
-      setTrackOffset(0); sliding = false; root.classList.remove('is-swiping');
+      if (id === motion) { activeSlide = null; setTrackOffset(0); sliding = false; root.classList.remove('is-swiping'); }
     }
   };
-  const step = (direction) => slideTo(wrapIndex(selected + direction), direction);
+  const step = (direction) => { if (sliding) finishActiveSlide(); slideTo(wrapIndex(selected + direction), direction); };
 
   if (allowCompositionMouseSwipe) stage.classList.add('allows-mouse-swipe');
   const flickMaxIdle = 100;
@@ -440,7 +468,7 @@ const setupCompositionStudio = () => {
     const { dragging, offset, velocity, lastTime } = gesture;
     gesture = null;
     if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
-    if (!dragging) return;
+    if (!dragging) { if (!sliding && Math.abs(offset) > 0.5) { setTrackOffset(0, true); trackSettled().then(() => { if (!gesture?.dragging && !sliding) root.classList.remove('is-swiping'); }); } else if (!sliding) root.classList.remove('is-swiping'); return; }
     const direction = offset < 0 ? 1 : -1; const target = neighborIndex(direction);
     const flicked = event.timeStamp - lastTime <= flickMaxIdle
       && Math.abs(velocity) > .45 && Math.sign(velocity) === Math.sign(offset) && Math.abs(offset) > 24;
@@ -449,10 +477,15 @@ const setupCompositionStudio = () => {
   };
   stage.addEventListener('dragstart', (event) => event.preventDefault());
   stage.addEventListener('pointerdown', (event) => {
-    if (sliding || gesture || !event.isPrimary || photos.length < 2) return;
+    if (gesture || !event.isPrimary || photos.length < 2) return;
     if (event.pointerType === 'mouse' && (!allowCompositionMouseSwipe || event.button !== 0)) return;
+    const offset = sliding ? takeOverSlide() : (Math.abs(readTrackOffset()) > 0.5 ? freezeTrack() : 0);
     stage.setPointerCapture(event.pointerId);
-    gesture = { id: event.pointerId, startX: event.clientX, startY: event.clientY, lastX: event.clientX, lastTime: event.timeStamp, velocity: 0, offset: 0, dragging: false };
+    gesture = { id: event.pointerId, startX: event.clientX, startY: event.clientY, lastX: event.clientX, lastTime: event.timeStamp, velocity: 0, offset, baseOffset: offset, dragging: Math.abs(offset) > 0.5 };
+    if (gesture.dragging) {
+      root.classList.add('is-swiping'); preparePeeks();
+      [-1, 1].forEach((direction) => { peeks[direction].hidden = neighborIndex(direction) === null; });
+    }
   });
   stage.addEventListener('pointermove', (event) => {
     if (gesture?.id !== event.pointerId) return;
@@ -469,10 +502,10 @@ const setupCompositionStudio = () => {
       if (elapsed > 0) gesture.velocity = (elapsed <= flickMaxIdle ? gesture.velocity * .2 : 0) + (event.clientX - gesture.lastX) / elapsed * .8;
       gesture.lastX = event.clientX; gesture.lastTime = event.timeStamp;
     }
-    const direction = dx < 0 ? 1 : -1; const atEdge = neighborIndex(direction) === null;
+    const raw = gesture.baseOffset + dx; const direction = raw < 0 ? 1 : -1; const atEdge = raw !== 0 && neighborIndex(direction) === null;
     const edgeLimit = stage.clientWidth * .32;
-    gesture.offset = atEdge ? Math.sign(dx) * Math.min(Math.abs(dx) * .3, edgeLimit) : dx;
-    setTrackOffset(`${gesture.offset}px`);
+    gesture.offset = atEdge ? Math.sign(raw) * Math.min(Math.abs(raw) * .3, edgeLimit) : raw;
+    setTrackOffset(gesture.offset);
   });
   stage.addEventListener('pointerup', (event) => endGesture(event, true));
   stage.addEventListener('pointercancel', endGesture);
