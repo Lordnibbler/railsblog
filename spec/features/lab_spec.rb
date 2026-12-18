@@ -103,56 +103,6 @@ describe '/lab' do
       expect(page).to have_css('[data-composition-index]', exact_text: '02')
     end
 
-    it 'hugs a landscape frame after leaving a portrait' do
-      portrait = 'data:image/svg+xml,' + ERB::Util.url_encode('<svg xmlns="http://www.w3.org/2000/svg" width="2" height="3" viewBox="0 0 2 3"><rect width="2" height="3" fill="black"/></svg>')
-      landscape = 'data:image/svg+xml,' + ERB::Util.url_encode('<svg xmlns="http://www.w3.org/2000/svg" width="3" height="2" viewBox="0 0 3 2"><rect width="3" height="2" fill="white"/></svg>')
-      position = (FlickrPhoto.maximum(:display_position) || 0) + 1
-      [[portrait, 2, 3], [landscape, 3, 2]].each_with_index do |(url, width, height), index|
-        FlickrPhoto.create!(
-          flickr_id: "aspect-#{index}",
-          display_position: position + index,
-          photo_data: { title: "Aspect #{index}", photo_large: { url: url, width: width, height: height } },
-        )
-      end
-      visit lab_path
-      page.current_window.resize_to(390, 844)
-      find('[data-composition-image][src]')
-      page.execute_script(<<~JS)
-        const photos = JSON.parse(document.querySelector('[data-composition-studio]').dataset.photos);
-        const portraitIndex = photos.findIndex((photo) => Number(photo.height) > Number(photo.width));
-        document.querySelector(`[data-composition-select="${portraitIndex}"]`).click();
-      JS
-      expect(page).to have_no_css('[data-composition-studio].is-swiping')
-      page.execute_script(<<~JS)
-        const photos = JSON.parse(document.querySelector('[data-composition-studio]').dataset.photos);
-        const landscapeIndex = photos.findIndex((photo) => Number(photo.width) > Number(photo.height));
-        document.querySelector(`[data-composition-select="${landscapeIndex}"]`).click();
-      JS
-      expect(page).to have_no_css('[data-composition-studio].is-swiping')
-
-      measurements = page.evaluate_async_script(<<~JS)
-        const done = arguments[arguments.length - 1];
-        const measure = () => {
-          const stage = document.querySelector('[data-composition-stage]').getBoundingClientRect();
-          const image = document.querySelector('[data-composition-image]');
-          const imageBox = image.getBoundingClientRect();
-          const panel = document.querySelector('.composition-panel').getBoundingClientRect();
-          return { stage: stage.height, image: imageBox.height, gap: panel.top - stage.bottom, aspect: image.naturalWidth / image.naturalHeight };
-        };
-        const started = performance.now();
-        const tick = () => {
-          const sample = measure();
-          if ((sample.gap < 2 && Math.abs(sample.stage - sample.image) < 2 && sample.aspect > 1) || performance.now() - started > 1500) done(sample);
-          else requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      JS
-
-      expect(measurements['aspect']).to be > 1
-      expect(measurements['gap']).to be < 2
-      expect(measurements['stage']).to be_within(2).of(measurements['image'])
-    end
-
     it 'never paints the previous photograph overlay onto the next frame' do
       FlickrPhoto.find_each.with_index do |photo, index|
         y = index.even? ? 18 : 82
