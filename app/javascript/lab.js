@@ -352,6 +352,15 @@ const setupCompositionStudio = () => {
   });
   window.addEventListener('resize', () => { if (gesture?.dragging || sliding) return; sizeImage(image, photos[selected]); [-1, 1].forEach((direction) => sizeImage(peeks[direction], photos[wrapIndex(selected + direction)])); syncSettledFrame(false); });
   let selected = 0; let technique = 'thirds'; let features = fallbackPhotoFeatures(photos[0]); let renderVersion = 0;
+  const hideCompositionOverlay = () => {
+    root.classList.add('is-reading-pending');
+    root.querySelectorAll('[data-overlay]').forEach((item) => item.classList.remove('is-active'));
+  };
+  const beginPhotoChange = () => {
+    // Drop any in-flight reading for the photo we are leaving so it cannot paint onto the next frame.
+    renderVersion += 1;
+    hideCompositionOverlay();
+  };
   const techniqueCopy = () => ({
     thirds: ['Balance across the frame', `The strongest measurable detail sits near ${Math.round(features.saliencyX)}% × ${Math.round(features.saliencyY)}%. The thirds grid reveals whether that visual weight is centered, counterbalanced, or deliberately held toward an edge.`],
     leading: features.curated ? ['Architecture guides the eye', 'The curved walkways enter from multiple edges and carry attention toward the human figure. Their repeated arcs create depth while keeping the subject visually anchored.'] : ['Lines create direction', 'Street edges, shadows, architecture, and gestures can pull attention toward a subject. These candidate diagonals demonstrate visual flow—not a claim that every detected edge was intentional.'],
@@ -451,9 +460,10 @@ const setupCompositionStudio = () => {
   let sliding = false; let gesture;
   const slideTo = async (index, direction) => {
     if (sliding || index === selected) return;
+    beginPhotoChange();
     const fromHeight = frameHeightFor(photos[selected]); const toHeight = frameHeightFor(photos[index]);
-    if (reducedMotion.matches) { setTrackOffset(0); root.classList.remove('is-swiping'); selected = index; sizeImage(image, photos[index]); setFrameHeight(toHeight, false); root.classList.add('is-reading-pending'); renderPhoto(); return; }
-    sliding = true; root.classList.add('is-swiping'); root.classList.add('is-reading-pending');
+    if (reducedMotion.matches) { setTrackOffset(0); root.classList.remove('is-swiping'); selected = index; sizeImage(image, photos[index]); setFrameHeight(toHeight, false); renderPhoto(); return; }
+    sliding = true; root.classList.add('is-swiping');
     if (toHeight) setFrameHeight(toHeight, true);
     sizeImage(peeks[direction], photos[index]);
     try {

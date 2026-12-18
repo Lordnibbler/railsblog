@@ -153,6 +153,68 @@ describe '/lab' do
       expect(measurements['stage']).to be_within(2).of(measurements['image'])
     end
 
+    it 'never paints the previous photograph overlay onto the next frame' do
+      FlickrPhoto.find_each.with_index do |photo, index|
+        y = index.even? ? 18 : 82
+        photo.update!(
+          composition_analysis: {
+            'summary' => "Reading #{index}",
+            'techniques' => [
+              {
+                'key' => 'leading',
+                'confidence' => 0.96,
+                'title' => "Leading lines #{index}",
+                'explanation' => "Frame #{index} leading lines.",
+                'points' => [{ 'x' => 0, 'y' => y }, { 'x' => 50, 'y' => y }, { 'x' => 100, 'y' => y }],
+              },
+            ],
+          },
+        )
+      end
+      visit lab_path
+      find('[data-composition-image][src]')
+      expect(page).to have_css('.composition-overlay [data-overlay="leading"].is-active')
+
+      page.execute_script(<<~JS)
+        window.__compositionOverlayWatch = { firstPath: document.querySelector('[data-overlay="leading"] path').getAttribute('d'), firstSrc: document.querySelector('[data-composition-image]').currentSrc || document.querySelector('[data-composition-image]').src, seen: [] };
+        const OriginalImage = window.Image;
+        window.Image = function(...args) {
+          const image = new OriginalImage(...args);
+          const descriptor = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+          Object.defineProperty(image, 'src', {
+            configurable: true,
+            get() { return descriptor.get.call(image); },
+            set(value) { window.setTimeout(() => descriptor.set.call(image, value), 350); },
+          });
+          return image;
+        };
+        window.Image.prototype = OriginalImage.prototype;
+        const overlay = document.querySelector('.composition-overlay');
+        const image = document.querySelector('[data-composition-image]');
+        const started = performance.now();
+        const tick = () => {
+          const src = image.currentSrc || image.src;
+          const opacity = Number(getComputedStyle(overlay).opacity);
+          if (src !== window.__compositionOverlayWatch.firstSrc && opacity > 0.05) {
+            window.__compositionOverlayWatch.seen.push({ src, path: document.querySelector('[data-overlay="leading"] path').getAttribute('d'), opacity });
+          }
+          if (performance.now() - started < 2200) requestAnimationFrame(tick);
+          else window.Image = OriginalImage;
+        };
+        requestAnimationFrame(tick);
+      JS
+
+      find('[data-composition-next]').click
+      expect(page).to have_css('[data-composition-index]', exact_text: '02')
+      expect(page).to have_css('.composition-overlay [data-overlay="leading"].is-active', wait: 5)
+
+      samples = page.evaluate_script('window.__compositionOverlayWatch')
+      expect(samples['seen']).not_to be_empty
+      samples['seen'].each do |sample|
+        expect(sample['path']).not_to eq(samples['firstPath'])
+      end
+    end
+
     it 'keeps navigation available when the main image decode stalls' do
       page.execute_script(<<~JS)
         document.querySelector('[data-composition-image]').decode = () => new Promise(() => {});
