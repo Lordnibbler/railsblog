@@ -27,7 +27,9 @@ describe '/lab' do
     expect(page).to have_css('[data-technique="motion_blur"]')
     expect(page).to have_css('[data-technique="low_high_angle"]')
     expect(page).to have_css('[data-composition-select]', maximum: 12)
-    expect(page).to have_css('[data-composition-stage] [data-composition-track] [data-composition-image]', visible: :all)
+    expect(page).to have_css(
+      '[data-composition-stage] [data-composition-track] [data-composition-image]', visible: :all,
+    )
     expect(page).to have_css('[data-composition-track] [data-composition-peek]', count: 2, visible: :all)
     expect(page).to have_css('[data-control-room]')
     expect(page).to have_css('.control-module', count: 5)
@@ -66,5 +68,51 @@ describe '/lab' do
     )
     expect(page).to have_css('[data-service-key="cancels"] [data-service-rps]', text: '0')
     expect(page).to have_css('[data-service-key="resources"] [data-service-health]', text: 'Nominal')
+  end
+
+  context 'with Composition Studio navigation', :js do
+    before do
+      pixel = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+      2.times do |index|
+        FlickrPhoto.create!(
+          flickr_id: "studio-#{index}",
+          display_position: index + 1,
+          photo_data: { title: "Frame #{index}", photo_large: { url: "#{pixel}#frame-#{index}", width: 1, height: 1 } },
+        )
+      end
+      visit lab_path
+      find('[data-composition-image][src]')
+    end
+
+    it 'recovers after a release just outside the stage and only commits a fresh flick' do
+      stage = find('[data-composition-stage]')
+      page.execute_script("arguments[0].scrollIntoView({ block: 'center' })", stage)
+      half_width = stage.native.rect.width.to_i / 2
+      browser = page.driver.browser
+
+      browser.action.move_to(stage.native, half_width - 3, 0).click_and_hold
+             .move_by(6, 0, duration: 0).release.move_by(-45, 0).perform
+      expect(page).to have_no_css('[data-composition-studio].is-swiping')
+
+      browser.action.move_to(stage.native).click_and_hold
+             .move_by(-40, 0, duration: 0.03).pause(duration: 0.25).release.perform
+      expect(page).to have_no_css('[data-composition-studio].is-swiping')
+      expect(page).to have_css('[data-composition-index]', exact_text: '01')
+
+      browser.action.move_to(stage.native).click_and_hold.move_by(-40, 0, duration: 0.03).release.perform
+      expect(page).to have_css('[data-composition-index]', exact_text: '02')
+    end
+
+    it 'keeps navigation available when the main image decode stalls' do
+      page.execute_script(<<~JS)
+        document.querySelector('[data-composition-image]').decode = () => new Promise(() => {});
+      JS
+
+      find('[data-composition-next]').click
+      expect(page).to have_css('[data-composition-index]', exact_text: '02')
+      expect(page).to have_no_css('[data-composition-studio].is-swiping')
+      find('[data-composition-previous]').click
+      expect(page).to have_css('[data-composition-index]', exact_text: '01')
+    end
   end
 end

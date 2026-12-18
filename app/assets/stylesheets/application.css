@@ -312,6 +312,8 @@ body {
     .composition-stage-label { position: absolute; top: 1rem; left: 1rem; padding: .42rem .6rem; border: 1px solid rgb(255 255 255 / .16); border-radius: 9999px; background: rgb(16 11 37 / .68); color: rgb(255 255 255 / .68); font: .55rem monospace; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(8px); transition: opacity .3s ease; }
     .composition-stage-label.is-pending { opacity: 0; }
     .composition-panel { padding: 1.4rem; background: linear-gradient(145deg, #17102f, #100b25); }
+    .composition-panel [data-composition-analysis] { transition: opacity .32s ease, transform .32s ease; }
+    .composition-studio.is-reading-pending [data-composition-analysis] { opacity: 0; transform: translateY(.4rem); }
     .composition-eyebrow { color: #f9e71c; font: .54rem monospace; letter-spacing: .1em; text-transform: uppercase; }
     .composition-panel h3 { padding-top: .7rem; font: 700 1.35rem/1.1 Raleway, sans-serif; text-transform: uppercase; }
     .composition-panel p { padding-top: .8rem; color: rgb(255 255 255 / .62); font-size: .84rem; line-height: 1.72; }
@@ -523,7 +525,7 @@ body {
         .constellation-axes button { flex-shrink: 0; }
         .lab-page .glass-panel.eye-console { grid-template-columns: 1fr; }
         .composition-workspace { grid-template-columns: 1fr; }
-        .composition-stage { min-height: 31rem; }
+        .composition-stage { aspect-ratio: 2 / 3; min-height: 0; }
         .composition-toolbar { align-items: flex-start; flex-direction: column; gap: .65rem; }
         .composition-modes { width: 100%; overflow-x: auto; }
         .composition-modes span { flex: 0 0 auto; }
@@ -574,6 +576,8 @@ body {
         .control-room-live i, .architecture-flow b::before, .pipeline-flow > li { animation: none; }
         .composition-overlay.is-animating [data-overlay].is-active, .composition-overlay.is-animating [data-overlay].is-active path, .composition-overlay.is-animating [data-overlay].is-active circle, .composition-overlay.is-animating [data-overlay].is-active rect { animation: none; }
         .composition-track { transition: none; }
+        .composition-panel [data-composition-analysis] { transition: none; }
+        .composition-studio.is-reading-pending [data-composition-analysis] { transform: none; }
     }
 
     .hero-social-bar {
