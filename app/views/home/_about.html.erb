@@ -18,6 +18,7 @@
       name: "Teespring",
       role: "Engineering Manager",
       logo: "home/logo-teespring.svg",
+      dark_logo: "home/logo-teespring-on-dark.svg",
       logo_class: "about-company-logo about-company-logo-teespring",
       summary: "Commerce for creators. I led the team behind Storefronts, the platform that powered merchandise sales on YouTube and across the web."
     }
@@ -25,10 +26,41 @@
 
   about_tools = [
     { label: "Languages", items: ["Ruby", "Python", "Go", "TypeScript", "Swift"] },
-    { label: "Product", items: ["React", "Rails", "SpriteKit"] },
+    { label: "Product", items: ["React", "Node", "Rails", "SpriteKit"] },
     { label: "Systems", items: ["Temporal", "gRPC", "Spanner", "BigQuery", "Grafana K6"] },
     { label: "Agents", items: ["Cursor", "Grok Build", "Anthropic", "OpenAI", "xAI"] },
-    { label: "Studio", items: ["Sony A7V"] }
+    { label: "Studio", items: ["Sony A7V", "Lightroom", "DaVinci Resolve"] }
+  ]
+
+  about_route = [
+    {
+      icon: "bx-terminal",
+      step: "01",
+      label: "Desk",
+      title: "Cursor and Grok Build",
+      detail: "Agents, the codebase, git, and the terminal stay in one place."
+    },
+    {
+      icon: "bx-git-branch",
+      step: "02",
+      label: "Match",
+      title: "The model follows the work",
+      detail: "Complexity, latency, and cost decide which model takes the task."
+    },
+    {
+      icon: "bx-search-alt",
+      step: "03",
+      label: "Review",
+      title: "A different model checks it",
+      detail: "Separate sessions make one model's blind spots easier to catch."
+    },
+    {
+      icon: "bx-check-shield",
+      step: "04",
+      label: "Own",
+      title: "I decide what ships",
+      detail: "Architecture, quality, and the release stay with me."
+    }
   ]
 %>
 
@@ -48,7 +80,7 @@
                     </div>
                 </div>
                 <aside class="about-aside">
-                    <p class="about-aside-quote font-header">Engineering is only half of how I think.</p>
+                    <p class="about-aside-quote font-header">Engineering is half the work.</p>
                     <p class="about-aside-copy font-body">
                         Film, design, and storytelling sharpen my <span class="font-black">curiosity and inventiveness</span>, bringing a deeply creative perspective to every technical problem I solve.
                     </p>
@@ -57,18 +89,22 @@
 
             <div class="about-companies" aria-label="Recent work">
                 <% about_companies.each do |company| %>
-                    <article class="about-company">
+                    <article class="about-company" aria-label="<%= company[:name] %>">
                         <div class="about-company-mark">
-                            <%= image_tag company[:logo], alt: company[:name], class: company[:logo_class] %>
+                            <% if company[:dark_logo] %>
+                                <%= image_tag company[:logo], alt: company[:name], class: "#{company[:logo_class]} dark:hidden" %>
+                                <%= image_tag company[:dark_logo], alt: company[:name], class: "#{company[:logo_class]} hidden dark:block" %>
+                            <% else %>
+                                <%= image_tag company[:logo], alt: company[:name], class: company[:logo_class] %>
+                            <% end %>
                         </div>
                         <p class="about-company-role"><%= company[:role] %></p>
-                        <h3 class="about-company-name font-header"><%= company[:name] %></h3>
                         <p class="about-company-summary font-body"><%= company[:summary] %></p>
                     </article>
                 <% end %>
             </div>
 
-            <div class="about-practice-grid">
+            <div class="about-pair">
                 <section class="about-tools" aria-labelledby="about-tools-heading">
                     <p class="about-kicker">Selected tools</p>
                     <h3 id="about-tools-heading" class="about-section-title font-header">
@@ -88,34 +124,42 @@
                     </dl>
                 </section>
 
-                <section class="about-practice glass-panel" aria-labelledby="about-practice-heading">
+                <section class="about-practice" aria-labelledby="about-practice-heading">
                     <p class="about-kicker">Agentic practice</p>
                     <h3 id="about-practice-heading" class="about-practice-title font-header font-semibold">
-                        Agents draft. I own what ships.
+                        How the models get used
                     </h3>
                     <p class="about-practice-copy font-body">
-                        Cursor and Grok Build are the desk I work from: agents, the codebase, git, and the terminal in one loop. I match the model to the job. Anthropic is usually strongest on architecture, ambiguity, and long-running work. OpenAI and Grok often reach comparable results on day-to-day implementation, with less cost and latency.
+                        One desk for the agents. The model changes with the task.
                     </p>
-                    <p class="about-practice-copy font-body">
-                        I also separate building and review across independent sessions, so a second model can catch what the first one missed. Architecture, quality, and the decision to ship stay with me.
-                    </p>
-                    <div class="about-practice-steps">
-                        <div class="about-practice-step">
-                            <span>01</span>
-                            <strong>Direct</strong>
-                            <small>Agents, code, and git</small>
-                        </div>
-                        <div class="about-practice-step">
-                            <span>02</span>
-                            <strong>Match</strong>
-                            <small>Chosen for the work</small>
-                        </div>
-                        <div class="about-practice-step">
-                            <span>03</span>
-                            <strong>Review</strong>
-                            <small>A second pass before ship</small>
-                        </div>
-                    </div>
+
+                    <ol class="about-route">
+                        <% about_route.each do |step| %>
+                            <li class="about-route-item">
+                                <div class="about-route-rail" aria-hidden="true">
+                                    <i class="bx <%= step[:icon] %>"></i>
+                                    <span><%= step[:step] %></span>
+                                </div>
+                                <div class="about-route-body">
+                                    <p class="about-route-label"><%= step[:label] %></p>
+                                    <strong><%= step[:title] %></strong>
+                                    <p><%= step[:detail] %></p>
+                                    <% if step[:label] == "Match" %>
+                                        <div class="about-route-models">
+                                            <div class="about-route-model">
+                                                <span>Anthropic</span>
+                                                <p>Architecture, ambiguity, and long-running work.</p>
+                                            </div>
+                                            <div class="about-route-model">
+                                                <span>OpenAI and Grok</span>
+                                                <p>Day-to-day implementation, often at a lower token cost.</p>
+                                            </div>
+                                        </div>
+                                    <% end %>
+                                </div>
+                            </li>
+                        <% end %>
+                    </ol>
                 </section>
             </div>
         </div>

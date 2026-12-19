@@ -16,13 +16,17 @@ describe '/' do
     within '#about' do
       expect(page).to have_content('Not your average developer')
       expect(page).to have_css('.about-company', count: 3)
-      expect(page).to have_content('Cruise / GM')
-      expect(page).to have_content('Lyft')
-      expect(page).to have_content('Teespring')
+      expect(page).to have_css('img[alt="Cruise / GM"]')
+      expect(page).to have_css('img[alt="Lyft"]')
+      expect(page).to have_css('img[alt="Teespring"]')
       expect(page).to have_css('.about-tool-group', count: 5)
       expect(page).to have_content('Cursor')
-      expect(page).to have_content('Agents draft. I own what ships.')
-      expect(page).to have_css('.about-practice-step', count: 3)
+      expect(page).to have_content('Lightroom')
+      expect(page).to have_content('DaVinci Resolve')
+      expect(page).to have_content('How the models get used')
+      expect(page).to have_css('.about-route-item', count: 4)
+      expect(page).to have_content('OpenAI and Grok')
+      expect(page).to have_content('Engineering is half the work.')
       expect(page).to have_css('.about-layout')
     end
 
