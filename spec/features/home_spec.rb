@@ -13,6 +13,15 @@ describe '/' do
     expect(page).to have_css('.mobile-nav-panel[role="dialog"]')
     expect(page).to have_css('.mobile-nav[inert][aria-hidden="true"]', visible: :all)
 
+    within '#about' do
+      expect(page).to have_content('Agents draft. I own what ships.')
+      expect(page).to have_css('.about-practice-step', count: 3)
+      expect(page).to have_css('.about-layout')
+      expect(page).to have_content('Agents')
+      expect(page).to have_css('.about-toolkit-row', count: 5)
+      expect(page).to have_css('.bx-bot')
+    end
+
     within '#expertise' do
       expect(page).to have_css('.glass-card-static', count: 3)
     end

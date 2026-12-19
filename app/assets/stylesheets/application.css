@@ -649,6 +649,11 @@ body {
         outline-offset: 3px;
     }
 
+    .about-layout {
+        display: grid;
+        gap: 2rem;
+    }
+
     .about-copy {
         padding-left: 1.25rem;
         border-left: 2px solid rgb(85 64 175 / 0.28);
@@ -656,6 +661,131 @@ body {
 
     .about-copy p + p {
         margin-top: 1.25rem;
+    }
+
+    .about-practice {
+        display: grid;
+        gap: 1rem;
+        padding-top: 1.35rem;
+        border-top: 1px solid rgb(85 64 175 / 0.16);
+        text-align: center;
+    }
+
+    .about-practice-steps {
+        width: max-content;
+        max-width: 100%;
+        margin-inline: auto;
+        text-align: left;
+    }
+
+    .about-practice-kicker {
+        color: #5540af;
+        font: 600 0.68rem Raleway, sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+    }
+
+    .about-practice-title {
+        margin-top: 0.35rem;
+        font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+        line-height: 1.2;
+    }
+
+    .about-practice-steps {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .about-practice-step {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 0.7rem;
+        align-items: baseline;
+    }
+
+    .about-practice-step span {
+        color: #5540af;
+        font: 700 0.72rem Raleway, sans-serif;
+        letter-spacing: 0.12em;
+    }
+
+    .about-practice-step strong {
+        color: #252426;
+        font: 600 0.95rem Raleway, sans-serif;
+        line-height: 1.2;
+    }
+
+    .about-practice-step small {
+        grid-column: 2;
+        margin-top: 0.15rem;
+        color: #7c7c7c;
+        font-size: 0.8rem;
+        line-height: 1.35;
+    }
+
+    @media (min-width: 640px) {
+        .about-practice-steps {
+            width: 100%;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .about-layout {
+            grid-template-columns: minmax(0, 1fr) minmax(22rem, 0.9fr);
+            grid-template-areas:
+                "intro toolkit"
+                "practice practice";
+            align-items: center;
+            column-gap: 3rem;
+            row-gap: 1.75rem;
+        }
+
+        .about-intro {
+            grid-area: intro;
+        }
+
+        .about-toolkit {
+            grid-area: toolkit;
+        }
+
+        .about-practice {
+            grid-area: practice;
+            text-align: left;
+        }
+
+        .about-practice-steps {
+            width: 100%;
+            margin: 0;
+        }
+    }
+
+    @media (min-width: 1280px) {
+        .about-practice {
+            display: grid;
+            grid-template-columns: max-content repeat(3, minmax(0, 1fr));
+            align-items: center;
+            gap: 0;
+        }
+
+        .about-practice-lead {
+            padding-right: 1.75rem;
+        }
+
+        .about-practice-title {
+            white-space: nowrap;
+        }
+
+        .about-practice-steps {
+            display: contents;
+        }
+
+        .about-practice-step {
+            padding: 0.15rem 0 0.15rem 1.35rem;
+            border-left: 1px solid rgb(85 64 175 / 0.16);
+        }
     }
 
     .about-toolkit-row + .about-toolkit-row {
@@ -695,6 +825,27 @@ body {
     @media (prefers-color-scheme: dark) {
         .about-copy {
             border-left-color: rgb(153 140 207 / 0.32);
+        }
+
+        .about-practice {
+            border-top-color: rgb(255 255 255 / 0.12);
+        }
+
+        .about-practice-step {
+            border-left-color: rgb(255 255 255 / 0.12);
+        }
+
+        .about-practice-kicker,
+        .about-practice-step span {
+            color: #f9e71c;
+        }
+
+        .about-practice-step strong {
+            color: #eeebf7;
+        }
+
+        .about-practice-step small {
+            color: #bbb2df;
         }
 
         .about-toolkit-row + .about-toolkit-row {
