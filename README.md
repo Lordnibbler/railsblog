@@ -3,7 +3,7 @@ This is a Ruby 4.0.7 / Rails 8.1 app. It does the following:
 * displays a portfolio homepage with personal information and work history - [link](https://benradler.com)
 * offers a contact form - [link](https://benradler.com/#contact)
 * offers a newsletter signup form
-* includes an interactive Lab with a Site Control Room and Composition Studio - [link](https://benradler.com/lab)
+* includes an interactive Lab with a Composition Studio, Simulated City, and Site Control Room - [link](https://benradler.com/lab)
 * renders Markdown-formatted blog posts as HTML - [link](https://benradler.com/blog)
 * synchronizes Flickr photo metadata into PostgreSQL and renders the gallery using photoswipe.js - [link](https://benradler.com/photography)
 
@@ -141,8 +141,38 @@ guard
 Open the browser
 
 ```shell
+# docker-compose, or `bundle exec rails s` started on its own
 open "http://localhost:3000"
+
+# bin/dev (Foreman assigns port 5000 unless you pass -p)
+open "http://localhost:5000"
 ```
+
+### Test on an iOS device on the same network
+
+By default Rails only listens on `localhost`, so other devices can't reach it.
+`bin/dev` also starts Rails on port 5000, which macOS's AirPlay Receiver already
+listens on. Requests from a phone to port 5000 reach AirPlay instead, which returns
+a blank page. Listen on all network interfaces and use a different port:
+
+```shell
+BINDING=0.0.0.0 bin/dev -p 5100
+
+# find the Mac's local network IP address
+ipconfig getifaddr en0
+```
+
+With the iPhone or iPad on the same Wi-Fi network, open `http://<mac-ip>:5100` in
+Safari. Type the `http://` explicitly; otherwise Safari tries HTTPS and shows a
+certificate warning. If macOS asks whether Ruby may accept incoming connections,
+allow it.
+
+The docker-compose web service already listens on all interfaces at
+`http://<mac-ip>:3000`.
+
+To debug on the device, turn on Settings → Apps → Safari → Advanced → Web
+Inspector, connect the device to the Mac with a cable, then open the device's page
+from the Develop menu in Safari on the Mac.
 
 ## Deployment
 

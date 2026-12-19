@@ -284,10 +284,39 @@ const setupPhotoTimeline = () => {
   scrubber.addEventListener('input', () => update(Number(scrubber.value))); root.querySelector('[data-timeline-action="previous"]').addEventListener('click', () => update(selected - 1)); root.querySelector('[data-timeline-action="next"]').addEventListener('click', () => update(selected + 1)); root.querySelector('.time-machine-viewport').addEventListener('wheel', (event) => { event.preventDefault(); update(selected + (event.deltaY > 0 || event.deltaX > 0 ? 1 : -1)); }, { passive: false }); update(0);
 };
 
+const allowCompositionMouseSwipe = true;
+
 const setupCompositionStudio = () => {
   const root = document.querySelector('[data-composition-studio]'); if (!root) return; const photos = parsePhotoManifest(root); if (!photos.length) return;
   const image = root.querySelector('[data-composition-image]');
+  const stage = root.querySelector('[data-composition-stage]'); const track = root.querySelector('[data-composition-track]'); const filmstrip = root.querySelector('.composition-filmstrip > div');
+  const peeks = { [-1]: root.querySelector('[data-composition-peek="previous"]'), 1: root.querySelector('[data-composition-peek="next"]') };
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const overlay = root.querySelector('.composition-overlay');
+  // Keep one frame. Contain shows the whole photo, and the overlay is pinned to that visible rectangle.
+  const fitOverlay = () => {
+    const stageWidth = stage.clientWidth; const stageHeight = stage.clientHeight;
+    const aspect = image.naturalWidth / image.naturalHeight;
+    if (!(stageWidth > 0 && stageHeight > 0 && aspect > 0)) return;
+    let width = stageWidth; let height = stageWidth / aspect;
+    if (height > stageHeight) { height = stageHeight; width = stageHeight * aspect; }
+    overlay.style.left = `${(stageWidth - width) / 2}px`;
+    overlay.style.top = `${(stageHeight - height) / 2}px`;
+    overlay.style.width = `${width}px`;
+    overlay.style.height = `${height}px`;
+    overlay.style.right = 'auto';
+    overlay.style.bottom = 'auto';
+  };
   let selected = 0; let technique = 'thirds'; let features = fallbackPhotoFeatures(photos[0]); let renderVersion = 0;
+  const hideCompositionOverlay = () => {
+    root.classList.add('is-reading-pending');
+    root.querySelectorAll('[data-overlay]').forEach((item) => item.classList.remove('is-active'));
+  };
+  const beginPhotoChange = () => {
+    // Drop any in-flight reading for the photo we are leaving so it cannot paint onto the next frame.
+    renderVersion += 1;
+    hideCompositionOverlay();
+  };
   const techniqueCopy = () => ({
     thirds: ['Balance across the frame', `The strongest measurable detail sits near ${Math.round(features.saliencyX)}% × ${Math.round(features.saliencyY)}%. The thirds grid reveals whether that visual weight is centered, counterbalanced, or deliberately held toward an edge.`],
     leading: features.curated ? ['Architecture guides the eye', 'The curved walkways enter from multiple edges and carry attention toward the human figure. Their repeated arcs create depth while keeping the subject visually anchored.'] : ['Lines create direction', 'Street edges, shadows, architecture, and gestures can pull attention toward a subject. These candidate diagonals demonstrate visual flow—not a claim that every detected edge was intentional.'],
@@ -350,21 +379,160 @@ const setupCompositionStudio = () => {
   };
   const renderPhoto = async () => {
     const version = ++renderVersion;
-    const photo = photos[selected]; image.src = photo.url; image.alt = photo.title || 'Selected street photograph'; root.querySelector('[data-composition-index]').textContent = String(selected + 1).padStart(2, '0'); root.querySelector('[data-composition-stage-label]').textContent = 'Analyzing frame…'; root.querySelectorAll('[data-composition-select]').forEach((button) => button.classList.toggle('is-active', Number(button.dataset.compositionSelect) === selected));
+    const photo = photos[selected]; if (image.getAttribute('src') !== photo.url) image.src = photo.url; fitOverlay(); image.alt = photo.title || 'Selected street photograph'; root.querySelector('[data-composition-index]').textContent = String(selected + 1).padStart(2, '0'); root.querySelector('[data-composition-stage-label]').classList.add('is-pending'); root.querySelectorAll('[data-composition-select]').forEach((button) => button.classList.toggle('is-active', Number(button.dataset.compositionSelect) === selected));
+    root.querySelectorAll('[data-overlay]').forEach((item) => item.classList.remove('is-active')); preparePeeks(); scrollFilmstripToSelection();
     const analyzedFeatures = await analyzePhoto(photo); if (version !== renderVersion) return; features = analyzedFeatures; const profile = curatedCompositionProfiles[String(photo.id)]; const modelAnalysis = photo.composition; const modelReadings = (modelAnalysis?.techniques || []).filter((item) => item.points?.length);
     if (modelAnalysis && Array.isArray(modelReadings)) { const firstPoint = modelReadings.flatMap((item) => item.points || [])[0]; features = { ...features, analysisAvailable: true, saliencyX: firstPoint?.x || features.saliencyX, saliencyY: firstPoint?.y || features.saliencyY, compositionScores: Object.fromEntries(modelReadings.map((item) => [item.key, item.confidence])), modelTechniques: modelReadings, modelSummary: modelAnalysis.summary, modelAnalyzed: true }; }
     else if (profile) { features = { ...features, analysisAvailable: true, saliencyX: profile.focus.x, saliencyY: profile.focus.y, compositionScores: Object.fromEntries(profile.techniques.map((name, index) => [name, 1 - index * .04])), curated: true }; }
-    root.querySelector('[data-composition-source]').textContent = features.modelAnalyzed ? 'Vision analysis / Persisted reading' : profile ? 'Photographer annotation / Authored reading' : 'Image-specific reading / Browser analyzed'; root.style.setProperty('--composition-focus-x', `${features.saliencyX}%`); root.style.setProperty('--composition-focus-y', `${features.saliencyY}%`); root.querySelector('[data-composition-focus]').setAttribute('cx', features.saliencyX); root.querySelector('[data-composition-focus]').setAttribute('cy', features.saliencyY); const space = root.querySelector('[data-composition-space]'); space.setAttribute('x', features.saliencyX > 50 ? 0 : 65); const leadingPath = root.querySelector('[data-overlay="leading"] path'); leadingPath.setAttribute('d', profile?.leadingPath || `M0 92L${features.saliencyX} ${features.saliencyY}L100 58M8 100L${features.saliencyX} ${features.saliencyY}L86 0`); const trianglePoints = (features.compositionPoints || []).slice(0, 3); if (trianglePoints.length === 3) root.querySelector('[data-composition-triangle]').setAttribute('d', `M${trianglePoints[0].x} ${trianglePoints[0].y}L${trianglePoints[1].x} ${trianglePoints[1].y}L${trianglePoints[2].x} ${trianglePoints[2].y}Z`); root.querySelectorAll('[data-overlay="odds"] circle').forEach((circle, index) => { const point = features.compositionPoints?.[index]; circle.hidden = !point; if (point) { circle.setAttribute('cx', point.x); circle.setAttribute('cy', point.y); } }); if (selectRelevantTechniques()) applyTechnique();
+    root.querySelector('[data-composition-source]').textContent = features.modelAnalyzed ? 'Vision analysis / Persisted reading' : profile ? 'Photographer annotation / Authored reading' : 'Image-specific reading / Browser analyzed'; root.style.setProperty('--composition-focus-x', `${features.saliencyX}%`); root.style.setProperty('--composition-focus-y', `${features.saliencyY}%`); root.querySelector('[data-composition-focus]').setAttribute('cx', features.saliencyX); root.querySelector('[data-composition-focus]').setAttribute('cy', features.saliencyY); const space = root.querySelector('[data-composition-space]'); space.setAttribute('x', features.saliencyX > 50 ? 0 : 65); const leadingPath = root.querySelector('[data-overlay="leading"] path'); leadingPath.setAttribute('d', profile?.leadingPath || `M0 92L${features.saliencyX} ${features.saliencyY}L100 58M8 100L${features.saliencyX} ${features.saliencyY}L86 0`); const trianglePoints = (features.compositionPoints || []).slice(0, 3); if (trianglePoints.length === 3) root.querySelector('[data-composition-triangle]').setAttribute('d', `M${trianglePoints[0].x} ${trianglePoints[0].y}L${trianglePoints[1].x} ${trianglePoints[1].y}L${trianglePoints[2].x} ${trianglePoints[2].y}Z`); root.querySelectorAll('[data-overlay="odds"] circle').forEach((circle, index) => { const point = features.compositionPoints?.[index]; circle.hidden = !point; if (point) { circle.setAttribute('cx', point.x); circle.setAttribute('cy', point.y); } }); if (selectRelevantTechniques()) applyTechnique(); root.querySelector('[data-composition-stage-label]').classList.remove('is-pending'); root.classList.remove('is-reading-pending');
   };
-  root.querySelectorAll('[data-technique]').forEach((button) => button.addEventListener('click', () => { technique = button.dataset.technique; applyTechnique(); })); root.querySelectorAll('[data-composition-select]').forEach((button) => button.addEventListener('click', () => { selected = Number(button.dataset.compositionSelect); renderPhoto(); }));
-  root.querySelector('[data-composition-previous]').addEventListener('click', () => { selected = (selected - 1 + photos.length) % photos.length; renderPhoto(); }); root.querySelector('[data-composition-next]').addEventListener('click', () => { selected = (selected + 1) % photos.length; renderPhoto(); });
+  const wrapIndex = (index) => (index + photos.length) % photos.length;
+  const neighborIndex = (direction) => { const index = selected + direction; return index >= 0 && index < photos.length ? index : null; };
+  function preparePeeks() { [-1, 1].forEach((direction) => { const index = neighborIndex(direction); peeks[direction].hidden = index === null; if (index !== null && peeks[direction].getAttribute('src') !== photos[index].url) peeks[direction].src = photos[index].url; }); }
+  function scrollFilmstripToSelection() {
+    const thumbnail = filmstrip?.querySelector(`[data-composition-select="${selected}"]`); if (!thumbnail) return;
+    const stripBounds = filmstrip.getBoundingClientRect(); const thumbnailBounds = thumbnail.getBoundingClientRect();
+    filmstrip.scrollTo({ left: filmstrip.scrollLeft + thumbnailBounds.left - stripBounds.left - (stripBounds.width - thumbnailBounds.width) / 2, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  }
+  let trackAnimation = 0; let trackAnimationDone = null;
+  const setTrackOffset = (offset) => { track.style.transition = 'none'; track.style.transform = `translateX(${!offset ? 0 : offset}${typeof offset === 'number' || !offset ? 'px' : ''})`; };
+  const readTrackOffset = () => { const transform = getComputedStyle(track).transform; return !transform || transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m41; };
+  const stopTrackAnimation = () => { if (trackAnimation) cancelAnimationFrame(trackAnimation); trackAnimation = 0; const done = trackAnimationDone; trackAnimationDone = null; if (done) done(); };
+  const animateTrackTo = (target) => new Promise((resolve) => {
+    stopTrackAnimation();
+    const from = readTrackOffset();
+    if (reducedMotion.matches || Math.abs(from - target) < 0.5) { setTrackOffset(target); resolve(); return; }
+    const started = performance.now(); trackAnimationDone = resolve;
+    const tick = (now) => {
+      const progress = Math.min(1, (now - started) / 320); const eased = 1 - (1 - progress) ** 3;
+      track.style.transform = `translateX(${from + (target - from) * eased}px)`;
+      if (progress < 1) trackAnimation = requestAnimationFrame(tick);
+      else { trackAnimation = 0; trackAnimationDone = null; setTrackOffset(target); resolve(); }
+    };
+    trackAnimation = requestAnimationFrame(tick);
+  });
+  const freezeTrack = () => { const offset = readTrackOffset(); stopTrackAnimation(); setTrackOffset(offset); return offset; };
+  const waitForDecode = async (element) => {
+    let timeout;
+    try {
+      await Promise.race([
+        element.decode(),
+        new Promise((resolve) => { timeout = window.setTimeout(resolve, 250); }),
+      ]);
+    } catch {
+      // Let navigation finish even if the image fails to decode.
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  };
+  let sliding = false; let gesture; let motion = 0; let activeSlide = null;
+  const showMainPhoto = (url) => { if (image.getAttribute('src') !== url) image.src = url; };
+  const slideDistance = () => { const gap = getComputedStyle(stage).getPropertyValue('--composition-slide-gap').trim(); const gapPx = gap.endsWith('rem') ? parseFloat(gap) * parseFloat(getComputedStyle(document.documentElement).fontSize) : parseFloat(gap) || 16; return stage.clientWidth + gapPx; };
+  const cancelSlide = () => { if (!sliding) return freezeTrack(); motion += 1; sliding = false; activeSlide = null; const offset = freezeTrack(); showMainPhoto(photos[selected].url); return offset; };
+  const finishActiveSlide = () => { if (!activeSlide) return; const target = activeSlide.index; motion += 1; sliding = false; activeSlide = null; selected = target; showMainPhoto(photos[selected].url); stopTrackAnimation(); setTrackOffset(0); renderPhoto(); };
+  const takeOverSlide = () => {
+    if (!sliding || !activeSlide) return Math.abs(readTrackOffset()) > 0.5 ? freezeTrack() : 0;
+    motion += 1; sliding = false;
+    const offset = freezeTrack(); const direction = activeSlide.direction; const target = activeSlide.index; const distance = slideDistance();
+    const progress = direction > 0 ? -offset / distance : offset / distance;
+    activeSlide = null;
+    if (progress >= 0.5) {
+      showMainPhoto(photos[target].url);
+      if (image.complete && image.naturalWidth) {
+        selected = target; setTrackOffset(offset + direction * distance); renderPhoto();
+        return readTrackOffset();
+      }
+      showMainPhoto(photos[selected].url);
+    }
+    return offset;
+  };
+  const slideTo = async (index, direction) => {
+    if (index === selected && !sliding) return;
+    if (sliding) cancelSlide();
+    if (index === selected) { animateTrackTo(0).then(() => { if (!gesture?.dragging && !sliding) root.classList.remove('is-swiping'); }); return; }
+    beginPhotoChange();
+    if (reducedMotion.matches) { setTrackOffset(0); root.classList.remove('is-swiping'); selected = index; renderPhoto(); return; }
+    const id = ++motion;
+    sliding = true; activeSlide = { index, direction }; root.classList.add('is-swiping');
+    try {
+      const peek = peeks[direction]; if (peek.getAttribute('src') !== photos[index].url) peek.src = photos[index].url; peek.hidden = false;
+      await waitForDecode(peek);
+      if (id !== motion) return;
+      await animateTrackTo(-direction * slideDistance());
+      if (id !== motion) return;
+      showMainPhoto(photos[index].url);
+      await waitForDecode(image);
+      if (id !== motion) return;
+      selected = index;
+      setTrackOffset(0);
+      renderPhoto();
+    } finally {
+      if (id === motion) { activeSlide = null; setTrackOffset(0); sliding = false; root.classList.remove('is-swiping'); }
+    }
+  };
+  const step = (direction) => { if (sliding) finishActiveSlide(); slideTo(wrapIndex(selected + direction), direction); };
+
+  if (allowCompositionMouseSwipe) stage.classList.add('allows-mouse-swipe');
+  const flickMaxIdle = 100;
+  const endGesture = (event, commit = false) => {
+    if (gesture?.id !== event.pointerId) return;
+    const { dragging, offset, velocity, lastTime } = gesture;
+    gesture = null;
+    if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
+    if (!dragging) { if (!sliding && Math.abs(offset) > 0.5) { animateTrackTo(0).then(() => { if (!gesture?.dragging && !sliding) root.classList.remove('is-swiping'); }); } else if (!sliding) root.classList.remove('is-swiping'); return; }
+    const direction = offset < 0 ? 1 : -1; const target = neighborIndex(direction);
+    const flicked = event.timeStamp - lastTime <= flickMaxIdle
+      && Math.abs(velocity) > .45 && Math.sign(velocity) === Math.sign(offset) && Math.abs(offset) > 24;
+    if (commit && target !== null && (flicked || Math.abs(offset) > stage.clientWidth * .3)) { slideTo(target, direction); return; }
+    animateTrackTo(0).then(() => { if (!gesture?.dragging && !sliding) { root.classList.remove('is-swiping'); void image.offsetWidth; } });
+  };
+  stage.addEventListener('dragstart', (event) => event.preventDefault());
+  stage.addEventListener('pointerdown', (event) => {
+    if (gesture || !event.isPrimary || photos.length < 2) return;
+    if (event.pointerType === 'mouse' && (!allowCompositionMouseSwipe || event.button !== 0)) return;
+    const offset = sliding ? takeOverSlide() : (Math.abs(readTrackOffset()) > 0.5 ? freezeTrack() : 0);
+    stage.setPointerCapture(event.pointerId);
+    gesture = { id: event.pointerId, startX: event.clientX, startY: event.clientY, lastX: event.clientX, lastTime: event.timeStamp, velocity: 0, offset, baseOffset: offset, dragging: Math.abs(offset) > 0.5 };
+    if (gesture.dragging) {
+      root.classList.add('is-swiping'); preparePeeks();
+      [-1, 1].forEach((direction) => { peeks[direction].hidden = neighborIndex(direction) === null; });
+    }
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (gesture?.id !== event.pointerId) return;
+    if (event.pointerType === 'mouse' && !(event.buttons & 1)) { endGesture(event); return; }
+    const dx = event.clientX - gesture.startX; const dy = event.clientY - gesture.startY;
+    if (!gesture.dragging) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { endGesture(event); return; }
+      if (Math.abs(dx) < 10) return;
+      gesture.dragging = true; root.classList.add('is-swiping'); preparePeeks();
+      [-1, 1].forEach((direction) => { peeks[direction].hidden = neighborIndex(direction) === null; });
+    }
+    if (event.clientX !== gesture.lastX) {
+      const elapsed = event.timeStamp - gesture.lastTime;
+      if (elapsed > 0) gesture.velocity = (elapsed <= flickMaxIdle ? gesture.velocity * .2 : 0) + (event.clientX - gesture.lastX) / elapsed * .8;
+      gesture.lastX = event.clientX; gesture.lastTime = event.timeStamp;
+    }
+    const raw = gesture.baseOffset + dx; const direction = raw < 0 ? 1 : -1; const atEdge = raw !== 0 && neighborIndex(direction) === null;
+    const edgeLimit = stage.clientWidth * .32;
+    gesture.offset = atEdge ? Math.sign(raw) * Math.min(Math.abs(raw) * .3, edgeLimit) : raw;
+    setTrackOffset(gesture.offset);
+  });
+  stage.addEventListener('pointerup', (event) => endGesture(event, true));
+  stage.addEventListener('pointercancel', endGesture);
+  stage.addEventListener('lostpointercapture', (event) => { if (event.target === stage) endGesture(event); });
+
+  root.querySelectorAll('[data-technique]').forEach((button) => button.addEventListener('click', () => { technique = button.dataset.technique; applyTechnique(); })); root.querySelectorAll('[data-composition-select]').forEach((button) => button.addEventListener('click', () => { const index = Number(button.dataset.compositionSelect); slideTo(index, index > selected ? 1 : -1); }));
+  root.querySelector('[data-composition-previous]').addEventListener('click', () => step(-1)); root.querySelector('[data-composition-next]').addEventListener('click', () => step(1));
   window.addEventListener('keydown', (event) => {
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.target.closest('input, select, textarea, [contenteditable="true"]')) return;
     const bounds = root.getBoundingClientRect(); const visible = bounds.top < window.innerHeight * .8 && bounds.bottom > window.innerHeight * .2;
     if (!visible) return;
-    event.preventDefault(); selected = (selected + (event.key === 'ArrowRight' ? 1 : -1) + photos.length) % photos.length; renderPhoto();
+    event.preventDefault(); step(event.key === 'ArrowRight' ? 1 : -1);
   });
+  image.addEventListener('load', fitOverlay);
+  window.addEventListener('resize', fitOverlay);
   renderPhoto();
 };
 
