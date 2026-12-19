@@ -2,14 +2,14 @@
   about_companies = [
     {
       name: "Cruise / GM",
-      role: "Senior Software Engineer",
+      role: "Senior Software Engineer II",
       logo: "home/logo-cruise.svg",
       logo_class: "about-company-logo about-company-logo-cruise",
-      summary: "Virtual vehicles and shared load testing for autonomous ridehail. Synthetic AVs that provision in seconds, and load testing at 100,000 concurrent HTTP users."
+      summary: "Virtual AVs democratized testing for Cruise, integrating cloud services, the ridehail iOS app, and the in-car Android tablet in one run. Shared load tests reached 100,000 concurrent HTTP users."
     },
     {
       name: "Lyft",
-      role: "Senior Software Engineer",
+      role: "Senior Software Engineer II",
       logo: "home/logo-lyft.svg",
       logo_class: "about-company-logo about-company-logo-lyft",
       summary: "Simulation testing at city scale. Production load tests reached 7,000 simulated ride dropoffs per minute, and acceptance tests gated 100% green production deploys."
@@ -36,8 +36,8 @@
     {
       icon: "bx-terminal",
       step: "01",
-      label: "Desk",
-      title: "Cursor and Grok Build",
+      label: "Coordinate",
+      title: "Grok Build",
       detail: "Agents, the codebase, git, and the terminal stay in one place."
     },
     {
@@ -59,34 +59,36 @@
       step: "04",
       label: "Own",
       title: "I decide what ships",
-      detail: "Architecture, quality, and the release stay with me."
+      detail: "Architecture, quality, and the release determined by me."
     }
   ]
 %>
 
-<div class="bg-grey-50 dark:bg-primary-40" id="about">
-    <div class="container py-16 md:py-20">
-        <div class="about-layout">
+<div class="about-section" id="about">
+    <div class="about-band about-band-intro">
+        <div class="container">
             <header class="about-intro">
-                <div class="about-intro-main">
-                    <h2 class="font-header font-semibold text-primary dark:text-primary-1000 text-4xl sm:text-5xl lg:text-6xl uppercase">
-                        Not your average developer</h2>
-                    <h3 class="font-header font-medium text-black dark:text-primary-400 text-xl sm:text-2xl lg:text-3xl pt-6">
-                        Technical and Creative</h3>
-                    <div class="about-copy mt-6">
-                        <p class="font-body text-grey-20 dark:text-primary-900 leading-relaxed">
-                            For <%= professional_experience_years.humanize %> years, I’ve worked as a <span class="font-black">Software Engineer</span> at industry-leading companies, turning ambitious ideas into dependable systems.
-                        </p>
-                    </div>
+                <h2 class="about-intro-title font-header font-semibold text-primary dark:text-primary-1000 text-4xl sm:text-5xl lg:text-6xl uppercase">
+                    Not your average developer</h2>
+                <h3 class="about-intro-subtitle font-header font-medium text-black dark:text-primary-400 text-xl sm:text-2xl lg:text-3xl pt-6">
+                    Technical and Creative</h3>
+                <div class="about-copy mt-6">
+                    <p class="font-body text-grey-20 dark:text-primary-900 leading-relaxed">
+                        For <%= professional_experience_years.humanize %> years, I’ve worked as a <span class="font-black">Software Engineer</span> at industry-leading companies, turning ambitious ideas into dependable systems.
+                    </p>
                 </div>
                 <aside class="about-aside">
-                    <p class="about-aside-quote font-header">Engineering is half the work.</p>
+                    <p class="about-aside-quote font-header">Where Craft and Code meet.</p>
                     <p class="about-aside-copy font-body">
-                        Film, design, and storytelling sharpen my <span class="font-black">curiosity and inventiveness</span>, bringing a deeply creative perspective to every technical problem I solve.
+                        Film, design, and storytelling backgrounds sharpen my <span class="font-black">curiosity and inventiveness</span>, bringing a deeply creative perspective to every technical problem I solve.
                     </p>
                 </aside>
             </header>
+        </div>
+    </div>
 
+    <div class="about-band about-band-work">
+        <div class="container">
             <div class="about-companies" aria-label="Recent work">
                 <% about_companies.each do |company| %>
                     <article class="about-company" aria-label="<%= company[:name] %>">
@@ -103,7 +105,11 @@
                     </article>
                 <% end %>
             </div>
+        </div>
+    </div>
 
+    <div class="about-band about-band-practice">
+        <div class="container">
             <div class="about-pair">
                 <section class="about-tools" aria-labelledby="about-tools-heading">
                     <p class="about-kicker">Selected tools</p>
@@ -130,7 +136,7 @@
                         How the models get used
                     </h3>
                     <p class="about-practice-copy font-body">
-                        One desk for the agents. The model changes with the task.
+                        Agent coordination. The model changes with the task.
                     </p>
 
                     <ol class="about-route">

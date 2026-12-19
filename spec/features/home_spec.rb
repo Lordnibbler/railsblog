@@ -26,8 +26,8 @@ describe '/' do
       expect(page).to have_content('How the models get used')
       expect(page).to have_css('.about-route-item', count: 4)
       expect(page).to have_content('OpenAI and Grok')
-      expect(page).to have_content('Engineering is half the work.')
-      expect(page).to have_css('.about-layout')
+      expect(page).to have_content('Where craft and engineering meet.')
+      expect(page).to have_css('.about-band', count: 3)
     end
 
     within '#expertise' do

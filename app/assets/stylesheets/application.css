@@ -649,9 +649,29 @@ body {
         outline-offset: 3px;
     }
 
-    .about-layout {
-        display: grid;
-        gap: 2.75rem;
+    .about-section {
+        background: #f4f3f8;
+    }
+
+    .about-band-intro .container {
+        padding-top: 4rem;
+        padding-bottom: 3rem;
+    }
+
+    .about-band-work {
+        background: #ffffff;
+        border-top: 1px solid rgb(85 64 175 / 0.1);
+        border-bottom: 1px solid rgb(85 64 175 / 0.1);
+    }
+
+    .about-band-work .container {
+        padding-top: 2.6rem;
+        padding-bottom: 2.8rem;
+    }
+
+    .about-band-practice .container {
+        padding-top: 2.6rem;
+        padding-bottom: 4rem;
     }
 
     .about-intro {
@@ -789,7 +809,10 @@ body {
 
     .about-pair {
         display: grid;
-        gap: 2.75rem;
+        gap: 2.25rem;
+        padding: 1.45rem 1.25rem 1.35rem;
+        background: #ffffff;
+        border: 1px solid rgb(85 64 175 / 0.12);
     }
 
     .about-practice-copy {
@@ -930,31 +953,45 @@ body {
     }
 
     @media (min-width: 1024px) {
-        .about-layout {
-            gap: 3.25rem;
+        .about-band-intro .container {
+            padding-top: 4.75rem;
+            padding-bottom: 3.4rem;
         }
 
         .about-intro {
             grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
-            gap: 3rem;
-            align-items: end;
+            grid-template-areas:
+                "title title"
+                "subtitle aside"
+                "copy aside";
+            column-gap: 3rem;
+            row-gap: 0;
+            align-items: start;
             text-align: left;
         }
 
+        .about-intro-title {
+            grid-area: title;
+        }
+
+        .about-intro-subtitle {
+            grid-area: subtitle;
+        }
+
+        .about-copy {
+            grid-area: copy;
+        }
+
         .about-aside {
-            margin-bottom: 0.15rem;
+            grid-area: aside;
+            margin-top: 1.5rem;
         }
 
         .about-pair {
             grid-template-columns: minmax(15.5rem, 0.72fr) minmax(0, 1.28fr);
             gap: 0;
             align-items: stretch;
-            border-bottom: 1px solid rgb(85 64 175 / 0.16);
-        }
-
-        .about-tool-group:last-child,
-        .about-route-item:last-child {
-            border-bottom: 0;
+            padding: 1.7rem 1.7rem 1.45rem;
         }
 
         .about-tools {
@@ -1016,6 +1053,20 @@ body {
     }
 
     @media (prefers-color-scheme: dark) {
+        .about-section {
+            background: #221946;
+        }
+
+        .about-band-work {
+            background: #191334;
+            border-color: rgb(255 255 255 / 0.08);
+        }
+
+        .about-pair {
+            background: #2a2057;
+            border-color: rgb(255 255 255 / 0.1);
+        }
+
         .about-copy,
         .about-aside {
             border-left-color: rgb(153 140 207 / 0.32);
@@ -1053,7 +1104,6 @@ body {
             color: #bbb2df;
         }
 
-        .about-pair,
         .about-tools,
         .about-company,
         .about-tool-group,
