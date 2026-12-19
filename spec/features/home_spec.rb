@@ -13,6 +13,23 @@ describe '/' do
     expect(page).to have_css('.mobile-nav-panel[role="dialog"]')
     expect(page).to have_css('.mobile-nav[inert][aria-hidden="true"]', visible: :all)
 
+    within '#about' do
+      expect(page).to have_content('Not your average developer')
+      expect(page).to have_css('.about-company', count: 3)
+      expect(page).to have_css('img[alt="Cruise / GM"]')
+      expect(page).to have_css('img[alt="Lyft"]')
+      expect(page).to have_css('img[alt="Teespring"]')
+      expect(page).to have_css('.about-tool-group', count: 5)
+      expect(page).to have_content('Cursor')
+      expect(page).to have_content('Lightroom')
+      expect(page).to have_content('DaVinci Resolve')
+      expect(page).to have_content('How the models get used')
+      expect(page).to have_css('.about-route-item', count: 4)
+      expect(page).to have_content('OpenAI and Grok')
+      expect(page).to have_content('Where craft and engineering meet.')
+      expect(page).to have_css('.about-band', count: 3)
+    end
+
     within '#expertise' do
       expect(page).to have_css('.glass-card-static', count: 3)
     end

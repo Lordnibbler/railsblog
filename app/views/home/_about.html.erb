@@ -1,69 +1,172 @@
-<div class="bg-grey-50 dark:bg-primary-40" id="about">
-    <div class="container py-16 md:py-20 flex flex-col lg:flex-row lg:gap-12 items-center">
-        <div class="w-full sm:w-3/4 lg:flex-1 text-center lg:text-left">
-            <h2 class="font-header font-semibold text-primary dark:text-primary-1000 text-4xl sm:text-5xl lg:text-6xl uppercase">
-                Not your average developer</h2>
-            <h4 class="font-header font-medium text-black dark:text-primary-400 text-xl sm:text-2xl lg:text-3xl pt-6">
-                Technical and Creative</h4>
-            <div class="about-copy mt-6">
-                <p class="font-body text-grey-20 dark:text-primary-900 leading-relaxed">
-                    For <%= professional_experience_years.humanize %> years, I’ve worked as a <span class="font-black">Software Engineer</span> at industry-leading companies, turning ambitious ideas into dependable systems.
-                </p>
-                <p class="font-body text-grey-20 dark:text-primary-900 leading-relaxed">
-                    At <span class="font-black">Cruise/General Motors</span>, I led the development of a high-fidelity simulation platform that enabled engineers to test the entire autonomous ridehail experience without physical vehicles. At <span class="font-black">Lyft</span>, my team created a Simulation Platform that helps the business handle thousands of rides per minute at its busiest moments. At <span class="font-black">Teespring</span>, I led the team behind the online storefront platform that powers merchandise sales on YouTube.
-                </p>
-                <p class="font-body text-grey-20 dark:text-primary-900 leading-relaxed">
-                    Engineering is only half of how I think. Film, design, and storytelling sharpen my <span class="font-black">curiosity and inventiveness</span>, bringing a deeply creative perspective to every technical problem I solve.
-                </p>
+<%
+  about_companies = [
+    {
+      name: "Cruise / GM",
+      role: "Senior Software Engineer II",
+      logo: "home/logo-cruise.svg",
+      logo_class: "about-company-logo about-company-logo-cruise",
+      summary: "Virtual AVs democratized testing for Cruise, integrating cloud services, the ridehail iOS app, and the in-car Android tablet in one run. Shared load tests reached 100,000 concurrent HTTP users."
+    },
+    {
+      name: "Lyft",
+      role: "Senior Software Engineer II",
+      logo: "home/logo-lyft.svg",
+      logo_class: "about-company-logo about-company-logo-lyft",
+      summary: "Simulation testing at city scale. Production load tests reached 7,000 simulated ride dropoffs per minute, and acceptance tests gated 100% green production deploys."
+    },
+    {
+      name: "Teespring",
+      role: "Engineering Manager",
+      logo: "home/logo-teespring.svg",
+      dark_logo: "home/logo-teespring-on-dark.svg",
+      logo_class: "about-company-logo about-company-logo-teespring",
+      summary: "Commerce for creators. I led the team behind Storefronts, the platform that powered merchandise sales on YouTube and across the web."
+    }
+  ]
+
+  about_tools = [
+    { label: "Languages", items: ["Ruby", "Python", "Go", "TypeScript", "Swift"] },
+    { label: "Product", items: ["React", "Node", "Rails", "SpriteKit"] },
+    { label: "Systems", items: ["Temporal", "DynamoDB", "BigQuery", "Grafana", "K6"] },
+    { label: "Agents", items: ["Grok Build", "Anthropic", "OpenAI", "xAI"] },
+    { label: "Studio", items: ["Sony A7V", "Lightroom", "DaVinci Resolve"] }
+  ]
+
+  about_route = [
+    {
+      icon: "bx-terminal",
+      step: "01",
+      label: "Coordinate",
+      title: "Grok Build",
+      detail: "Agents, the codebase, git, and the terminal stay in one place."
+    },
+    {
+      icon: "bx-git-branch",
+      step: "02",
+      label: "Match",
+      title: "The model follows the work",
+      detail: "Complexity, latency, and cost decide which model takes the task."
+    },
+    {
+      icon: "bx-search-alt",
+      step: "03",
+      label: "Review",
+      title: "A different model checks it",
+      detail: "Separate sessions make one model's blind spots easier to catch."
+    },
+    {
+      icon: "bx-check-shield",
+      step: "04",
+      label: "Own",
+      title: "I decide what ships",
+      detail: "Architecture, quality, and the release determined by me."
+    }
+  ]
+%>
+
+<div class="about-section" id="about">
+    <div class="about-band about-band-intro">
+        <div class="container">
+            <header class="about-intro">
+                <h2 class="about-intro-title font-header font-semibold text-primary dark:text-primary-1000 text-4xl sm:text-5xl lg:text-6xl uppercase">
+                    Not your average developer</h2>
+                <h3 class="about-intro-subtitle font-header font-medium text-black dark:text-primary-400 text-xl sm:text-2xl lg:text-3xl pt-6">
+                    Technical and Creative</h3>
+                <div class="about-copy mt-6">
+                    <p class="font-body text-grey-20 dark:text-primary-900 leading-relaxed">
+                        For <%= professional_experience_years.humanize %> years, I’ve worked as a <span class="font-black">Software Engineer</span> at industry-leading companies, turning ambitious ideas into dependable systems.
+                    </p>
+                </div>
+                <aside class="about-aside">
+                    <p class="about-aside-quote font-header">Where Craft and Code meet.</p>
+                    <p class="about-aside-copy font-body">
+                        Film, design, and storytelling backgrounds sharpen my <span class="font-black">curiosity and inventiveness</span>, bringing a deeply creative perspective to every technical problem I solve.
+                    </p>
+                </aside>
+            </header>
+        </div>
+    </div>
+
+    <div class="about-band about-band-work">
+        <div class="container">
+            <div class="about-companies" aria-label="Recent work">
+                <% about_companies.each do |company| %>
+                    <article class="about-company" aria-label="<%= company[:name] %>">
+                        <div class="about-company-mark">
+                            <% if company[:dark_logo] %>
+                                <%= image_tag company[:logo], alt: company[:name], class: "#{company[:logo_class]} dark:hidden" %>
+                                <%= image_tag company[:dark_logo], alt: company[:name], class: "#{company[:logo_class]} hidden dark:block" %>
+                            <% else %>
+                                <%= image_tag company[:logo], alt: company[:name], class: company[:logo_class] %>
+                            <% end %>
+                        </div>
+                        <p class="about-company-role"><%= company[:role] %></p>
+                        <p class="about-company-summary font-body"><%= company[:summary] %></p>
+                    </article>
+                <% end %>
             </div>
         </div>
+    </div>
 
-        <div class="about-toolkit glass-panel w-full sm:w-3/4 lg:w-[45%] p-6 sm:p-8 mt-10 lg:mt-0">
-            <h4 class="font-header font-medium text-black dark:text-primary-1000 text-xl sm:text-2xl lg:text-3xl text-center lg:text-left">
-                My Toolkit</h4>
-            <div class="about-toolkit-row my-5">
-                <div class="flex items-center justify-center lg:justify-start">
-                    <i class="bx bxl-javascript text-5xl text-primary dark:text-primary-500 mr-3 sm:mr-4 shrink-0"></i>
-                    <h4 class="about-toolkit-label font-header font-normal text-black dark:text-primary-1000 uppercase whitespace-nowrap">
-                        <%= "Frontend / " %>
-                        <span class="text-primary dark:text-primary-500 font-black">
-                            TypeScript & React
-                        </span>
-                    </h4>
-                </div>
-            </div>
-            <div class="about-toolkit-row my-5">
-                <div class="flex items-center justify-center lg:justify-start">
-                    <i class="bx bxl-python text-5xl text-primary dark:text-primary-500 mr-3 sm:mr-4 p0 shrink-0"></i>
-                    <h4 class="about-toolkit-label font-header font-normal text-black dark:text-primary-1000 uppercase whitespace-nowrap">
-                        <%= "Backend / " %>
-                        <span class="text-primary dark:text-primary-500 font-black">
-                            Ruby, Python, Go
-                        </span>
-                    </h4>
-                </div>
-            </div>
-            <div class="about-toolkit-row my-5">
-                <div class="flex items-center justify-center lg:justify-start">
-                    <i class="bx bx-mobile text-5xl text-primary dark:text-primary-500 mr-3 sm:mr-4 p0 shrink-0"></i>
-                    <h4 class="about-toolkit-label font-header font-normal text-black dark:text-primary-1000 uppercase whitespace-nowrap">
-                        <span class="normal-case"><%= "iOS / " %></span>
-                        <span class="text-primary dark:text-primary-500 font-black">
-                            Swift & SpriteKit
-                        </span>
-                    </h4>
-                </div>
-            </div>
-            <div class="about-toolkit-row my-5">
-                <div class="flex items-center justify-center lg:justify-start">
-                    <i class="bx bx-camera text-5xl text-primary dark:text-primary-500 mr-3 sm:mr-4 p0 shrink-0"></i>
-                    <h4 class="about-toolkit-label font-header font-normal text-black dark:text-primary-1000 uppercase whitespace-nowrap">
-                        <%= "Camera / " %>
-                        <span class="text-primary dark:text-primary-500 font-black">
-                            Sony A7V
-                        </span>
-                    </h4>
-                </div>
+    <div class="about-band about-band-practice">
+        <div class="container">
+            <div class="about-pair">
+                <section class="about-tools" aria-labelledby="about-tools-heading">
+                    <p class="about-kicker">Selected tools</p>
+                    <h3 id="about-tools-heading" class="about-section-title font-header">
+                        The stack I reach for
+                    </h3>
+                    <dl class="about-tool-list">
+                        <% about_tools.each do |group| %>
+                            <div class="about-tool-group">
+                                <dt><%= group[:label] %></dt>
+                                <dd>
+                                    <% group[:items].each do |item| %>
+                                        <span><%= item %></span>
+                                    <% end %>
+                                </dd>
+                            </div>
+                        <% end %>
+                    </dl>
+                </section>
+
+                <section class="about-practice" aria-labelledby="about-practice-heading">
+                    <p class="about-kicker">Agentic practice</p>
+                    <h3 id="about-practice-heading" class="about-practice-title font-header font-semibold">
+                        How the models get used
+                    </h3>
+                    <p class="about-practice-copy font-body">
+                        Agent coordination. The model changes with the task.
+                    </p>
+
+                    <ol class="about-route">
+                        <% about_route.each do |step| %>
+                            <li class="about-route-item">
+                                <div class="about-route-rail" aria-hidden="true">
+                                    <i class="bx <%= step[:icon] %>"></i>
+                                    <span><%= step[:step] %></span>
+                                </div>
+                                <div class="about-route-body">
+                                    <p class="about-route-label"><%= step[:label] %></p>
+                                    <strong><%= step[:title] %></strong>
+                                    <p><%= step[:detail] %></p>
+                                    <% if step[:label] == "Match" %>
+                                        <div class="about-route-models">
+                                            <div class="about-route-model">
+                                                <span>Anthropic</span>
+                                                <p>Architecture, ambiguity, and long-running work.</p>
+                                            </div>
+                                            <div class="about-route-model">
+                                                <span>OpenAI and Grok</span>
+                                                <p>Day-to-day implementation at a lower token cost.</p>
+                                            </div>
+                                        </div>
+                                    <% end %>
+                                </div>
+                            </li>
+                        <% end %>
+                    </ol>
+                </section>
             </div>
         </div>
     </div>
