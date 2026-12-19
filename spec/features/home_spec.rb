@@ -14,12 +14,16 @@ describe '/' do
     expect(page).to have_css('.mobile-nav[inert][aria-hidden="true"]', visible: :all)
 
     within '#about' do
+      expect(page).to have_content('Not your average developer')
+      expect(page).to have_css('.about-company', count: 3)
+      expect(page).to have_content('Cruise / GM')
+      expect(page).to have_content('Lyft')
+      expect(page).to have_content('Teespring')
+      expect(page).to have_css('.about-tool-group', count: 5)
+      expect(page).to have_content('Cursor')
       expect(page).to have_content('Agents draft. I own what ships.')
       expect(page).to have_css('.about-practice-step', count: 3)
       expect(page).to have_css('.about-layout')
-      expect(page).to have_content('Agents')
-      expect(page).to have_css('.about-toolkit-row', count: 5)
-      expect(page).to have_css('.bx-bot')
     end
 
     within '#expertise' do

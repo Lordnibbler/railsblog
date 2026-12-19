@@ -1,108 +1,122 @@
+<%
+  about_companies = [
+    {
+      name: "Cruise / GM",
+      role: "Senior Software Engineer",
+      logo: "home/logo-cruise.svg",
+      logo_class: "about-company-logo about-company-logo-cruise",
+      summary: "Virtual vehicles and shared load testing for autonomous ridehail. Synthetic AVs provision in seconds, and load testing has been demonstrated at 100,000 concurrent HTTP users."
+    },
+    {
+      name: "Lyft",
+      role: "Senior Software Engineer",
+      logo: "home/logo-lyft.svg",
+      logo_class: "about-company-logo about-company-logo-lyft",
+      summary: "Simulation and release testing at city scale. Production load tests reached 7,000 simulated ride dropoffs per minute, and acceptance tests gated deploys."
+    },
+    {
+      name: "Teespring",
+      role: "Engineering Manager",
+      logo: "home/logo-teespring.svg",
+      logo_class: "about-company-logo about-company-logo-teespring",
+      summary: "Commerce for creators. I led the team behind Storefronts, the platform that powered merchandise sales on YouTube and across the web."
+    }
+  ]
+
+  about_tools = [
+    { label: "Languages", items: ["Ruby", "Python", "Go", "TypeScript", "Swift"] },
+    { label: "Product", items: ["React", "Rails", "SpriteKit"] },
+    { label: "Systems", items: ["Temporal", "gRPC", "Spanner", "BigQuery", "Grafana K6"] },
+    { label: "Agents", items: ["Cursor", "Grok Build", "Anthropic", "OpenAI", "xAI"] },
+    { label: "Studio", items: ["Sony A7V"] }
+  ]
+%>
+
 <div class="bg-grey-50 dark:bg-primary-40" id="about">
     <div class="container py-16 md:py-20">
         <div class="about-layout">
-            <div class="about-intro w-full sm:w-3/4 lg:w-auto mx-auto lg:mx-0 text-center lg:text-left">
-                <h2 class="font-header font-semibold text-primary dark:text-primary-1000 text-4xl sm:text-5xl lg:text-6xl uppercase">
-                    Not your average developer</h2>
-                <h4 class="font-header font-medium text-black dark:text-primary-400 text-xl sm:text-2xl lg:text-3xl pt-6">
-                    Technical and Creative</h4>
-                <div class="about-copy mt-6">
-                    <p class="font-body text-grey-20 dark:text-primary-900 leading-relaxed">
-                        For <%= professional_experience_years.humanize %> years, I’ve worked as a <span class="font-black">Software Engineer</span> at industry-leading companies, turning ambitious ideas into dependable systems.
-                    </p>
-                    <p class="font-body text-grey-20 dark:text-primary-900 leading-relaxed">
-                        At <span class="font-black">Cruise/General Motors</span>, I led the development of a high-fidelity simulation platform that enabled engineers to test the entire autonomous ridehail experience without physical vehicles. At <span class="font-black">Lyft</span>, my team created a Simulation Platform that helps the business handle thousands of rides per minute at its busiest moments. At <span class="font-black">Teespring</span>, I led the team behind the online storefront platform that powers merchandise sales on YouTube.
-                    </p>
-                    <p class="font-body text-grey-20 dark:text-primary-900 leading-relaxed">
-                        Engineering is only half of how I think. Film, design, and storytelling sharpen my <span class="font-black">curiosity and inventiveness</span>, bringing a deeply creative perspective to every technical problem I solve.
-                    </p>
+            <header class="about-intro">
+                <div class="about-intro-main">
+                    <h2 class="font-header font-semibold text-primary dark:text-primary-1000 text-4xl sm:text-5xl lg:text-6xl uppercase">
+                        Not your average developer</h2>
+                    <h3 class="font-header font-medium text-black dark:text-primary-400 text-xl sm:text-2xl lg:text-3xl pt-6">
+                        Technical and Creative</h3>
+                    <div class="about-copy mt-6">
+                        <p class="font-body text-grey-20 dark:text-primary-900 leading-relaxed">
+                            For <%= professional_experience_years.humanize %> years, I’ve worked as a <span class="font-black">Software Engineer</span> at industry-leading companies, turning ambitious ideas into dependable systems.
+                        </p>
+                    </div>
                 </div>
+                <aside class="about-aside">
+                    <p class="about-aside-quote font-header">Engineering is only half of how I think.</p>
+                    <p class="about-aside-copy font-body">
+                        Film, design, and storytelling sharpen my <span class="font-black">curiosity and inventiveness</span>, bringing a deeply creative perspective to every technical problem I solve.
+                    </p>
+                </aside>
+            </header>
+
+            <div class="about-companies" aria-label="Recent work">
+                <% about_companies.each do |company| %>
+                    <article class="about-company">
+                        <div class="about-company-mark">
+                            <%= image_tag company[:logo], alt: company[:name], class: company[:logo_class] %>
+                        </div>
+                        <p class="about-company-role"><%= company[:role] %></p>
+                        <h3 class="about-company-name font-header"><%= company[:name] %></h3>
+                        <p class="about-company-summary font-body"><%= company[:summary] %></p>
+                    </article>
+                <% end %>
             </div>
 
-            <div class="about-toolkit glass-panel w-full sm:w-3/4 lg:w-auto mx-auto lg:mx-0 p-6 sm:p-8">
-                <h4 class="font-header font-medium text-black dark:text-primary-1000 text-xl sm:text-2xl lg:text-3xl text-center lg:text-left">
-                    My Toolkit</h4>
-                <div class="about-toolkit-row my-5">
-                    <div class="flex items-center justify-center lg:justify-start">
-                        <i class="bx bxl-javascript text-5xl text-primary dark:text-primary-500 mr-3 sm:mr-4 shrink-0"></i>
-                        <h4 class="about-toolkit-label font-header font-normal text-black dark:text-primary-1000 uppercase whitespace-nowrap">
-                            <%= "Frontend / " %>
-                            <span class="text-primary dark:text-primary-500 font-black">
-                                TypeScript & React
-                            </span>
-                        </h4>
-                    </div>
-                </div>
-                <div class="about-toolkit-row my-5">
-                    <div class="flex items-center justify-center lg:justify-start">
-                        <i class="bx bxl-python text-5xl text-primary dark:text-primary-500 mr-3 sm:mr-4 p0 shrink-0"></i>
-                        <h4 class="about-toolkit-label font-header font-normal text-black dark:text-primary-1000 uppercase whitespace-nowrap">
-                            <%= "Backend / " %>
-                            <span class="text-primary dark:text-primary-500 font-black">
-                                Ruby, Python, Go
-                            </span>
-                        </h4>
-                    </div>
-                </div>
-                <div class="about-toolkit-row my-5">
-                    <div class="flex items-center justify-center lg:justify-start">
-                        <i class="bx bx-mobile text-5xl text-primary dark:text-primary-500 mr-3 sm:mr-4 p0 shrink-0"></i>
-                        <h4 class="about-toolkit-label font-header font-normal text-black dark:text-primary-1000 uppercase whitespace-nowrap">
-                            <span class="normal-case"><%= "iOS / " %></span>
-                            <span class="text-primary dark:text-primary-500 font-black">
-                                Swift & SpriteKit
-                            </span>
-                        </h4>
-                    </div>
-                </div>
-                <div class="about-toolkit-row my-5">
-                    <div class="flex items-center justify-center lg:justify-start">
-                        <i class="bx bx-bot text-5xl text-primary dark:text-primary-500 mr-3 sm:mr-4 p0 shrink-0"></i>
-                        <h4 class="about-toolkit-label font-header font-normal text-black dark:text-primary-1000 uppercase whitespace-nowrap">
-                            <%= "Agents / " %>
-                            <span class="text-primary dark:text-primary-500 font-black">
-                                Cursor & Grok Build
-                            </span>
-                        </h4>
-                    </div>
-                </div>
-                <div class="about-toolkit-row my-5">
-                    <div class="flex items-center justify-center lg:justify-start">
-                        <i class="bx bx-camera text-5xl text-primary dark:text-primary-500 mr-3 sm:mr-4 p0 shrink-0"></i>
-                        <h4 class="about-toolkit-label font-header font-normal text-black dark:text-primary-1000 uppercase whitespace-nowrap">
-                            <%= "Camera / " %>
-                            <span class="text-primary dark:text-primary-500 font-black">
-                                Sony A7V
-                            </span>
-                        </h4>
-                    </div>
-                </div>
-            </div>
+            <div class="about-practice-grid">
+                <section class="about-tools" aria-labelledby="about-tools-heading">
+                    <p class="about-kicker">Selected tools</p>
+                    <h3 id="about-tools-heading" class="about-section-title font-header">
+                        The stack I reach for
+                    </h3>
+                    <dl class="about-tool-list">
+                        <% about_tools.each do |group| %>
+                            <div class="about-tool-group">
+                                <dt><%= group[:label] %></dt>
+                                <dd>
+                                    <% group[:items].each do |item| %>
+                                        <span><%= item %></span>
+                                    <% end %>
+                                </dd>
+                            </div>
+                        <% end %>
+                    </dl>
+                </section>
 
-            <div class="about-practice">
-                <div class="about-practice-lead">
-                    <p class="about-practice-kicker">Agentic workflow</p>
-                    <h3 class="about-practice-title font-header font-semibold text-black dark:text-primary-1000">
+                <section class="about-practice glass-panel" aria-labelledby="about-practice-heading">
+                    <p class="about-kicker">Agentic practice</p>
+                    <h3 id="about-practice-heading" class="about-practice-title font-header font-semibold">
                         Agents draft. I own what ships.
                     </h3>
-                </div>
-                <div class="about-practice-steps">
-                    <div class="about-practice-step">
-                        <span>01</span>
-                        <strong>Direct</strong>
-                        <small>Cursor & Grok Build</small>
+                    <p class="about-practice-copy font-body">
+                        Cursor and Grok Build are the desk I work from: agents, the codebase, git, and the terminal in one loop. I match the model to the job. Anthropic is usually strongest on architecture, ambiguity, and long-running work. OpenAI and Grok often reach comparable results on day-to-day implementation, with less cost and latency.
+                    </p>
+                    <p class="about-practice-copy font-body">
+                        I also separate building and review across independent sessions, so a second model can catch what the first one missed. Architecture, quality, and the decision to ship stay with me.
+                    </p>
+                    <div class="about-practice-steps">
+                        <div class="about-practice-step">
+                            <span>01</span>
+                            <strong>Direct</strong>
+                            <small>Agents, code, and git</small>
+                        </div>
+                        <div class="about-practice-step">
+                            <span>02</span>
+                            <strong>Match</strong>
+                            <small>Chosen for the work</small>
+                        </div>
+                        <div class="about-practice-step">
+                            <span>03</span>
+                            <strong>Review</strong>
+                            <small>A second pass before ship</small>
+                        </div>
                     </div>
-                    <div class="about-practice-step">
-                        <span>02</span>
-                        <strong>Build</strong>
-                        <small>Model matched to the work</small>
-                    </div>
-                    <div class="about-practice-step">
-                        <span>03</span>
-                        <strong>Review</strong>
-                        <small>Independent second pass</small>
-                    </div>
-                </div>
+                </section>
             </div>
         </div>
     </div>
