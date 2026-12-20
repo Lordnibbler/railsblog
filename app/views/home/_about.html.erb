@@ -5,14 +5,14 @@
       role: "Senior Software Engineer II",
       logo: "home/logo-cruise.svg",
       logo_class: "about-company-logo about-company-logo-cruise",
-      summary: "Virtual AVs democratized testing for Cruise, integrating cloud services, the ridehail iOS app, and the in-car Android tablet in one run. Shared load tests reached 100,000 concurrent HTTP users."
+      summary: "AVBots and Virtual AVs democratized testing for Cruise, integrating cloud services, the ridehail iOS app, and the in-car Android tablet in one run. Over 1 million AVBot instance launched."
     },
     {
       name: "Lyft",
       role: "Senior Software Engineer II",
       logo: "home/logo-lyft.svg",
       logo_class: "about-company-logo about-company-logo-lyft",
-      summary: "Simulation testing at city scale. Production load tests reached 7,000 simulated ride dropoffs per minute, and acceptance tests gated 100% green production deploys."
+      summary: "Simulation testing at city scale. Production load tests reached 7,000 ride dropoffs per minute, and acceptance tests built on the same tooling gated 100% green production deploys."
     },
     {
       name: "Teespring",
@@ -20,7 +20,7 @@
       logo: "home/logo-teespring.svg",
       dark_logo: "home/logo-teespring-on-dark.svg",
       logo_class: "about-company-logo about-company-logo-teespring",
-      summary: "Commerce for creators. I led the team behind Storefronts, the platform that powered merchandise sales on YouTube and across the web."
+      summary: "Commerce for creators. I led the team behind Storefronts, the platform that powers merchandise sales on YouTube and across the web."
     }
   ]
 
@@ -45,7 +45,7 @@
       step: "02",
       label: "Match",
       title: "The model follows the work",
-      detail: "Complexity, latency, and cost decide which model takes the task."
+      detail: "Complexity, speed, and cost decide which model takes the task."
     },
     {
       icon: "bx-search-alt",
@@ -59,7 +59,7 @@
       step: "04",
       label: "Own",
       title: "I decide what ships",
-      detail: "Architecture, quality, and the release determined by me."
+      detail: "Architecture, quality, and the release ultimately reviewed by me."
     }
   ]
 %>
@@ -70,12 +70,14 @@
             <header class="about-intro">
                 <h2 class="about-intro-title font-header font-semibold text-primary dark:text-primary-1000 text-4xl sm:text-5xl lg:text-6xl uppercase">
                     Not your average developer</h2>
-                <h3 class="about-intro-subtitle font-header font-medium text-black dark:text-primary-400 text-xl sm:text-2xl lg:text-3xl pt-6">
-                    Technical and Creative</h3>
-                <div class="about-copy mt-6">
-                    <p class="font-body text-grey-20 dark:text-primary-900 leading-relaxed">
-                        For <%= professional_experience_years.humanize %> years, I’ve worked as a <span class="font-black">Software Engineer</span> at industry-leading companies, turning ambitious ideas into dependable systems.
-                    </p>
+                <div class="about-intro-main">
+                    <h3 class="about-intro-subtitle font-header font-medium text-black dark:text-primary-400 text-xl sm:text-2xl lg:text-3xl pt-6">
+                        Technical and Creative</h3>
+                    <div class="about-copy">
+                        <p class="font-body text-grey-20 dark:text-primary-900 leading-relaxed">
+                            For <%= professional_experience_years.humanize %> years, I’ve worked as a <span class="font-black">Software Engineer</span> at industry-leading companies, turning ambitious ideas into dependable systems.
+                        </p>
+                    </div>
                 </div>
                 <aside class="about-aside">
                     <p class="about-aside-quote font-header">Where Craft and Code meet.</p>

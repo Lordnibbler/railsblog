@@ -702,6 +702,10 @@ body {
         line-height: 1.7;
     }
 
+    .about-copy {
+        margin-top: 0.7rem;
+    }
+
     .about-kicker {
         color: #5540af;
         font: 600 0.68rem Raleway, sans-serif;
@@ -962,8 +966,7 @@ body {
             grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
             grid-template-areas:
                 "title title"
-                "subtitle aside"
-                "copy aside";
+                "main aside";
             column-gap: 3rem;
             row-gap: 0;
             align-items: start;
@@ -974,12 +977,8 @@ body {
             grid-area: title;
         }
 
-        .about-intro-subtitle {
-            grid-area: subtitle;
-        }
-
-        .about-copy {
-            grid-area: copy;
+        .about-intro-main {
+            grid-area: main;
         }
 
         .about-aside {

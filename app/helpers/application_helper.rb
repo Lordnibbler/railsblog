@@ -22,7 +22,7 @@ module ApplicationHelper
 
   def site_description
     "Ben Radler is a software engineer with #{professional_experience_years} years of experience building " \
-      'dependable, high-scale systems for companies including Cruise, Lyft, Teespring, and OneLogin.'
+      'dependable, high-scale systems for companies including Cruise, Lyft, and Teespring.'
   end
 
   # Preferred URL for search engines and social sharing, without tracking or shuffle parameters.
