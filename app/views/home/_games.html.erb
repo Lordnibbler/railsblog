@@ -21,65 +21,24 @@
                     </a>
                 </h3>
 
-                <div class="my-5">
-                    <div class="flex items-center justify-center lg:justify-start">
-                        <i class="bx bxl-apple text-5xl text-primary dark:text-primary-500 mr-5"></i>
-                        <h4 class="font-header font-normal text-black dark:text-primary-1000 uppercase">
-                            <%= "Built With " %>
-                            <span class="text-primary dark:text-primary-500 font-black">
-                                Swift & SpriteKit
+                <% features = [
+                  { icon: "bxl-apple", lead: "Built With", highlight: "Swift & SpriteKit" },
+                  { icon: "bx-game", lead: "8-Bit Style", highlight: "Arcade Game" },
+                  { icon: "bx-volume-full", lead: "Custom", highlight: "Sound Effects" },
+                  { icon: "bx-dollar-circle", lead: "In-Game", highlight: "Economy" },
+                  { icon: "bxs-star", lead: "5-Star", highlight: "Rating" }
+                ] %>
+                <ul>
+                    <% features.each do |feature| %>
+                        <li class="my-5 flex items-center justify-center lg:justify-start">
+                            <i class="bx <%= feature[:icon] %> text-5xl text-primary dark:text-primary-500 mr-5" aria-hidden="true"></i>
+                            <span class="font-header font-normal text-black dark:text-primary-1000 uppercase">
+                                <%= feature[:lead] %>
+                                <span class="text-primary dark:text-primary-500 font-black"><%= feature[:highlight] %></span>
                             </span>
-                        </h4>
-                    </div>
-                </div>
-
-                <div class="my-5">
-                    <div class="flex items-center justify-center lg:justify-start">
-                        <i class="bx bx-game text-5xl text-primary dark:text-primary-500 mr-5 p0"></i>
-                        <h4 class="font-header font-normal text-black dark:text-primary-1000 uppercase">
-                            <%= "8-Bit Style " %>
-                            <span class="text-primary dark:text-primary-500 font-black">
-                                Arcade Game
-                            </span>
-                        </h4>
-                    </div>
-                </div>
-
-                <div class="my-5">
-                    <div class="flex items-center justify-center lg:justify-start">
-                        <i class="bx bx-volume-full text-5xl text-primary dark:text-primary-500 mr-5 p0"></i>
-                        <h4 class="font-header font-normal text-black dark:text-primary-1000 uppercase">
-                            <%= "Custom " %>
-                            <span class="text-primary dark:text-primary-500 font-black">
-                                Sound Effects
-                            </span>
-                        </h4>
-                    </div>
-                </div>
-
-                <div class="my-5">
-                    <div class="flex items-center justify-center lg:justify-start">
-                        <i class="bx bx-dollar-circle text-5xl text-primary dark:text-primary-500 mr-5 p0"></i>
-                        <h4 class="font-header font-normal text-black dark:text-primary-1000 uppercase">
-                            <%= "In Game " %>
-                            <span class="text-primary dark:text-primary-500 font-black">
-                                Economy
-                            </span>
-                        </h4>
-                    </div>
-                </div>
-
-                <div class="my-5">
-                    <div class="flex items-center justify-center lg:justify-start">
-                        <i class="bx bxs-star text-5xl text-primary dark:text-primary-500 mr-5 p0"></i>
-                        <h4 class="font-header font-normal text-black dark:text-primary-1000 uppercase">
-                            <%= "5-Star " %>
-                            <span class="text-primary dark:text-primary-500 font-black">
-                                Rating
-                            </span>
-                        </h4>
-                    </div>
-                </div>
+                        </li>
+                    <% end %>
+                </ul>
 
                 <div class="flex justify-center lg:justify-start">
                     <a href="https://apps.apple.com/us/app/squarecrusher/id1518515040" target="_blank" rel="noopener noreferrer"
