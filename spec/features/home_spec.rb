@@ -14,7 +14,7 @@ describe '/' do
     expect(page).to have_css('.mobile-nav[inert][aria-hidden="true"]', visible: :all)
 
     within '#about' do
-      expect(page).to have_content('Engineer by trade, creative human at heart')
+      expect(page).to have_content('Engineer by trade creative human at heart')
       expect(page).to have_css('.about-company', count: 3)
       expect(page).to have_css('img[alt="Cruise / GM"]')
       expect(page).to have_css('img[alt="Lyft"]')
