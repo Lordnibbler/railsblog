@@ -7,7 +7,7 @@
             Personal Stories and Technical Tutorials</h3>
         <div
             class="w-full sm:w-3/4 lg:w-full mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 xl:gap-10 pt-12">
-            <% @posts.each do |post| %>
+            <% posts.each do |post| %>
                 <div>
                     <a href="<%= blog_posts_permalink_path(post) %>" class="glass-card group block overflow-hidden rounded-xl">
                         <div>
