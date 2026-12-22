@@ -27,8 +27,8 @@ describe '/' do
       expect(page).to have_content('DaVinci Resolve')
       expect(page).to have_content('How the models get used')
       expect(page).to have_css('.about-route-item', count: 4)
-      expect(page).to have_content('OpenAI and Grok')
-      expect(page).to have_content('Where Craft and Code meet.')
+      expect(page).to have_content('OpenAI and xAI')
+      expect(page).to have_content('Where craft and code meet.')
       expect(page).to have_css('.about-band', count: 3)
     end
 

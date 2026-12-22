@@ -5,14 +5,14 @@
       role: "Senior Software Engineer II",
       logo: "home/logo-cruise.svg",
       logo_class: "about-company-logo about-company-logo-cruise",
-      summary: "AVBots and Virtual AVs democratized testing for Cruise, integrating cloud services, the ridehail iOS app, and the in-car Android tablet in one run. Over 1 million AVBot instance launched."
+      summary: "AV Bots and Virtual AVs let anyone at Cruise test cloud services, the ridehail app, and the in-car tablet together. Over 1 million AV Bot instances launched."
     },
     {
       name: "Lyft",
       role: "Senior Software Engineer II",
       logo: "home/logo-lyft.svg",
       logo_class: "about-company-logo about-company-logo-lyft",
-      summary: "Simulation testing at city scale. Production load tests reached 7,000 ride dropoffs per minute, and acceptance tests built on the same tooling gated 100% green production deploys."
+      summary: "Simulation testing at city scale. Production load tests reached 7,000 ride dropoffs per minute, and acceptance tests built on the same tooling gated every production deploy."
     },
     {
       name: "Teespring",
@@ -47,7 +47,11 @@
       step: "02",
       label: "Match",
       title: "The model follows the work",
-      detail: "Complexity, speed, and cost decide which model takes the task."
+      detail: "Complexity, speed, and cost decide which model takes the task.",
+      models: [
+        { name: "Anthropic", detail: "Architecture, ambiguity, and long-running work." },
+        { name: "OpenAI and xAI", detail: "Day-to-day implementation at a lower token cost." }
+      ]
     },
     {
       icon: "bx-search-alt",
@@ -61,7 +65,7 @@
       step: "04",
       label: "Own",
       title: "I decide what ships",
-      detail: "Architecture, quality, and the release ultimately reviewed by me."
+      detail: "I own the architecture, the quality bar, and the release."
     }
   ]
 %>
@@ -82,9 +86,9 @@
                     </div>
                 </div>
                 <aside class="about-aside">
-                    <p class="about-aside-quote font-header">Where Craft and Code meet.</p>
+                    <p class="about-aside-quote font-header">Where craft and code meet.</p>
                     <p class="about-aside-copy font-body">
-                        Film, design, and storytelling backgrounds sharpen my <span class="font-black">curiosity and inventiveness</span>, bringing a deeply creative perspective to every technical problem I solve.
+                        Film, design, and storytelling sharpen my <span class="font-black">curiosity and inventiveness</span>, bringing a deeply creative perspective to every technical problem I solve.
                     </p>
                 </aside>
             </header>
@@ -93,7 +97,7 @@
 
     <div class="about-band about-band-work">
         <div class="container">
-            <div class="about-companies" aria-label="Recent work">
+            <section class="about-companies" aria-label="Recent work">
                 <% about_companies.each do |company| %>
                     <article class="about-company" aria-label="<%= company[:name] %>">
                         <div class="about-company-mark">
@@ -108,7 +112,7 @@
                         <p class="about-company-summary font-body"><%= company[:summary] %></p>
                     </article>
                 <% end %>
-            </div>
+            </section>
         </div>
     </div>
 
@@ -140,7 +144,7 @@
                         How the models get used
                     </h3>
                     <p class="about-practice-copy font-body">
-                        Agent coordination. The model changes with the task.
+                        I coordinate agents and pick the model to fit each task.
                     </p>
 
                     <ol class="about-route">
@@ -154,16 +158,14 @@
                                     <p class="about-route-label"><%= step[:label] %></p>
                                     <strong><%= step[:title] %></strong>
                                     <p><%= step[:detail] %></p>
-                                    <% if step[:label] == "Match" %>
+                                    <% if step[:models] %>
                                         <div class="about-route-models">
-                                            <div class="about-route-model">
-                                                <span>Anthropic</span>
-                                                <p>Architecture, ambiguity, and long-running work.</p>
-                                            </div>
-                                            <div class="about-route-model">
-                                                <span>OpenAI and Grok</span>
-                                                <p>Day-to-day implementation at a lower token cost.</p>
-                                            </div>
+                                            <% step[:models].each do |model| %>
+                                                <div class="about-route-model">
+                                                    <span><%= model[:name] %></span>
+                                                    <p><%= model[:detail] %></p>
+                                                </div>
+                                            <% end %>
                                         </div>
                                     <% end %>
                                 </div>
