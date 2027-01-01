@@ -1,5 +1,5 @@
 # benradler.com
-This is a Ruby 4.0.7 / Rails 8.1 app. It does the following:
+This is a Ruby 4.1.0 / Rails 8.1 app. It does the following:
 * displays a portfolio homepage with personal information and work history - [link](https://benradler.com)
 * offers a contact form - [link](https://benradler.com/#contact)
 * offers a newsletter signup form
@@ -86,7 +86,7 @@ docker-compose exec -e RAILS_ENV=test web bundle exec rspec
 
 ### Run Rails and asset bundlers on the host
 
-Install Ruby **4.0.7**, Node.js **22.x**, and Yarn **1.x** (the Docker image uses
+Install Ruby **4.1.0**, Node.js **22.x**, and Yarn **1.x** (the Docker image uses
 1.22.19). Versions are declared in `.ruby-version`, `Gemfile`, and `package.json`.
 This setup runs Rails and asset watchers on the host, with PostgreSQL in Docker.
 `bin/dev` starts all four processes through `Procfile.dev` and requires Foreman.

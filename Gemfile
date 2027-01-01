@@ -1,5 +1,5 @@
 source 'https://rubygems.org'
-ruby '4.0.7'
+ruby '4.1.0'
 gem 'rails', '~> 8.1', '>= 8.1.4'
 
 gem 'activeadmin', '~> 3' # admin UI scaffolding
@@ -17,10 +17,12 @@ gem 'kaminari' # pagination
 gem 'mail_form' # send email straight from a <form> (contact page)
 gem 'meta-tags' # meta tags in HTML layouts
 gem 'pg' # ye olde database
+gem 'prism' # bundled gem as of Ruby 4.1; required under Bundler
 gem 'propshaft'
 gem 'redcarpet' # Markdown parsing
 gem 'rouge' # syntax highlighting
 gem 'slim' # view templating
+gem 'tsort' # bundled gem as of Ruby 4.1; required under Bundler
 
 group :development, :production do
   gem 'puma'
@@ -29,11 +31,11 @@ end
 group :development do
   gem 'better_errors' # improved error pages
   gem 'binding_of_caller' # interact with ruby in the browser via better errors
+  gem 'guard'
   gem 'guard-rspec'
   gem 'guard-rubocop'
-  gem 'guard'
-  gem 'pry-rails'
   gem 'pry-byebug', require: false # byebug requires readline; only load it when debugging explicitly
+  gem 'pry-rails'
   gem 'readline' # interactive input for Pry; no longer available implicitly under Ruby 4
 end
 
@@ -42,11 +44,11 @@ group :development, :test do
   gem 'brakeman'
   gem 'dotenv-rails'
   gem 'rspec-rails'
+  gem 'rubocop', '>= 1.84.2', '< 1.85', require: false # 1.84 adds TargetRubyVersion 4.1
   gem 'rubocop-capybara', require: false
   gem 'rubocop-factory_bot', require: false
   gem 'rubocop-rails', require: false
   gem 'rubocop-rspec', require: false
-  gem 'rubocop', require: false
   gem 'spring' # speed up dev env
 end
 
