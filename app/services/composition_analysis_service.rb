@@ -59,7 +59,7 @@ class CompositionAnalysisService
 
     parsed = JSON.parse(response.body)
     text = parsed.fetch('output').flat_map { |item| item.fetch('content', []) }
-                 .find { |content| content['type'] == 'output_text' }&.fetch('text')
+                                 .find { |content| content['type'] == 'output_text' }&.fetch('text')
     analysis = validate(JSON.parse(text || raise('OpenAI response contained no structured output')))
     analysis['techniques'].each do |technique|
       technique['classification_id'] = "flickr:#{photo.flickr_id}:#{technique.fetch('key')}"

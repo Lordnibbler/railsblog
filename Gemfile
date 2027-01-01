@@ -1,5 +1,5 @@
 source 'https://rubygems.org'
-ruby '4.0.7'
+ruby '4.1.0'
 gem 'rails', '~> 8.1', '>= 8.1.4'
 
 gem 'activeadmin', '~> 3' # admin UI scaffolding
@@ -17,6 +17,8 @@ gem 'kaminari' # pagination
 gem 'mail_form' # send email straight from a <form> (contact page)
 gem 'meta-tags' # meta tags in HTML layouts
 gem 'pg' # ye olde database
+gem 'prism' # bundled gem as of Ruby 4.1; required under Bundler
+gem 'tsort' # bundled gem as of Ruby 4.1; required under Bundler
 gem 'propshaft'
 gem 'redcarpet' # Markdown parsing
 gem 'rouge' # syntax highlighting
@@ -46,7 +48,7 @@ group :development, :test do
   gem 'rubocop-factory_bot', require: false
   gem 'rubocop-rails', require: false
   gem 'rubocop-rspec', require: false
-  gem 'rubocop', require: false
+  gem 'rubocop', '>= 1.84.2', '< 1.85', require: false # 1.84 adds TargetRubyVersion 4.1
   gem 'spring' # speed up dev env
 end
 

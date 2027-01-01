@@ -123,7 +123,8 @@ GEM
     brakeman (7.1.2)
       racc
     builder (3.3.0)
-    byebug (12.0.0)
+    byebug (13.0.0)
+      reline (>= 0.6.0)
     capybara (3.40.0)
       addressable
       matrix
@@ -350,9 +351,9 @@ GEM
     pry (0.15.2)
       coderay (~> 1.1)
       method_source (~> 1.0)
-    pry-byebug (3.11.0)
-      byebug (~> 12.0)
-      pry (>= 0.13, < 0.16)
+    pry-byebug (3.12.0)
+      byebug (~> 13.0)
+      pry (>= 0.13, < 0.17)
     pry-rails (0.3.11)
       pry (>= 0.13.0)
     psych (5.3.1)
@@ -452,7 +453,7 @@ GEM
     rspec-support (3.13.6)
     rspec_junit_formatter (0.6.0)
       rspec-core (>= 2, < 4, != 2.12.0)
-    rubocop (1.82.1)
+    rubocop (1.84.2)
       json (~> 2.3)
       language_server-protocol (~> 3.17.0.2)
       lint_roller (~> 1.1.0)
@@ -460,12 +461,14 @@ GEM
       parser (>= 3.3.0.2)
       rainbow (>= 2.2.2, < 4.0)
       regexp_parser (>= 2.9.3, < 3.0)
-      rubocop-ast (>= 1.48.0, < 2.0)
+      rubocop-ast (>= 1.49.0, < 2.0)
       ruby-progressbar (~> 1.7)
       unicode-display_width (>= 2.4.0, < 4.0)
-    rubocop-ast (1.49.0)
+    rubocop-ast (1.54.0)
+      ast (~> 2.4)
       parser (>= 3.3.7.2)
-      prism (~> 1.7)
+      prism (>= 1.7)
+      racc
     rubocop-capybara (2.22.1)
       lint_roller (~> 1.1)
       rubocop (~> 1.72, >= 1.72.1)
@@ -577,6 +580,7 @@ DEPENDENCIES
   meta-tags
   newrelic_rpm
   pg
+  prism
   propshaft
   pry-byebug
   pry-rails
@@ -588,7 +592,7 @@ DEPENDENCIES
   rouge
   rspec-rails
   rspec_junit_formatter
-  rubocop
+  rubocop (>= 1.84.2, < 1.85)
   rubocop-capybara
   rubocop-factory_bot
   rubocop-rails
@@ -598,12 +602,13 @@ DEPENDENCIES
   sitemap_generator
   slim
   spring
+  tsort
   vcr
   webmock
   webrick
 
 RUBY VERSION
-  ruby 4.0.7
+  ruby 4.1.0
 
 BUNDLED WITH
-  4.0.20
+  4.1.4

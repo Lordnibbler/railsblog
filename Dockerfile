@@ -1,4 +1,4 @@
-ARG RUBY_VERSION=4.0.7
+ARG RUBY_VERSION=4.1.0
 FROM ruby:${RUBY_VERSION}
 
 # 1) System deps + Node.js 22.x via NodeSource
